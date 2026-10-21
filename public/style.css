@@ -63,3 +63,9 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:#345bd7;background:#e
 #resultArea .table-wrap::-webkit-scrollbar{height:12px}
 #resultArea .table-wrap::-webkit-scrollbar-thumb{background:#94a9d2;border-radius:8px}
 @media(max-width:750px){.table-scroll-controls{gap:6px;padding:8px 12px}.table-scroll-controls span{font-size:11px}}
+/* Keep filters and actions aligned when the result toolbar wraps. */
+#resultArea .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:stretch;padding:0}
+#resultArea .toolbar>input,#resultArea .toolbar>select,#resultArea .toolbar>button{width:100%;min-width:0;max-width:100%;margin:0;min-height:40px}
+#resultArea .toolbar>button{padding:10px 8px;white-space:normal}
+@media(min-width:1600px){#resultArea .toolbar{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:750px){#resultArea .toolbar{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:16px;margin-right:16px}#resultArea .toolbar>input,#resultArea .toolbar>select{font-size:14px}}
