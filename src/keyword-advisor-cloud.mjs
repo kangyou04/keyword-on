@@ -13,19 +13,31 @@ export function validateAdvisorSnapshot(value,now=Date.now()){
  if(covered.size!==advisorTopics.length)throw Error('32개 주제 중 누락된 자료가 있습니다.');
  return {version:1,source:'NAVER Creator Advisor',capturedAt:new Date(captured).toISOString(),period:value.period,rows,topics:[...covered],coverage:{expected:32,collected:covered.size},stale:false,message:'전체 주제 일간 자료입니다.'};
 }
-export async function collectAdvisorTopics({cookie,fetchImpl=fetch,now=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms))}){
+export async function collectAdvisorTopics({cookie,fetchImpl=fetch,now=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms)),previousSnapshot}){
  if(typeof cookie!=='string'||!cookie||/[\r\n]/.test(cookie))throw Error('클라우드 네이버 로그인 세션이 필요합니다.');
- const period=advisorPeriod(now()),rows=[];
- for(let i=0;i<advisorTopics.length;i+=3){
-  const topics=advisorTopics.slice(i,i+3),url=new URL('https://creator-advisor.naver.com/api/v6/trend/category');
-  for(const [key,value]of Object.entries({service:'naver_blog',contentType:'text',categories:topics.join(','),interval:'day',date:period}))url.searchParams.set(key,value);
-  const response=await fetchImpl(url,{headers:{Cookie:cookie,Accept:'application/json',Referer:'https://creator-advisor.naver.com/'},redirect:'error',signal:AbortSignal.timeout(15000)});
-  if([401,403].includes(response.status))throw Error('네이버 클라우드 로그인 세션이 만료되었거나 이 실행 환경이 거절됐습니다. 재로그인이 필요합니다.');
-  if(!response.ok)throw Error('네이버 자료 요청이 실패했습니다. 기존 자료를 유지합니다.');
-  const text=await response.text();if(Buffer.byteLength(text)>2097152)throw Error('네이버 응답이 너무 큽니다.');let payload;try{payload=JSON.parse(text);}catch{throw Error('네이버 응답 형식이 올바르지 않습니다.');}
-  if(payload.parameters?.date!==period||!Array.isArray(payload.data))throw Error('네이버 집계일·응답 형식이 일치하지 않습니다.');
-  for(const topic of topics){const category=payload.data.find(item=>item.category===topic);if(!category||!Array.isArray(category.queryList)||!category.queryList.length)throw Error('일부 주제의 자료가 준비되지 않았습니다.');for(const row of category.queryList)rows.push({keyword:row.query,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,topic,period});}
-  if(i+3<advisorTopics.length)await sleep(1000);
+ async function fetchPeriod(period){
+  const rows=[];
+  for(let i=0;i<advisorTopics.length;i+=3){
+   const topics=advisorTopics.slice(i,i+3),url=new URL('https://creator-advisor.naver.com/api/v6/trend/category');
+   for(const [key,value]of Object.entries({service:'naver_blog',contentType:'text',categories:topics.join(','),interval:'day',date:period}))url.searchParams.set(key,value);
+   const response=await fetchImpl(url,{headers:{Cookie:cookie,Accept:'application/json',Referer:'https://creator-advisor.naver.com/'},redirect:'error',signal:AbortSignal.timeout(15000)});
+   if([401,403].includes(response.status))throw Error('네이버 클라우드 로그인 세션이 만료되었거나 이 실행 환경이 거절됐습니다. 재로그인이 필요합니다.');
+   if(!response.ok)throw Error('네이버 자료 요청이 실패했습니다. 기존 자료를 유지합니다.');
+   const text=await response.text();if(Buffer.byteLength(text)>2097152)throw Error('네이버 응답이 너무 큽니다.');let payload;try{payload=JSON.parse(text);}catch{throw Error('네이버 응답 형식이 올바르지 않습니다.');}
+   if(payload.parameters?.date!==period||!Array.isArray(payload.data))throw Error('네이버 집계일·응답 형식이 일치하지 않습니다.');
+   for(const topic of topics){const category=payload.data.find(item=>item.category===topic);if(!category||!Array.isArray(category.queryList)||!category.queryList.length)throw Error('일부 주제의 자료가 준비되지 않았습니다.');for(const row of category.queryList)rows.push({keyword:row.query,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,topic,period});}
+   if(i+3<advisorTopics.length)await sleep(1000);
+  }
+  return rows;
  }
- return validateAdvisorSnapshot({version:1,period,capturedAt:new Date(now()).toISOString(),rows},now());
+ const period=advisorPeriod(now()),rows=await fetchPeriod(period);
+ if(rows.some(row=>row.rankChange===undefined)){
+  const previousPeriod=new Date(Date.parse(period)-86400000).toISOString().slice(0,10);
+  const previous=previousSnapshot?.period===previousPeriod&&previousSnapshot.coverage?.collected===32?previousSnapshot.rows:await fetchPeriod(previousPeriod);
+  if(new Set(previous.map(row=>row.topic)).size!==32)throw Error('전날 전체 주제 비교 자료가 없습니다.');
+  const ranks=new Map(previous.map(row=>[row.topic+'\u0000'+row.keyword,row.rank]));
+  for(const row of rows)if(row.rankChange===undefined){const rank=ranks.get(row.topic+'\u0000'+row.keyword);row.rankChange=typeof rank==='number'?rank-row.rank:null;}
+ }
+ const snapshot=validateAdvisorSnapshot({version:1,period,capturedAt:new Date(now()).toISOString(),rows},now());
+ snapshot.changeSource='전날 동일 주제 상위 20위와 비교';return snapshot;
 }
