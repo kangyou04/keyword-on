@@ -21,6 +21,7 @@ export function cloudOptions(body) {
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
 export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={} }={}) {
+  const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
   const config={searchad:{apiKey:env.SEARCHAD_API_KEY,secretKey:env.SEARCHAD_SECRET_KEY,customerId:env.SEARCHAD_CUSTOMER_ID},naver:{clientId:env.NAVER_CLIENT_ID,clientSecret:env.NAVER_CLIENT_SECRET,mode:env.NAVER_API_MODE||'HUB'}};
   const configured=kind=>Object.values(config[kind]).every(Boolean);
@@ -56,12 +57,12 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
         if(!body||typeof body!=='object'||Array.isArray(body))throw fail('JSON 객체로 요청해 주세요.');
       }
       const token=/(?:^|;\s*)keyword_admin=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
-      const admin=async()=>Boolean(token&&await db.get('session:'+fingerprint(token)));
+      const admin=async()=>Boolean(env.KEYWORD_ADMIN_PASSWORD?.length>=24&&token&&await db.get('session:'+fingerprint(token))===passwordVersion);
       if(path==='/api/admin/login'&&req.method==='POST'){
         if(!env.KEYWORD_ADMIN_PASSWORD||env.KEYWORD_ADMIN_PASSWORD.length<24)throw fail('운영자가 Vercel의 KEYWORD_ADMIN_PASSWORD를 24자 이상으로 저장한 뒤 재배포해야 합니다.',503);
         if(!await db.limit(`login:${ip}:${Math.floor(Date.now()/600000)}`,5,660))throw fail('로그인 시도가 많습니다.',429);
         if(typeof body.password!=='string'||!timingSafeEqual(Buffer.from(fingerprint(body.password)),Buffer.from(fingerprint(env.KEYWORD_ADMIN_PASSWORD))))throw fail('관리자 인증에 실패했습니다.',401);
-        const value=randomBytes(32).toString('base64url');await db.set('session:'+fingerprint(value),true,3600);res.appendHeader('Set-Cookie',`keyword_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600`);return json(200,{authenticated:true});
+        const value=randomBytes(32).toString('base64url');await db.set('session:'+fingerprint(value),passwordVersion,3600);res.appendHeader('Set-Cookie',`keyword_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600`);return json(200,{authenticated:true});
       }
       if(path==='/api/admin/session'&&req.method==='GET')return json(200,{authenticated:await admin(),publicDeployment:true});
       if(path==='/api/admin/logout'&&req.method==='POST'){if(token)await db.delete('session:'+fingerprint(token));res.appendHeader('Set-Cookie','keyword_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0');return json(200,{ok:true});}
