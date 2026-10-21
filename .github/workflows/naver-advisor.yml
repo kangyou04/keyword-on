@@ -1,5 +1,8 @@
 name: Naver Creator Advisor daily topics
 on:
+  schedule:
+    - cron: '17 21 * * *'
+    - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
