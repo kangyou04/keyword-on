@@ -49,3 +49,7 @@
 .feedback-dialog{border:1px solid #dce3ef;border-radius:20px;padding:24px;width:min(560px,calc(100vw - 24px));max-height:90vh;overflow:auto;color:#233654}.feedback-dialog::backdrop{background:#14233c99}.feedback-dialog p{font-size:13px;line-height:1.6}.feedback-dialog textarea{width:100%;resize:vertical;font:inherit;padding:12px;border:1px solid #dce3ef;border-radius:10px}.feedback-open{min-height:44px}#feedbackAdmin details{padding:14px 0;border-bottom:1px solid #e4e9f1;overflow-wrap:anywhere}@media(max-width:750px){.feedback-dialog{padding:18px}.feedback-dialog input,.feedback-dialog textarea,.feedback-dialog select{font-size:16px}}
 .public-deployment #settings>*:not(#adminGate):not(#adminControls):not(#feedbackAdmin){display:none!important}
 .topbar .feedback-open{margin-left:auto;flex-shrink:0;padding:10px 14px;font-size:13px;white-space:nowrap}@media(max-width:750px){.topbar{gap:8px;padding:10px 16px;min-height:64px;height:auto}.topbar>span{font-size:11px;min-width:0;overflow-wrap:anywhere}.topbar .feedback-open{font-size:12px;padding:10px 12px}}
+.column-sort{background:transparent;color:inherit;border:0;border-radius:4px;padding:8px 4px;font:inherit;font-weight:inherit;white-space:nowrap;cursor:pointer}
+.column-sort:hover{background:#e9efff;color:#345bd7}
+.column-sort:focus-visible{outline:2px solid #456de8;outline-offset:2px}
+th[aria-sort="ascending"],th[aria-sort="descending"]{color:#345bd7;background:#eef3ff}
