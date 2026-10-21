@@ -114,17 +114,17 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(path==='/api/blog-screen-rank'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 글 주소를 확인해 주세요.');
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);
-        try{return json(200,await checkScreenRank(body.url,body.keyword,{cache:db,admit,reserve:()=>reserve('screen')}));}finally{await db.unlock(lock);}
+        let value;try{value=await checkScreenRank(body.url,body.keyword,{cache:db,admit,reserve:()=>reserve('screen')});}finally{await db.unlock(lock);}return json(200,value);
       }
       if(path==='/api/blog-rank'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 글 주소를 확인해 주세요.');
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 확인해 주세요.',429);
-        try{return json(200,await checkPostRank(body.url,body.keyword,{cache:db,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}}));}finally{await db.unlock(lock);}
+        let value;try{value=await checkPostRank(body.url,body.keyword,{cache:db,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});}finally{await db.unlock(lock);}return json(200,value);
       }
       if(path==='/api/blog-exposure'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 확인해 주세요.',429);
-        try{const value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});return json(200,value);}finally{await db.unlock(lock);}
+        let value;try{value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});}finally{await db.unlock(lock);}return json(200,value);
       }
       if(path==='/api/rising'&&req.method==='GET'){
         const cached=await db.get('rising');if(cached&&Date.now()-cached.at<300000)return json(200,cached.value);
