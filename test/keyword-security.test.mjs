@@ -32,18 +32,23 @@ test('security boundary rejects invalid JSON shapes, foreign origins, management
 
 test('simultaneous blog diagnoses cannot bypass the pending guard', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'keyword-blog-race-'));
-  let calls = 0;
+  let calls = 0, release, entered;
+  const blocked = new Promise(resolve => { release=resolve; }), started = new Promise(resolve => { entered=resolve; });
   const server = await createKeywordServer({ dataDir: dir, providers: {}, recommendationOptions: { enabled: false }, blogDiagnoser: async () => {
-    calls++; await new Promise(resolve => setTimeout(resolve, 150)); return { posts: [] };
+    calls++; entered(); await blocked; return { posts: [] };
   } });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
-    const responses = await Promise.all(Array.from({ length: 5 }, (_, i) => fetch(base + '/api/blog-diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `blog${i}` }) })));
+    const send = i => fetch(base + '/api/blog-diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: `blog${i}` }) });
+    const first=send(0); await started;
+    const rejected=await Promise.all(Array.from({length:4},(_,i)=>send(i+1)));
+    assert.equal(calls,1); release();
+    const responses=[await first,...rejected];
     assert.equal(calls, 1);
     assert.equal(responses.filter(r => r.status === 200).length, 1);
     assert.equal(responses.filter(r => r.status === 429).length, 4);
-  } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await rm(dir, { recursive: true, force: true }); }
+  } finally { release(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await rm(dir, { recursive: true, force: true }); }
 });
 
 test('simultaneous uncached searches do not bypass the single provider operation guard', async () => {

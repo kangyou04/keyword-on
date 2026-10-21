@@ -544,7 +544,7 @@
     {
       "target": "test/keyword-security.test.mjs",
       "source": "test/keyword-security.test.mjs",
-      "sha256": "0a16b89ca313a6cf0e22bacb1b9f863c20ab3caa5083760d1cc47ca47fe02ec4"
+      "sha256": "914b68d5c1c087cf3e3612067bb71abd6905c39cdaf0edc3f426092adcc9745b"
     },
     {
       "target": "test/keyword-table-sort.test.mjs",
