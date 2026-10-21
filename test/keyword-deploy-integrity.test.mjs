@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,mkdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const checker=resolve('scripts/check-keyword-deploy.mjs');
+test('deployment check accepts matching files and blocks changed, missing, extra private files and source drift',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'keyword-integrity-'));t.after(()=>rm(dir,{recursive:true,force:true}));const deploy=join(dir,'deploy'),source=join(dir,'source');
+ await mkdir(join(deploy,'public'),{recursive:true});await mkdir(join(source,'src'),{recursive:true});
+ const content='export const answer = 42;\n';await writeFile(join(deploy,'public/app.js'),content);await writeFile(join(source,'src/app.js'),content);
+ const manifest={version:1,files:[{source:'src/app.js',target:'public/app.js',sha256:createHash('sha256').update(content).digest('hex')}]};await writeFile(join(deploy,'deploy-manifest.json'),JSON.stringify(manifest));
+ const run=()=>spawnSync(process.execPath,[checker,'--deployment',deploy,'--source-root',source],{encoding:'utf8'});
+ assert.equal(run().status,0,'matching export must pass');
+ await writeFile(join(deploy,'public/app.js'),'tampered');assert.notEqual(run().status,0,'changed export must fail');
+ await rm(join(deploy,'public/app.js'));assert.notEqual(run().status,0,'missing export must fail');await writeFile(join(deploy,'public/app.js'),content);
+ await writeFile(join(deploy,'.env'),'fixture-not-a-real-secret');const privateFile=run();assert.notEqual(privateFile.status,0);assert.ok(!privateFile.stdout.includes('fixture-not-a-real-secret'));await rm(join(deploy,'.env'));
+ await writeFile(join(source,'src/app.js'),'new source');assert.notEqual(run().status,0,'unexported source change must fail');
+});

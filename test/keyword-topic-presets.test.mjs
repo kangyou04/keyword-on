@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {addTopicPreset,normalizeTopicPresets} from '../src/keyword-web/topic-presets.js';
+const topics=['방송','드라마','스포츠'];
+test('named topic bundles round-trip independently and reject duplicate names and empty topics',()=>{let presets=addTopicPreset([],'연예',['방송','드라마'],topics);presets=addTopicPreset(presets,'스포츠',['스포츠'],topics);assert.deepEqual(normalizeTopicPresets(JSON.parse(JSON.stringify(presets)),topics),presets);assert.throws(()=>addTopicPreset(presets,' 연예 ',['스포츠'],topics),/같은 이름/);assert.throws(()=>addTopicPreset(presets,'빈 조합',[],topics),/주제/);assert.equal(presets[0].topics.length,2);});
+test('preset restoration sanitizes malformed storage, unknown topics and bounds names/count',()=>{assert.deepEqual(normalizeTopicPresets({},topics),[]);assert.deepEqual(normalizeTopicPresets([{name:'a',topics:['방송','방송','unknown']},{name:'A',topics:['드라마']},{name:'b',topics:['unknown']}],topics),[{name:'a',topics:['방송']}]);assert.throws(()=>addTopicPreset([],'a'.repeat(31),['방송'],topics));assert.throws(()=>addTopicPreset(Array.from({length:20},(_,i)=>({name:String(i),topics:['방송']})),'limit',['방송'],topics),/20/);});

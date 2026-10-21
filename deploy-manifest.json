@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "target": ".github/workflows/verify.yml",
+      "source": "scripts/keyword-verify.yml",
+      "sha256": "57d65cfb7e7f262a557cbcfcdb45602c862f315c1b7639e4f19464a1dcfdf675"
+    },
+    {
+      "target": ".gitignore",
+      "source": null,
+      "sha256": "64a929ab5dd156388d4072444c9e31995a7f275fc3551f1f8164ac6c5097cd24"
+    },
+    {
+      "target": "api/index.mjs",
+      "source": null,
+      "sha256": "fc2f9ee96e8e9f360a05180291ad6b5d6dcffea3d6c111cc1fa50bc08f7f36d0"
+    },
+    {
+      "target": "package.json",
+      "source": null,
+      "sha256": "1277e58ad372dd2eec9d41918934f7ed9c98d4aeeae8a32c896b09bd1489d19e"
+    },
+    {
+      "target": "public/admin-tools.js",
+      "source": "src/keyword-web/admin-tools.js",
+      "sha256": "e1a05a2435b5e5f7a099600f706dc5cb6ca26690512648e5ff662c74bb1a9031"
+    },
+    {
+      "target": "public/advisor-sort.js",
+      "source": "src/keyword-web/advisor-sort.js",
+      "sha256": "86f9bb29dbf861f914d6946f45d17c9f728831f3f2b9f127dadb06da2368d6ce"
+    },
+    {
+      "target": "public/advisor-tools.js",
+      "source": "src/keyword-web/advisor-tools.js",
+      "sha256": "8f0be5d94b5bdcaa238c5de110c76d511a570853a4c74ac07e201eed8779781e"
+    },
+    {
+      "target": "public/advisor-topic-filter.js",
+      "source": "src/keyword-web/advisor-topic-filter.js",
+      "sha256": "76e414d99d3b71df2c26787719c05854dab4089c74fe0c14c590489624b7daad"
+    },
+    {
+      "target": "public/analytics-tools.js",
+      "source": "src/keyword-web/analytics-tools.js",
+      "sha256": "cd0d689f4036060d4aa63755502ae701bf3baa380e00be32aa3f33ec304b8f98"
+    },
+    {
+      "target": "public/app.js",
+      "source": "src/keyword-web/app.js",
+      "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
+    },
+    {
+      "target": "public/blog-exposure.js",
+      "source": "src/keyword-web/blog-exposure.js",
+      "sha256": "a3c37231814b64845cd4e8a9de0db7a0fe96b49368fff1c50f4865077be8b475"
+    },
+    {
+      "target": "public/blog-tools.js",
+      "source": "src/keyword-web/blog-tools.js",
+      "sha256": "4bed49047d237a1b5255d97716d8d010a11e30ae65c52f57798eff82d4c3d3f1"
+    },
+    {
+      "target": "public/content-fit.js",
+      "source": "src/keyword-web/content-fit.js",
+      "sha256": "462de6739ba460259db1627348643b808116f735961749f66439537a8255a260"
+    },
+    {
+      "target": "public/favicon.svg",
+      "source": "src/keyword-web/favicon.svg",
+      "sha256": "d1102978185eef7dafc13744d1d11cc420b29fb153059f743bc1e3d573240c7d"
+    },
+    {
+      "target": "public/feedback-tools.js",
+      "source": "src/keyword-web/feedback-tools.js",
+      "sha256": "8d79b8005211957b1344837192e0a35afb5e176ea28e91a0c78fe42c198c92f4"
+    },
+    {
+      "target": "public/guide.css",
+      "source": "src/keyword-web/guide.css",
+      "sha256": "5f650b2635467a1c78848456ba41d04871531b8eaa4b038af7a3b92a4326d5f6"
+    },
+    {
+      "target": "public/guides/blog-keywords.html",
+      "source": null,
+      "sha256": "a9f69047c2d452ff6790fc33e19fdc1e33baeb0e00517cd4f4e973f95c85c826"
+    },
+    {
+      "target": "public/guides/creator-trends.html",
+      "source": null,
+      "sha256": "700f247914a4a3bf5a009ca6b98de69135c3cc2fb5f608f5e5f5885af96acea1"
+    },
+    {
+      "target": "public/guides/keyword-research.html",
+      "source": null,
+      "sha256": "6d74983ffc2f51e7c85b61900225d7a4543ab1376f44463bdc9a381dfadf96f6"
+    },
+    {
+      "target": "public/home-recommendations.js",
+      "source": "src/keyword-web/home-recommendations.js",
+      "sha256": "3349fad243695e4883bf4f17dd56885c5cfb9ab71fc8ab0a02e759964bad604a"
+    },
+    {
+      "target": "public/index.html",
+      "source": "src/keyword-web/index.html",
+      "sha256": "95da3d40530a0e18aba69b43c7c2e5d2e2da90973e206e622b5fd95c4c238f02"
+    },
+    {
+      "target": "public/paste-tools.js",
+      "source": "src/keyword-web/paste-tools.js",
+      "sha256": "cfcfea1d8df229900505ee635112e75703d7a6115d3d1d10b8979c93747c3fcc"
+    },
+    {
+      "target": "public/robots.txt",
+      "source": null,
+      "sha256": "5eb5271517950d4ad4d23f1d399a72c5d1669cd586a4115b0f4a038358f75b14"
+    },
+    {
+      "target": "public/share-tools.js",
+      "source": "src/keyword-web/share-tools.js",
+      "sha256": "be36e151bf6e9de1e1ec52d55fcd6b52dce848bc7ea2280eece0994fbb1acc62"
+    },
+    {
+      "target": "public/sitemap.xml",
+      "source": null,
+      "sha256": "69575f18614c2969a82c6cd18b9bfe1b2ea4dc0fd4ae94888bf10cf4d2c22f2d"
+    },
+    {
+      "target": "public/style.css",
+      "source": "src/keyword-web/style.css",
+      "sha256": "eb244127044be6d9ca17738bcc320928a95619af7dba1f84102369cf46c408f6"
+    },
+    {
+      "target": "public/table-scroll.js",
+      "source": "src/keyword-web/table-scroll.js",
+      "sha256": "8759d9837bc9851d26e82066a208580e35fc9cdc6f665bacfc5e02ea3660355b"
+    },
+    {
+      "target": "public/table-sort.js",
+      "source": "src/keyword-web/table-sort.js",
+      "sha256": "4259d2fd478f39e9f9b012c1319d33e68a725e2bb25848d011000d86b6f145b9"
+    },
+    {
+      "target": "public/topic-presets.js",
+      "source": "src/keyword-web/topic-presets.js",
+      "sha256": "6391c0bc2ead5d7b9a7aeaffcb991ea72174c48c674c1e32deefb2277699bbd9"
+    },
+    {
+      "target": "public/workbench.js",
+      "source": "src/keyword-web/workbench.js",
+      "sha256": "3c7ee41de0d5583b42498e954e27bef40aa667f08a17d80b8892aaf1b2941d24"
+    },
+    {
+      "target": "scripts/check-keyword-deploy.mjs",
+      "source": "scripts/check-keyword-deploy.mjs",
+      "sha256": "bb3ab20d6839257e651d5a4425688fd517f64c8adf219d9fdee6f97dde539429"
+    },
+    {
+      "target": "scripts/check-keyword-syntax.mjs",
+      "source": "scripts/check-keyword-syntax.mjs",
+      "sha256": "b949717602d307e0f4b6948873f566ceefde3948fc57292b8cb26516588e4683"
+    },
+    {
+      "target": "scripts/collect-keyword-advisor.mjs",
+      "source": "scripts/collect-keyword-advisor.mjs",
+      "sha256": "e5a48a730282741743ec11ccba9f51871ed28f1dbe40e6c68e9f17a54581bece"
+    },
+    {
+      "target": "scripts/keyword-advisor-cloud-browser.mjs",
+      "source": "scripts/keyword-advisor-cloud-browser.mjs",
+      "sha256": "6e860b4bc3b5ed21a9b7e3021239a0fb61ea48a15fb566016c80a3f1471c30d7"
+    },
+    {
+      "target": "src/contracts.mjs",
+      "source": "src/contracts.mjs",
+      "sha256": "2534f9c0c0617825d5a227c66fd165d2c66aaa41aba1467f0be5f4b560a9a84e"
+    },
+    {
+      "target": "src/domain.mjs",
+      "source": "src/domain.mjs",
+      "sha256": "7c76f93b0d44631fc5f38f9248106ebea42875827b0f979f71dca3e86b2b64dd"
+    },
+    {
+      "target": "src/keyword-advisor-browser.mjs",
+      "source": "src/keyword-advisor-browser.mjs",
+      "sha256": "7e88ef10501613efd2956bbd75d54d603b53e18df015de9bfce460a903353aba"
+    },
+    {
+      "target": "src/keyword-advisor-cloud.mjs",
+      "source": "src/keyword-advisor-cloud.mjs",
+      "sha256": "5c114c2c28f95c90b54e57c6eb7bad72a0f794c6b99dfb29af02747aad68f86c"
+    },
+    {
+      "target": "src/keyword-advisor-collector.mjs",
+      "source": "src/keyword-advisor-collector.mjs",
+      "sha256": "e10f78ddeac7dd78594feadafb12e69e6574a92913cba1f2699cbc653ffd3170"
+    },
+    {
+      "target": "src/keyword-advisor-status.mjs",
+      "source": "src/keyword-advisor-status.mjs",
+      "sha256": "ca9121720b5a28fa8fbd65cba43253b0d9f5664cff4123fb36cfb1adc5f75cfe"
+    },
+    {
+      "target": "src/keyword-analytics.mjs",
+      "source": "src/keyword-analytics.mjs",
+      "sha256": "3c5a244ef4971cda5194c1563b0fe04609b5735e5381f4cb376410ada4abca5c"
+    },
+    {
+      "target": "src/keyword-blog-exposure.mjs",
+      "source": "src/keyword-blog-exposure.mjs",
+      "sha256": "6d5cf61d4702930ab72712a28e4f614a57a4ad1a9d6cbd043c68f17801cdf3d9"
+    },
+    {
+      "target": "src/keyword-blog.mjs",
+      "source": "src/keyword-blog.mjs",
+      "sha256": "3d01d14369dab22fba263ddb63f0829734e54b4c8ce386047cddbfabc7ef5b7a"
+    },
+    {
+      "target": "src/keyword-cloud-api.mjs",
+      "source": "src/keyword-cloud-api.mjs",
+      "sha256": "a090b25885258b83e70f902e852d3777552a9797586a11628a33313f43fadc16"
+    },
+    {
+      "target": "src/keyword-cloud-store.mjs",
+      "source": "src/keyword-cloud-store.mjs",
+      "sha256": "a15657ae9e5bfb887e42df9344e050316cc539214d54f3ddf004737aa2fbfa7d"
+    },
+    {
+      "target": "src/keyword-daily-recommendations.mjs",
+      "source": "src/keyword-daily-recommendations.mjs",
+      "sha256": "1e722759706394ecbcf2519d11973080592c0816456717275b2929dc7a33d1a8"
+    },
+    {
+      "target": "src/keyword-feedback.mjs",
+      "source": "src/keyword-feedback.mjs",
+      "sha256": "51107811e64c714acad5ea19d5bb7e9fdf969ee7e9b2d376d0b0d843897c68e0"
+    },
+    {
+      "target": "src/keyword-protection.mjs",
+      "source": "src/keyword-protection.mjs",
+      "sha256": "ac822526fdf9a0c715c4ea22ce200f40587c722168f1da0335be98263c7ec3ac"
+    },
+    {
+      "target": "src/keyword-providers.mjs",
+      "source": "src/keyword-providers.mjs",
+      "sha256": "a02de0abf0e38f91d257a4fd78fb217cc56688bc21a60a10bbce582a1b256a92"
+    },
+    {
+      "target": "src/keyword-public-snapshot.mjs",
+      "source": "src/keyword-public-snapshot.mjs",
+      "sha256": "2ff1887006e6be1da24aca03a2ed79b44f52504a6fcbc4992897c5f78f3a091b"
+    },
+    {
+      "target": "src/keyword-recommendations.mjs",
+      "source": "src/keyword-recommendations.mjs",
+      "sha256": "b72caa90f80a24a93c9a93d7e66dd81a47a3b40d6c8b09c3c685f08d1f940908"
+    },
+    {
+      "target": "src/keyword-screen-rank.mjs",
+      "source": "src/keyword-screen-rank.mjs",
+      "sha256": "b5b3a3317fa7598b23424755d52c587d5071f0de5bd7a11b7f2ef7936d8d78c4"
+    },
+    {
+      "target": "src/keyword-server.mjs",
+      "source": "src/keyword-server.mjs",
+      "sha256": "0b76f1c60cd51ecdca27f7c6dbb1aa951953ba3baf810c4e3ae07f47642dc0bb"
+    },
+    {
+      "target": "src/keyword-trends.mjs",
+      "source": "src/keyword-trends.mjs",
+      "sha256": "658516a27aa6a2a3a6e6b3fcb9d5fbe8216d9d16ae064c0a7f9c9a6aa907fa59"
+    },
+    {
+      "target": "src/keyword-web/admin-tools.js",
+      "source": "src/keyword-web/admin-tools.js",
+      "sha256": "e1a05a2435b5e5f7a099600f706dc5cb6ca26690512648e5ff662c74bb1a9031"
+    },
+    {
+      "target": "src/keyword-web/advisor-sort.js",
+      "source": "src/keyword-web/advisor-sort.js",
+      "sha256": "86f9bb29dbf861f914d6946f45d17c9f728831f3f2b9f127dadb06da2368d6ce"
+    },
+    {
+      "target": "src/keyword-web/advisor-tools.js",
+      "source": "src/keyword-web/advisor-tools.js",
+      "sha256": "8f0be5d94b5bdcaa238c5de110c76d511a570853a4c74ac07e201eed8779781e"
+    },
+    {
+      "target": "src/keyword-web/advisor-topic-filter.js",
+      "source": "src/keyword-web/advisor-topic-filter.js",
+      "sha256": "76e414d99d3b71df2c26787719c05854dab4089c74fe0c14c590489624b7daad"
+    },
+    {
+      "target": "src/keyword-web/analytics-tools.js",
+      "source": "src/keyword-web/analytics-tools.js",
+      "sha256": "cd0d689f4036060d4aa63755502ae701bf3baa380e00be32aa3f33ec304b8f98"
+    },
+    {
+      "target": "src/keyword-web/app.js",
+      "source": "src/keyword-web/app.js",
+      "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
+    },
+    {
+      "target": "src/keyword-web/blog-exposure.js",
+      "source": "src/keyword-web/blog-exposure.js",
+      "sha256": "a3c37231814b64845cd4e8a9de0db7a0fe96b49368fff1c50f4865077be8b475"
+    },
+    {
+      "target": "src/keyword-web/blog-tools.js",
+      "source": "src/keyword-web/blog-tools.js",
+      "sha256": "4bed49047d237a1b5255d97716d8d010a11e30ae65c52f57798eff82d4c3d3f1"
+    },
+    {
+      "target": "src/keyword-web/content-fit.js",
+      "source": "src/keyword-web/content-fit.js",
+      "sha256": "462de6739ba460259db1627348643b808116f735961749f66439537a8255a260"
+    },
+    {
+      "target": "src/keyword-web/favicon.svg",
+      "source": "src/keyword-web/favicon.svg",
+      "sha256": "d1102978185eef7dafc13744d1d11cc420b29fb153059f743bc1e3d573240c7d"
+    },
+    {
+      "target": "src/keyword-web/feedback-tools.js",
+      "source": "src/keyword-web/feedback-tools.js",
+      "sha256": "8d79b8005211957b1344837192e0a35afb5e176ea28e91a0c78fe42c198c92f4"
+    },
+    {
+      "target": "src/keyword-web/guide.css",
+      "source": "src/keyword-web/guide.css",
+      "sha256": "5f650b2635467a1c78848456ba41d04871531b8eaa4b038af7a3b92a4326d5f6"
+    },
+    {
+      "target": "src/keyword-web/home-recommendations.js",
+      "source": "src/keyword-web/home-recommendations.js",
+      "sha256": "3349fad243695e4883bf4f17dd56885c5cfb9ab71fc8ab0a02e759964bad604a"
+    },
+    {
+      "target": "src/keyword-web/index.html",
+      "source": "src/keyword-web/index.html",
+      "sha256": "95da3d40530a0e18aba69b43c7c2e5d2e2da90973e206e622b5fd95c4c238f02"
+    },
+    {
+      "target": "src/keyword-web/paste-tools.js",
+      "source": "src/keyword-web/paste-tools.js",
+      "sha256": "cfcfea1d8df229900505ee635112e75703d7a6115d3d1d10b8979c93747c3fcc"
+    },
+    {
+      "target": "src/keyword-web/share-tools.js",
+      "source": "src/keyword-web/share-tools.js",
+      "sha256": "be36e151bf6e9de1e1ec52d55fcd6b52dce848bc7ea2280eece0994fbb1acc62"
+    },
+    {
+      "target": "src/keyword-web/style.css",
+      "source": "src/keyword-web/style.css",
+      "sha256": "eb244127044be6d9ca17738bcc320928a95619af7dba1f84102369cf46c408f6"
+    },
+    {
+      "target": "src/keyword-web/table-scroll.js",
+      "source": "src/keyword-web/table-scroll.js",
+      "sha256": "8759d9837bc9851d26e82066a208580e35fc9cdc6f665bacfc5e02ea3660355b"
+    },
+    {
+      "target": "src/keyword-web/table-sort.js",
+      "source": "src/keyword-web/table-sort.js",
+      "sha256": "4259d2fd478f39e9f9b012c1319d33e68a725e2bb25848d011000d86b6f145b9"
+    },
+    {
+      "target": "src/keyword-web/topic-presets.js",
+      "source": "src/keyword-web/topic-presets.js",
+      "sha256": "6391c0bc2ead5d7b9a7aeaffcb991ea72174c48c674c1e32deefb2277699bbd9"
+    },
+    {
+      "target": "src/keyword-web/workbench.js",
+      "source": "src/keyword-web/workbench.js",
+      "sha256": "3c7ee41de0d5583b42498e954e27bef40aa667f08a17d80b8892aaf1b2941d24"
+    },
+    {
+      "target": "src/trend-sources.mjs",
+      "source": "src/trend-sources.mjs",
+      "sha256": "c10dcd7b3c05081af303f4a621138171a2947fb6560eda8948f0587bb05ac181"
+    },
+    {
+      "target": "test/keyword-advisor-cloud.test.mjs",
+      "source": "test/keyword-advisor-cloud.test.mjs",
+      "sha256": "bff5c98c4748a772079d2b334d5000537fbff7d52217327111e3cb0c6cfa017a"
+    },
+    {
+      "target": "test/keyword-advisor-collector.test.mjs",
+      "source": "test/keyword-advisor-collector.test.mjs",
+      "sha256": "938776f7c03f2d6f9069035a0b918d57ae1c1d65374f840d1f7b766227c9d334"
+    },
+    {
+      "target": "test/keyword-advisor-sort.test.mjs",
+      "source": "test/keyword-advisor-sort.test.mjs",
+      "sha256": "965097d6ad8087b47c204898fd5e0eb7dfc7c698e7ade30c40fcda3b2d9e0c91"
+    },
+    {
+      "target": "test/keyword-advisor-status.test.mjs",
+      "source": "test/keyword-advisor-status.test.mjs",
+      "sha256": "bcc51b366041a6f584e3fb1e92ae5d4230fb6b9a8fcaf610c3b9cfaba6d1b300"
+    },
+    {
+      "target": "test/keyword-advisor-topic-filter.test.mjs",
+      "source": "test/keyword-advisor-topic-filter.test.mjs",
+      "sha256": "e40547ae57a858378710287fdf2b56838d2e669adcebe090086a8bca45faca32"
+    },
+    {
+      "target": "test/keyword-advisor.test.mjs",
+      "source": "test/keyword-advisor.test.mjs",
+      "sha256": "d40ab075c0091a4aeedcf292729ead8c681d23d344c78290fdf889885c0ac683"
+    },
+    {
+      "target": "test/keyword-analytics.test.mjs",
+      "source": "test/keyword-analytics.test.mjs",
+      "sha256": "a337b6710a3cfa32aeda641f08b97561b6579ee0df19166a20956a50ea30a608"
+    },
+    {
+      "target": "test/keyword-auth-helper.mjs",
+      "source": "test/keyword-auth-helper.mjs",
+      "sha256": "297e5e56b140bdb45789eea35aa4fd26c5fbb4ac3ee16fb040bd4bee44d20748"
+    },
+    {
+      "target": "test/keyword-blog-exposure.test.mjs",
+      "source": "test/keyword-blog-exposure.test.mjs",
+      "sha256": "08a97d54a165413ca3c4cee188b2ad6e1dcdebcebfd2418d2ab672be8e04a7a9"
+    },
+    {
+      "target": "test/keyword-blog.test.mjs",
+      "source": "test/keyword-blog.test.mjs",
+      "sha256": "4725ed114ab900ba12a082ae357c97b340134108ccf971ce4fbfb18741eb2e45"
+    },
+    {
+      "target": "test/keyword-cloud.test.mjs",
+      "source": "test/keyword-cloud.test.mjs",
+      "sha256": "17b2423e896298c73ee0ef5f34a35e669e929e9691c4baeaded6f779624d17b5"
+    },
+    {
+      "target": "test/keyword-content-fit.test.mjs",
+      "source": "test/keyword-content-fit.test.mjs",
+      "sha256": "3a6574f06aef8e7dd45c069fed37100c578e432ef88f32e0489433de39a1aaa2"
+    },
+    {
+      "target": "test/keyword-daily-recommendations.test.mjs",
+      "source": "test/keyword-daily-recommendations.test.mjs",
+      "sha256": "64ab9a4a9c9de489d698315a35dceb3fd97e9205301f6d3ba7bd16c196621ab5"
+    },
+    {
+      "target": "test/keyword-deploy-integrity.test.mjs",
+      "source": "test/keyword-deploy-integrity.test.mjs",
+      "sha256": "1cd7c60f3545a5a266c13c07d721455284f194e7ea894d056bf26c403601484e"
+    },
+    {
+      "target": "test/keyword-feedback.test.mjs",
+      "source": "test/keyword-feedback.test.mjs",
+      "sha256": "153cb038f4c06aecae47eeadb10664590703997f118c506c148a5eef3ba9f3e5"
+    },
+    {
+      "target": "test/keyword-history-ownership.test.mjs",
+      "source": "test/keyword-history-ownership.test.mjs",
+      "sha256": "cadce59a54d8ff61f82319d31af211933f4463762d0bda07ad7567661a2cf872"
+    },
+    {
+      "target": "test/keyword-http-body.test.mjs",
+      "source": "test/keyword-http-body.test.mjs",
+      "sha256": "a701d15a3779455e108e632dbd9c3319ecfeff25ecda9096f9f16fa2b05ba233"
+    },
+    {
+      "target": "test/keyword-live-http.test.mjs",
+      "source": "test/keyword-live-http.test.mjs",
+      "sha256": "34878dde51c3f41306214a6ee0187736f1289dc1fe87f4186273d6c24c6e0ae3"
+    },
+    {
+      "target": "test/keyword-protection.test.mjs",
+      "source": "test/keyword-protection.test.mjs",
+      "sha256": "45ebb73887dd104c6b1dbb664b74fb1916946438f57df92f897241cabc05fdb2"
+    },
+    {
+      "target": "test/keyword-recommendations.test.mjs",
+      "source": "test/keyword-recommendations.test.mjs",
+      "sha256": "0d8ef49b128a7f750fb84e75ec8d1d2dc21148fca9c24d703c1140d3ce9f5185"
+    },
+    {
+      "target": "test/keyword-screen-rank.test.mjs",
+      "source": "test/keyword-screen-rank.test.mjs",
+      "sha256": "6915041040db8658e8ac5c76ba1e1ee7926c55691fcab689821394f86a4c055a"
+    },
+    {
+      "target": "test/keyword-security.test.mjs",
+      "source": "test/keyword-security.test.mjs",
+      "sha256": "0a16b89ca313a6cf0e22bacb1b9f863c20ab3caa5083760d1cc47ca47fe02ec4"
+    },
+    {
+      "target": "test/keyword-table-sort.test.mjs",
+      "source": "test/keyword-table-sort.test.mjs",
+      "sha256": "c02e3effc71b22d6d58935b66ff0b8fa905bbd2e2b23153b11e2ffaf738c186d"
+    },
+    {
+      "target": "test/keyword-topic-presets.test.mjs",
+      "source": "test/keyword-topic-presets.test.mjs",
+      "sha256": "69738c80206f73b22d7b05dca92a16a9842010ebcc47ea892c9ad348ff645091"
+    },
+    {
+      "target": "test/keyword-trends.test.mjs",
+      "source": "test/keyword-trends.test.mjs",
+      "sha256": "d8216574da7eeea7af44243c2c33f2257cb3b760fce208bb2e11650c42c0c534"
+    },
+    {
+      "target": "test/keyword-workbench.test.mjs",
+      "source": "test/keyword-workbench.test.mjs",
+      "sha256": "5a16b7ecb5d9b1f4a26eee2dbd99664186e75f5aceed70f820041cd77b80b842"
+    },
+    {
+      "target": "test/keyword.test.mjs",
+      "source": "test/keyword.test.mjs",
+      "sha256": "f25d97e3d15777738a3a75e79c54e1648f7e93333c3b34e7c8d8bfc8270dc13d"
+    },
+    {
+      "target": "vercel.json",
+      "source": null,
+      "sha256": "77cc50e4dc8bec01213514eb4e45428bb2b769efc25f31425aa4dd64c2d76dff"
+    }
+  ]
+}
