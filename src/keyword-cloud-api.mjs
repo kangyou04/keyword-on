@@ -1,3 +1,4 @@
+import {recordAdvisorEvent,advisorMonitorView} from './keyword-advisor-status.mjs';
 import {validateAdvisorSnapshot,advisorPeriod} from './keyword-advisor-cloud.mjs';
 import {freshRecommendations,refreshDailyRecommendations} from './keyword-daily-recommendations.mjs';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
@@ -35,18 +36,19 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       const origin=new URL(env.PUBLIC_ORIGIN).origin;
       if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
       const requestPath=new URL(req.url,origin).pathname;
-      if(['/api/cron/recommendations','/api/cron/advisor'].includes(requestPath)){
+      if(['/api/cron/recommendations','/api/cron/advisor','/api/cron/advisor-status'].includes(requestPath)){
         const credential=req.headers.authorization?.replace(/^Bearer /,'');
-        if(req.method!==(requestPath.endsWith('/advisor')?'POST':'GET')||!credential||! /^[A-Za-z0-9_-]{43}$/.test(credential))throw fail('인증이 필요합니다.',401);
+        if(req.method!==(requestPath==='/api/cron/recommendations'?'GET':'POST')||!credential||! /^[A-Za-z0-9_-]{43}$/.test(credential))throw fail('인증이 필요합니다.',401);
         db=getStore();if(!await db.limit('cron-auth:'+fingerprint(String(req.headers['x-vercel-forwarded-for']||'unknown'))+':'+Math.floor(Date.now()/60000),10,120))throw fail('요청이 많습니다.',429);const expected=await db.get('daily-cron-auth');
         if(!expected||!timingSafeEqual(Buffer.from(fingerprint(credential)),Buffer.from(expected)))throw fail('인증이 필요합니다.',401);
-        if(requestPath==='/api/cron/advisor'){
+        if(['/api/cron/advisor','/api/cron/advisor-status'].includes(requestPath)){
           if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw fail('JSON 형식이 필요합니다.',415);
           let raw;if(req.body!==undefined)raw=typeof req.body==='string'||Buffer.isBuffer(req.body)?String(req.body):JSON.stringify(req.body);else{const chunks=[];let bytes=0;for await(const chunk of req){bytes+=Buffer.byteLength(chunk);if(bytes>524288)throw fail('자료가 너무 큽니다.',413);chunks.push(Buffer.from(chunk));}raw=Buffer.concat(chunks).toString('utf8');}
           if(Buffer.byteLength(raw)>524288)throw fail('자료가 너무 큽니다.',413);
+          if(requestPath==='/api/cron/advisor-status'){let event;try{if(Buffer.byteLength(raw)>2048)throw Error('상태 요청이 너무 큽니다.');event=JSON.parse(raw);if(event.state==='succeeded')throw Error('성공 상태는 자료 저장 시 기록합니다.');await recordAdvisorEvent(db,event);}catch(error){throw fail(error.message,400);}return json(200,{ok:true});}
           let value;try{value=validateAdvisorSnapshot(JSON.parse(raw));}catch(error){throw fail(error.message,400);}
           const lock=await db.lock();if(!lock)throw fail('다른 수집이 진행 중입니다.',429);
-          try{const current=await db.get('advisor');if(current&&(current.period>value.period||current.period===value.period&&Date.parse(current.capturedAt)>=Date.parse(value.capturedAt)))return json(200,{ok:true,skipped:true,period:current.period});await db.set('advisor',value,7776000);return json(200,{ok:true,period:value.period,rows:value.rows.length,topics:value.coverage.collected});}finally{await db.unlock(lock);}
+          try{const current=await db.get('advisor');if(current&&(current.period>value.period||current.period===value.period&&Date.parse(current.capturedAt)>=Date.parse(value.capturedAt)))return json(200,{ok:true,skipped:true,period:current.period});await db.set('advisor',value,7776000);await recordAdvisorEvent(db,{state:'succeeded'});return json(200,{ok:true,period:value.period,rows:value.rows.length,topics:value.coverage.collected});}finally{await db.unlock(lock);}
         }
         if(!configured('searchad')||!configured('naver'))throw fail('자동 추천 API 설정이 필요합니다.',503);
         const state=await refreshDailyRecommendations({db,providers:dailyProviders,config,budgets,risingProvider,seed});
@@ -86,6 +88,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       }
       if(path==='/api/admin/session'&&req.method==='GET')return json(200,{authenticated:await admin(),publicDeployment:true});
       if(path==='/api/admin/logout'&&req.method==='POST'){if(token)await db.delete('session:'+fingerprint(token));res.appendHeader('Set-Cookie','keyword_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0');return json(200,{ok:true});}
+      if(path==='/api/admin/advisor-status'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);return json(200,advisorMonitorView(await db.get('advisor-monitor')||{},await db.get('advisor')||seed.advisor||{}));}
       if(path==='/api/admin/usage'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);return json(200,{budgets,...await db.usage(Object.keys(budgets)),publicDeployment:true});}
       if(path==='/api/feedback'&&req.method==='GET'){if(!await admin())throw fail('관리자만 확인할 수 있습니다.',401);return json(200,{items:await db.feedbackList()});}
       if(path==='/api/feedback'&&req.method==='POST'){
