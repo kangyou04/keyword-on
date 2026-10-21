@@ -264,7 +264,7 @@
     {
       "target": "src/keyword-server.mjs",
       "source": "src/keyword-server.mjs",
-      "sha256": "0b76f1c60cd51ecdca27f7c6dbb1aa951953ba3baf810c4e3ae07f47642dc0bb"
+      "sha256": "143e6fde9f62cb7f95f2ecdc36547163d0484253277c164b017688f0bc1ee04d"
     },
     {
       "target": "src/keyword-trends.mjs",

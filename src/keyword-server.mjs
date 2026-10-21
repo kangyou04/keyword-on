@@ -272,6 +272,7 @@ export async function createKeywordServer({ dataDir = resolve(root, '../data/key
       if (url.pathname.startsWith('/api/')) return json(404, { error: 'not_found', message: '없는 API입니다.' });
       if (req.method !== 'GET') return json(405, { error: 'method', message: '허용되지 않는 요청 방식입니다.' });
       let pathname; try { pathname = decodeURIComponent(url.pathname); } catch { return json(400, { error: 'path', message: '잘못된 경로입니다.' }); }
+      if(pathname.includes('\\'))return json(403,{error:'path',message:'허용되지 않는 경로입니다.'});
       const file = resolve(webRoot, `.${pathname === '/' ? '/index.html' : pathname}`);
       if (!file.startsWith(resolve(webRoot) + '/'.replace('/', process.platform === 'win32' ? '\\' : '/'))) return json(403, { error: 'path', message: '허용되지 않는 경로입니다.' });
       const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
