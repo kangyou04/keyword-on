@@ -17,6 +17,7 @@ jobs:
           persist-credentials: false
       - name: Collect all topics and upload validated public aggregates
         env:
+          NAVER_BROWSER: '1'
           NID_AUT: ${{ secrets.NID_AUT }}
           NID_SES: ${{ secrets.NID_SES }}
           KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}

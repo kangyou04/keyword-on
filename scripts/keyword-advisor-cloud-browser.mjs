@@ -1,0 +1,29 @@
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+export async function openAdvisorCloudBrowser(){
+ const profile=await mkdtemp(join(tmpdir(),'keyword-advisor-'));
+ const child=spawn('/usr/bin/google-chrome',['--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});let launchError=false;child.on('error',()=>{launchError=true;});
+ let socket;const pending=new Map();let sequence=0;
+ const close=async()=>{socket?.close();child.kill('SIGTERM');await pause(300);if(child.exitCode===null)child.kill('SIGKILL');await rm(profile,{recursive:true,force:true}).catch(()=>{});};
+ try{
+  let port;for(let i=0;i<100;i++){if(launchError||child.exitCode!==null)throw Error('Cloud Chrome could not start.');try{port=Number((await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]);if(port)break;}catch{}await pause(100);}
+  if(!Number.isInteger(port))throw Error('Cloud Chrome did not become ready.');
+  const list=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();const target=list.find(row=>row.type==='page');if(!target)throw Error('Cloud Chrome page unavailable.');
+  const ws=new URL(target.webSocketDebuggerUrl);if(ws.hostname!=='127.0.0.1'||Number(ws.port)!==port)throw Error('Unexpected Chrome endpoint.');
+  socket=new WebSocket(ws);socket.addEventListener('message',event=>{const data=JSON.parse(event.data);const item=pending.get(data.id);if(item){pending.delete(data.id);clearTimeout(item.timer);data.error?item.reject(Error('Cloud browser command failed.')):item.resolve(data.result);}});
+  await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',()=>reject(Error('Cloud Chrome connection failed.')),{once:true});});
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('Cloud browser command timed out.'));},25000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}));});
+  await send('Network.enable');
+  await send('Network.setCookies',{cookies:['NID_AUT','NID_SES'].map(name=>{const value=process.env[name];if(!value||/[;\r\n]/.test(value))throw Error('Naver session is not configured.');return {name,value,domain:'.naver.com',path:'/',secure:true,httpOnly:true};})});
+  await send('Page.navigate',{url:'https://creator-advisor.naver.com/'});
+  for(let i=0;i<50;i++){await pause(200);const state=await send('Runtime.evaluate',{expression:'({host:location.hostname,ready:document.readyState})',returnByValue:true});const value=state.result?.value;if(value?.host==='nid.naver.com')throw Error('Cloud Naver browser requires interactive login or verification. Collection stopped.');if(value?.host==='creator-advisor.naver.com'&&value.ready==='complete')break;}
+  return {close,fetchImpl:async url=>{
+   if(new URL(url).origin!=='https://creator-advisor.naver.com')throw Error('Unexpected collection origin.');
+   const expression='(async()=>{const r=await fetch('+JSON.stringify(String(url))+',{credentials:"include",redirect:"error",signal:AbortSignal.timeout(15000)});return {status:r.status,text:await r.text()};})()';
+   const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails||!result.result?.value)throw Error('Cloud browser request failed.');const value=result.result.value;return {status:value.status,ok:value.status>=200&&value.status<300,text:async()=>value.text};
+  }};
+ }catch(error){await close();throw error;}
+}
