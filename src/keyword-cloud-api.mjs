@@ -24,6 +24,7 @@ export function cloudOptions(body) {
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
 export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
+  const publicOrigin=env.KEYWORD_PUBLIC_ORIGIN||env.PUBLIC_ORIGIN;
   const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
   const config={searchad:{apiKey:env.SEARCHAD_API_KEY,secretKey:env.SEARCHAD_SECRET_KEY,customerId:env.SEARCHAD_CUSTOMER_ID},naver:{clientId:env.NAVER_CLIENT_ID,clientSecret:env.NAVER_CLIENT_SECRET,mode:env.NAVER_API_MODE||'HUB'}};
@@ -32,8 +33,8 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
     const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(JSON.stringify(value));};
     let db;
     try{
-      if(env.VERCEL!=='1'||!env.PUBLIC_ORIGIN||new URL(env.PUBLIC_ORIGIN).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
-      const origin=new URL(env.PUBLIC_ORIGIN).origin;
+      if(env.VERCEL!=='1'||!publicOrigin||new URL(publicOrigin).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
+      const origin=new URL(publicOrigin).origin;
       if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
       const requestPath=new URL(req.url,origin).pathname;
       if(['/api/cron/recommendations','/api/cron/advisor','/api/cron/advisor-status'].includes(requestPath)){

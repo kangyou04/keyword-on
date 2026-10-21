@@ -32,6 +32,6 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           const token=process.env.KEYWORD_CRON_TOKEN;if(!token)process.exit(0);
-          const response=await fetch('https://keyword-on-kangyou04.vercel.app/api/cron/advisor-status',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({state:'failed',code:'RUNNER_FAILED',runId:process.env.GITHUB_RUN_ID}),signal:AbortSignal.timeout(15000)}).catch(()=>null);
+          const response=await fetch('https://keyword-on.vercel.app/api/cron/advisor-status',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({state:'failed',code:'RUNNER_FAILED',runId:process.env.GITHUB_RUN_ID}),signal:AbortSignal.timeout(15000)}).catch(()=>null);
           if(!response?.ok)console.error('Collection status could not be reported.');
           NODE
