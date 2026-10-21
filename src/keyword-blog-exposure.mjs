@@ -6,6 +6,21 @@ export function postIdentity(input){
  return /^\d{1,25}$/.test(number||'')?`${id.toLowerCase()}/${number}`:null;}catch{return null;}
 }
 const keyFor=post=>'exposure:v1:'+createHash('sha256').update(JSON.stringify([postIdentity(post.link),post.title])).digest('hex');
+export async function checkPostRank(input,keyword,{cache,search,admit,now=Date.now()}={}){
+ const identity=postIdentity(input),query=typeof keyword==='string'?keyword.trim().replace(/\s+/g,' '):'';
+ if(!identity||!query||query.length>100||/[\u0000-\u001f\u007f]/.test(query))throw Object.assign(new Error('네이버 글 주소와 1~100자 키워드를 입력해 주세요.'),{status:400});
+ const digest=value=>createHash('sha256').update(value).digest('hex'),key='post-rank:v1:'+digest(JSON.stringify([identity,query])),shared='rank-query:v1:'+digest(query),cached=await cache.get(key);
+ if(cached&&now-cached.at<(cached.value.state==='error'?300000:3600000))return {...cached.value,cached:true};
+ try{
+  let results=await cache.get(shared);
+  if(!results||now-results.at>=3600000){await admit();const response=await search(query);results={at:now,identities:response.items.map(item=>postIdentity(item.link))};await cache.set(shared,results,172800);}
+  const index=results.identities.indexOf(identity),value={state:index>=0?'found':'not_found',keyword:query,postUrl:`https://blog.naver.com/${identity}`,position:index>=0?index+1:null,examined:results.identities.length,checkedAt:new Date(results.at).toISOString(),scope:'네이버 블로그 검색 API · 정확도순 상위 100개 · 통합검색 화면의 순위와 다를 수 있습니다.'};
+  await cache.set(key,{at:results.at,value});return {...value,cached:results.at!==now};
+ }catch(error){const message=error.status===429?'호출 한도로 새 순위 조회를 중지했습니다.':error.status===503?'검색 API 연결 상태를 확인해 주세요.':'검색 요청에 실패했습니다. 잠시 후 다시 확인해 주세요.';
+  if(cached&&cached.value.state!=='error')return {...cached.value,cached:true,stale:true,message:message+' 이전 결과를 표시합니다.'};
+  const value={state:'error',keyword:query,message,attemptedAt:new Date(now).toISOString()};await cache.set(key,{at:now,value});return value;
+ }
+}
 export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,admit,now=Date.now()}={}){
  const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>15||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
  let admitted=false;const admission=async()=>{if(!admitted){await admit();admitted=true;}};
