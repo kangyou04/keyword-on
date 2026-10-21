@@ -189,7 +189,7 @@
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
       "source": "scripts/keyword-advisor-cloud-browser.mjs",
-      "sha256": "9c5442b1891bfbb32ac0be880efd978c3f3c2f7a5bd3be2d06ae5e6740461c18"
+      "sha256": "471bfe003e83369e63242dcd96ebcbdd47d136eb29caf52e7f412b35fb162339"
     },
     {
       "target": "scripts/run-keyword-tests.mjs",

@@ -19,6 +19,7 @@ export async function openAdvisorCloudBrowser({cdpEndpoint}={}){
   await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',()=>reject(Error('Cloud Chrome connection failed.')),{once:true});});
   const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('Cloud browser command timed out.'));},25000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}));});
   await send('Network.enable');
+  await send('Emulation.setTimezoneOverride',{timezoneId:'Asia/Seoul'});
   if(!cdpEndpoint)await send('Network.setCookies',{cookies:['NID_AUT','NID_SES'].map(name=>{const value=process.env[name];if(!value||/[;\r\n]/.test(value))throw Error('Naver session is not configured.');return {name,value,domain:'.naver.com',path:'/',secure:true,httpOnly:true};})});
   await send('Page.navigate',{url:'https://creator-advisor.naver.com/'});
   for(let i=0;i<50;i++){await pause(200);const state=await send('Runtime.evaluate',{expression:'({host:location.hostname,ready:document.readyState})',returnByValue:true});const value=state.result?.value;if(value?.host==='nid.naver.com')throw Error('Cloud Naver browser requires interactive login or verification. Collection stopped.');if(value?.host==='creator-advisor.naver.com'&&value.ready==='complete')break;}
