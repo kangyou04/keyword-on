@@ -16,6 +16,13 @@ test('public cloud API enforces trusted host/IP, private feedback and persisted 
  const snapshot={version:1,period:advisorPeriod(),capturedAt:new Date().toISOString(),rows:advisorTopics.map(topic=>({topic,keyword:'fixture',rank:1,ratio:.01,rankChange:null,period:advisorPeriod()}))};
  assert.equal((await call('/api/cron/advisor',snapshot,{Authorization:'Bearer '+cronToken})).status,200);
  assert.equal((await call('/api/advisor/data')).data.coverage.collected,32);
+ const main={period:advisorPeriod(),capturedAt:new Date().toISOString(),contents:[{title:'메인 시험 제목',url:'https://blog.naver.com/fixture/123'}],referrers:[{referrerDomain:'네이버 메인',ratio:0.8}]};
+ assert.equal((await call('/api/cron/advisor',{...snapshot,capturedAt:new Date(Date.now()+1000).toISOString(),main},{Authorization:'Bearer '+cronToken})).status,200);
+ assert.equal((await call('/api/advisor/data')).data.main.contents.length,1);
+ assert.equal((await call('/api/cron/advisor',{...snapshot,capturedAt:new Date(Date.now()+2000).toISOString(),mainError:'COLLECTION_FAILED'},{Authorization:'Bearer '+cronToken})).status,200);
+ const keptMain=(await call('/api/advisor/data')).data;assert.equal(keptMain.main.contents.length,1);assert.equal(keptMain.mainError,'COLLECTION_FAILED');
+ assert.equal((await call('/api/cron/advisor',{...snapshot,main:{...main,contents:[{title:'bad',url:'https://evil.example'}]}},{Authorization:'Bearer '+cronToken})).status,400);
+
  assert.equal((await call('/api/cron/advisor',{...snapshot,rows:[]},{Authorization:'Bearer '+cronToken})).status,400);
  assert.equal((await call('/api/advisor/data')).data.rows.length,32);
  assert.equal((await call('/api/admin/analytics')).status,401);assert.equal((await call('/api/admin/advisor-status')).status,401);

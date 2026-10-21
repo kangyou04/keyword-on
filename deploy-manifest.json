@@ -24,7 +24,7 @@
     {
       "target": "public/admin-tools.js",
       "source": "src/keyword-web/admin-tools.js",
-      "sha256": "e1a05a2435b5e5f7a099600f706dc5cb6ca26690512648e5ff662c74bb1a9031"
+      "sha256": "d711d31cbf9178448318f908abf65778a1131b1948c58ef2269a3f9f96b8e7b5"
     },
     {
       "target": "public/advisor-sort.js",
@@ -104,7 +104,12 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "e58353454f027ae40903b9a719d7e30d41469abeda934a5c966fa35f9105952d"
+      "sha256": "e12e09a575d135bec5f40548c8155746f9e63331d3624a4d9100fa75796beb9e"
+    },
+    {
+      "target": "public/main-inflow.js",
+      "source": "src/keyword-web/main-inflow.js",
+      "sha256": "0ea331aaa5ebe00e4c40706ba3f09ddda6473b3ac4c943f4983b1b7a96683cd3"
     },
     {
       "target": "public/paste-tools.js",
@@ -154,17 +159,17 @@
     {
       "target": "public/writing-model.js",
       "source": "src/keyword-web/writing-model.js",
-      "sha256": "9d6af26b48e0cad837a9b522149aa1fb024920d8addbed2de76e987d88f67c6b"
+      "sha256": "57bb4c0f46a73db5aaee48c1763a27724b0005e6be1c6f008cb04bc064b3998c"
     },
     {
       "target": "public/writing-tools.js",
       "source": "src/keyword-web/writing-tools.js",
-      "sha256": "46ee3bc6a432fc66f41f8c72d777d02ff76dca14bf875c7ed7c076d777a56920"
+      "sha256": "3b077484bab14e0e9b1c37c3a288dbef152860b03077f3a396b1f6e3d5a1a26b"
     },
     {
       "target": "public/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "b176794db9a9e2bcb6c3d303dc6e606a7a8ec4385d008b16751a098628df2105"
+      "sha256": "ec754e753e2c23499746908c24c48515e1abc01829083020293c4073d54604ff"
     },
     {
       "target": "scripts/check-keyword-deploy.mjs",
@@ -179,12 +184,12 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "e5a48a730282741743ec11ccba9f51871ed28f1dbe40e6c68e9f17a54581bece"
+      "sha256": "b83b4939ec3a7ea594edc392b692db89f1a5b7a14ff1b2ab25d1446338c45456"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
       "source": "scripts/keyword-advisor-cloud-browser.mjs",
-      "sha256": "6e860b4bc3b5ed21a9b7e3021239a0fb61ea48a15fb566016c80a3f1471c30d7"
+      "sha256": "9c5442b1891bfbb32ac0be880efd978c3f3c2f7a5bd3be2d06ae5e6740461c18"
     },
     {
       "target": "scripts/run-keyword-tests.mjs",
@@ -209,7 +214,7 @@
     {
       "target": "src/keyword-advisor-cloud.mjs",
       "source": "src/keyword-advisor-cloud.mjs",
-      "sha256": "5c114c2c28f95c90b54e57c6eb7bad72a0f794c6b99dfb29af02747aad68f86c"
+      "sha256": "cc43653f0322a762159e3c475137e9883cedb0f36a71db61b762ea9fdf281665"
     },
     {
       "target": "src/keyword-advisor-collector.mjs",
@@ -217,9 +222,14 @@
       "sha256": "e10f78ddeac7dd78594feadafb12e69e6574a92913cba1f2699cbc653ffd3170"
     },
     {
+      "target": "src/keyword-advisor-main.mjs",
+      "source": "src/keyword-advisor-main.mjs",
+      "sha256": "da82bdb90a6300e2a92ac6a997b69f2f52a3593592f95799bcdb7c7c6129869a"
+    },
+    {
       "target": "src/keyword-advisor-status.mjs",
       "source": "src/keyword-advisor-status.mjs",
-      "sha256": "ca9121720b5a28fa8fbd65cba43253b0d9f5664cff4123fb36cfb1adc5f75cfe"
+      "sha256": "c4b0eae876ecfa56081b3a6844e85e589a956346e814278cccea97eaf6f111a6"
     },
     {
       "target": "src/keyword-analytics.mjs",
@@ -239,7 +249,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "a090b25885258b83e70f902e852d3777552a9797586a11628a33313f43fadc16"
+      "sha256": "ac6d40c3cad009a6851babbda9cbb2e2be09cc820e42ed0cc73e9675dd13c091"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -284,7 +294,7 @@
     {
       "target": "src/keyword-server.mjs",
       "source": "src/keyword-server.mjs",
-      "sha256": "143e6fde9f62cb7f95f2ecdc36547163d0484253277c164b017688f0bc1ee04d"
+      "sha256": "feb5a7034e9d90794c6616c2be7113794f0783e7e65c367b3c87c134c671d14a"
     },
     {
       "target": "src/keyword-trends.mjs",
@@ -294,7 +304,7 @@
     {
       "target": "src/keyword-web/admin-tools.js",
       "source": "src/keyword-web/admin-tools.js",
-      "sha256": "e1a05a2435b5e5f7a099600f706dc5cb6ca26690512648e5ff662c74bb1a9031"
+      "sha256": "d711d31cbf9178448318f908abf65778a1131b1948c58ef2269a3f9f96b8e7b5"
     },
     {
       "target": "src/keyword-web/advisor-sort.js",
@@ -359,7 +369,12 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "e58353454f027ae40903b9a719d7e30d41469abeda934a5c966fa35f9105952d"
+      "sha256": "e12e09a575d135bec5f40548c8155746f9e63331d3624a4d9100fa75796beb9e"
+    },
+    {
+      "target": "src/keyword-web/main-inflow.js",
+      "source": "src/keyword-web/main-inflow.js",
+      "sha256": "0ea331aaa5ebe00e4c40706ba3f09ddda6473b3ac4c943f4983b1b7a96683cd3"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
@@ -399,17 +414,17 @@
     {
       "target": "src/keyword-web/writing-model.js",
       "source": "src/keyword-web/writing-model.js",
-      "sha256": "9d6af26b48e0cad837a9b522149aa1fb024920d8addbed2de76e987d88f67c6b"
+      "sha256": "57bb4c0f46a73db5aaee48c1763a27724b0005e6be1c6f008cb04bc064b3998c"
     },
     {
       "target": "src/keyword-web/writing-tools.js",
       "source": "src/keyword-web/writing-tools.js",
-      "sha256": "46ee3bc6a432fc66f41f8c72d777d02ff76dca14bf875c7ed7c076d777a56920"
+      "sha256": "3b077484bab14e0e9b1c37c3a288dbef152860b03077f3a396b1f6e3d5a1a26b"
     },
     {
       "target": "src/keyword-web/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "b176794db9a9e2bcb6c3d303dc6e606a7a8ec4385d008b16751a098628df2105"
+      "sha256": "ec754e753e2c23499746908c24c48515e1abc01829083020293c4073d54604ff"
     },
     {
       "target": "src/trend-sources.mjs",
@@ -469,7 +484,7 @@
     {
       "target": "test/keyword-cloud.test.mjs",
       "source": "test/keyword-cloud.test.mjs",
-      "sha256": "17b2423e896298c73ee0ef5f34a35e669e929e9691c4baeaded6f779624d17b5"
+      "sha256": "697548283e0e33e101e8098de9fbfd80322f66a3a1a9eb66c0bef1b66e77cacb"
     },
     {
       "target": "test/keyword-content-fit.test.mjs",
@@ -505,6 +520,11 @@
       "target": "test/keyword-live-http.test.mjs",
       "source": "test/keyword-live-http.test.mjs",
       "sha256": "34878dde51c3f41306214a6ee0187736f1289dc1fe87f4186273d6c24c6e0ae3"
+    },
+    {
+      "target": "test/keyword-main-inflow.test.mjs",
+      "source": "test/keyword-main-inflow.test.mjs",
+      "sha256": "c2b53ea8a44346d1f92af98258ceb41faa1c103dd19d996008508e54b3171d18"
     },
     {
       "target": "test/keyword-protection.test.mjs",

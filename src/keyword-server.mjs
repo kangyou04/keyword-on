@@ -117,8 +117,9 @@ export async function createKeywordServer({ dataDir = resolve(root, '../data/key
       if (url.pathname === '/api/status' && req.method === 'GET') return json(200, status());
       if (url.pathname === '/api/advisor/status' && req.method === 'GET') return json(200, advisorStarting ? { ...advisorStatus(), state: 'connecting', message: '전용 브라우저와 수집기를 연결하고 있습니다.' } : advisorStatus());
       if (url.pathname === '/api/advisor/data' && req.method === 'GET') {
-        if (advisor) return json(200, await advisor.getData());
-        try { const value = JSON.parse(await readFile(join(dataDir, 'advisor-live.json'), 'utf8')); return json(200, { ...value, stale: true, message: '마지막 성공 자료입니다. 자동 수집 상태를 확인하세요.' }); }
+        let main;try{main=JSON.parse(await readFile(join(dataDir,'advisor-main.json'),'utf8'));}catch{}
+        if (advisor) return json(200, {...await advisor.getData(),...(main?{main}:{})});
+        try { const value = JSON.parse(await readFile(join(dataDir, 'advisor-live.json'), 'utf8')); return json(200, { ...value, ...(main?{main}:{}), stale: true, message: '마지막 성공 자료입니다. 자동 수집 상태를 확인하세요.' }); }
         catch { return json(200, { rows: [], source: 'NAVER Creator Advisor', message: '아직 실제 통신으로 수집한 자료가 없습니다.' }); }
       }
       if (url.pathname === '/api/advisor/start' && req.method === 'POST') {

@@ -6,11 +6,11 @@ const token=process.env.KEYWORD_CRON_TOKEN,runId=process.env.GITHUB_RUN_ID;let s
 async function report(state,code){if(!token)throw Error('Cloud upload credential is not configured.');const response=await fetch(origin+'/api/cron/advisor-status',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({state,...(code?{code}:{}),...(runId?{runId}:{})}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('Collection status could not be saved.');}
 try{
  const current=await(await fetch(origin+'/api/advisor/data',{signal:AbortSignal.timeout(15000)})).json();
- if(current.period>=advisorPeriod()&&current.coverage?.collected===32){await report('skipped');console.log('All 32 topics already collected for the latest daily period.');process.exit(0);}
+ if(current.period>=advisorPeriod()&&current.coverage?.collected===32&&current.main?.period>=advisorPeriod()&&!current.mainError){await report('skipped');console.log('All 32 topics already collected for the latest daily period.');process.exit(0);}
  await report('started');
  const cookie=['NID_AUT','NID_SES'].map(name=>{const value=process.env[name];if(!value||/[;\r\n]/.test(value))throw Error('Naver cloud session is not configured.');return name+'='+value;}).join('; ');
 
- let snapshot;if(process.env.NAVER_BROWSER==='1'){const browser=await openAdvisorCloudBrowser();try{snapshot=await collectAdvisorTopics({cookie,fetchImpl:browser.fetchImpl,previousSnapshot:current});}finally{await browser.close();}}else snapshot=await collectAdvisorTopics({cookie,previousSnapshot:current});
+ let snapshot;if(process.env.NAVER_BROWSER==='1'){const browser=await openAdvisorCloudBrowser();try{snapshot=current.period>=advisorPeriod()&&current.coverage?.collected===32?{...current,capturedAt:new Date().toISOString()}:await collectAdvisorTopics({cookie,fetchImpl:browser.fetchImpl,previousSnapshot:current});try{snapshot.main=await browser.collectMain();delete snapshot.mainError;}catch{delete snapshot.main;snapshot.mainError='COLLECTION_FAILED';}}finally{await browser.close();}}else snapshot=await collectAdvisorTopics({cookie,previousSnapshot:current});
  stage='upload';
  const response=await fetch(origin+'/api/cron/advisor',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(snapshot),signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw Error('Validated advisor snapshot could not be uploaded.');

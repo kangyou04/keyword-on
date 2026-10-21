@@ -8,3 +8,6 @@
 @media(max-width:750px){.writing-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.writing-topics label{font-size:13px;min-height:40px}.writing-actions>button{flex:1}.writing-actions select{width:100%}.writing-actions>label{width:100%}.writing-controls p{font-size:13px}.writing-saved{padding:18px}.writing-tags .badge{font-size:12px}}
 
 @media(max-width:750px){.home-main>.home-recommendations{order:4}.home-layout>.rising-panel{order:5}}
+
+.home-main-inflow{margin-top:24px;min-width:0}.main-content-list{list-style:none;padding:0}.main-content-list li{padding:14px 0;border-bottom:1px solid #e4eaf5;overflow-wrap:anywhere}.main-content-list a{color:#183f82}.home-main-inflow h3{overflow-wrap:anywhere}#naver [aria-pressed=true]{background:#285af0;color:white}
+@media(max-width:750px){.home-main>.home-main-inflow{order:5;width:100%;margin:0}}

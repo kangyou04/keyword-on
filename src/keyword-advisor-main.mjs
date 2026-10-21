@@ -1,0 +1,9 @@
+// Public aggregate fields observed in Creator Advisor main-inflow responses.
+export function validateMainInflow(value,now=Date.now()){
+ if(!value||!/^\d{4}-\d{2}-\d{2}$/.test(value.period)||!Number.isFinite(Date.parse(value.period))||new Date(value.period).toISOString().slice(0,10)!==value.period||Date.parse(value.period)>now||now-Date.parse(value.period)>4*86400000||!Number.isFinite(Date.parse(value.capturedAt))||now-Date.parse(value.capturedAt)>86400000||Date.parse(value.capturedAt)>now+300000)throw Error('메인 유입 집계일·수집 시각을 확인하세요.');
+ if(!Array.isArray(value.contents)||!value.contents.length||value.contents.length>100||!Array.isArray(value.referrers)||!value.referrers.length||value.referrers.length>20)throw Error('메인 유입 자료 형식이 올바르지 않습니다.');
+ const seen=new Set(),contents=value.contents.map((row,index)=>{if(typeof row.title!=='string'||!row.title.trim()||row.title.length>500||/[\u0000-\u001f]/.test(row.title))throw Error('메인 콘텐츠 제목을 확인하세요.');const url=new URL(row.url);if(!['http:','https:'].includes(url.protocol)||!['blog.naver.com','m.blog.naver.com'].includes(url.hostname)||url.username||url.password||url.port||!/^\/[a-zA-Z0-9_-]+\/\d+\/?$/.test(url.pathname)||seen.has(url.pathname))throw Error('메인 콘텐츠 주소를 확인하세요.');seen.add(url.pathname);return {rank:index+1,title:row.title.trim(),url:'https://blog.naver.com'+url.pathname};});
+ const referrers=value.referrers.map(row=>{if(typeof row.referrerDomain!=='string'||!row.referrerDomain.trim()||row.referrerDomain.length>100||/[\u0000-\u001f]/.test(row.referrerDomain)||typeof row.ratio!=='number'||!Number.isFinite(row.ratio)||row.ratio<0||row.ratio>1)throw Error('메인 유입 비율을 확인하세요.');return {referrerDomain:row.referrerDomain,ratio:row.ratio};});
+ if(referrers.reduce((sum,row)=>sum+row.ratio,0)>1.000001)throw Error('메인 유입 비율 합계를 확인하세요.');
+ return {period:value.period,capturedAt:new Date(value.capturedAt).toISOString(),contents,referrers,source:'NAVER Creator Advisor',metric:'메인 유입 콘텐츠 순서'};
+}
