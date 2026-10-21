@@ -4,6 +4,11 @@ on:
     - cron: '17 21 * * *'
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      verify_main:
+        description: Recheck main-inflow collection even when current
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -20,6 +25,7 @@ jobs:
           persist-credentials: false
       - name: Collect all topics and upload validated public aggregates
         env:
+          ADVISOR_VERIFY_MAIN: ${{ inputs.verify_main && '1' || '0' }}
           NAVER_BROWSER: '1'
           NID_AUT: ${{ secrets.NID_AUT }}
           NID_SES: ${{ secrets.NID_SES }}

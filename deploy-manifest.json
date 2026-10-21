@@ -184,7 +184,7 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "b83b4939ec3a7ea594edc392b692db89f1a5b7a14ff1b2ab25d1446338c45456"
+      "sha256": "0c0ce722c640cbbcac3fb591878f5c5c2c0e18e4c526ba9b48f028ee83a12314"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
