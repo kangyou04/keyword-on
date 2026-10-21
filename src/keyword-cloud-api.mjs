@@ -45,8 +45,14 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       let body={};
       if(['POST','PUT','DELETE'].includes(req.method)){
         if(req.method!=='DELETE'&&!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw fail('JSON 형식으로 요청해 주세요.',415);
-        const chunks=[];let bytes=0;for await(const chunk of req){bytes+=Buffer.byteLength(chunk);if(bytes>16384)throw fail('요청이 너무 큽니다.',413);chunks.push(Buffer.from(chunk));}
-        try{body=chunks.length?JSON.parse(Buffer.concat(chunks).toString('utf8')):{};}catch{throw fail('JSON 형식을 확인해 주세요.');}
+        if(req.body!==undefined){
+          const raw=typeof req.body==='string'||Buffer.isBuffer(req.body)?String(req.body):JSON.stringify(req.body);
+          if(Buffer.byteLength(raw)>16384)throw fail('요청이 너무 큽니다.',413);
+          try{body=JSON.parse(raw);}catch{throw fail('JSON 형식을 확인해 주세요.');}
+        }else{
+          const chunks=[];let bytes=0;for await(const chunk of req){bytes+=Buffer.byteLength(chunk);if(bytes>16384)throw fail('요청이 너무 큽니다.',413);chunks.push(Buffer.from(chunk));}
+          try{body=chunks.length?JSON.parse(Buffer.concat(chunks).toString('utf8')):{};}catch{throw fail('JSON 형식을 확인해 주세요.');}
+        }
         if(!body||typeof body!=='object'||Array.isArray(body))throw fail('JSON 객체로 요청해 주세요.');
       }
       const token=/(?:^|;\s*)keyword_admin=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
