@@ -1,3 +1,4 @@
+import {freshRecommendations,refreshDailyRecommendations} from './keyword-daily-recommendations.mjs';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createProviders, normalizeRow } from './keyword-providers.mjs';
@@ -20,7 +21,7 @@ export function cloudOptions(body) {
   }
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
-export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={} }={}) {
+export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
   const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
   const config={searchad:{apiKey:env.SEARCHAD_API_KEY,secretKey:env.SEARCHAD_SECRET_KEY,customerId:env.SEARCHAD_CUSTOMER_ID},naver:{clientId:env.NAVER_CLIENT_ID,clientSecret:env.NAVER_CLIENT_SECRET,mode:env.NAVER_API_MODE||'HUB'}};
@@ -32,6 +33,16 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(env.VERCEL!=='1'||!env.PUBLIC_ORIGIN||new URL(env.PUBLIC_ORIGIN).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
       const origin=new URL(env.PUBLIC_ORIGIN).origin;
       if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
+      const requestPath=new URL(req.url,origin).pathname;
+      if(requestPath==='/api/cron/recommendations'){
+        const credential=req.headers.authorization?.replace(/^Bearer /,'');
+        if(req.method!=='GET'||!credential||! /^[A-Za-z0-9_-]{43}$/.test(credential))throw fail('인증이 필요합니다.',401);
+        db=getStore();if(!await db.limit('cron-auth:'+fingerprint(String(req.headers['x-vercel-forwarded-for']||'unknown'))+':'+Math.floor(Date.now()/60000),10,120))throw fail('요청이 많습니다.',429);const expected=await db.get('daily-cron-auth');
+        if(!expected||!timingSafeEqual(Buffer.from(fingerprint(credential)),Buffer.from(expected)))throw fail('인증이 필요합니다.',401);
+        if(!configured('searchad')||!configured('naver'))throw fail('자동 추천 API 설정이 필요합니다.',503);
+        const state=await refreshDailyRecommendations({db,providers:dailyProviders,config,budgets,risingProvider,seed});
+        return json(200,{ok:true,skipped:!!state.skipped,count:state.items?.length||0,lastSuccessAt:state.lastSuccessAt||null,calls:state.calls||{}});
+      }
       const address=req.headers['x-vercel-forwarded-for'];
       if(typeof address!=='string'||!isIP(address))throw fail('클라이언트 주소를 확인할 수 없습니다.',403);
       const path=new URL(req.url,origin).pathname;
@@ -79,7 +90,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(path.startsWith('/api/history/')&&req.method==='DELETE'){if(!await db.removeHistory(owner,path.slice(13)))throw fail('본인 기록을 찾을 수 없습니다.',404);return json(200,{ok:true});}
       if(path==='/api/advisor/status'&&req.method==='GET')return json(200,{state:'snapshot',enabled:false,message:'클라우드에 보관된 자료입니다.'});
       if(path==='/api/advisor/data'&&req.method==='GET')return json(200,seed.advisor||{rows:[],message:'연결된 창작 트렌드 자료가 없습니다.'});
-      if(path==='/api/recommendations'&&req.method==='GET')return json(200,await db.get('recommendations')||seed.recommendations||{items:[]});
+      if(path==='/api/recommendations'&&req.method==='GET')return json(200,freshRecommendations(await db.get('recommendations')||seed.recommendations||{items:[]}));
       const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120)||!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('새 조회 한도에 도달했습니다. 저장된 결과를 확인해 주세요.',429);};
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
       if(path==='/api/rising'&&req.method==='GET'){
@@ -111,8 +122,9 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
           if(options.includeBids)warnings.push('공개 서비스에서는 호출량 보호를 위해 예상 입찰가 조회를 제공하지 않습니다.');
           if(rows.length>5&&options.includeBlog)warnings.push('공개 서비스의 문서 수는 상위 5개까지 확인합니다.');
           const value={keyword,rows,trend,trendSeries,warnings,fetchedAt:new Date().toISOString(),source:'live'};await db.set(cacheKey,value);await remember(value);
-          const pool=[...(await db.get('recommendations')||seed.recommendations||{items:[]}).items,...rows.filter(row=>keywordFit(row).tone==='good').map(row=>({...row,checkedAt:value.fetchedAt}))];
-          const unique=[...new Map(pool.map(row=>[row.keyword,row])).values()].sort(compareKeywordFit).slice(0,30);await db.set('recommendations',{items:unique});return json(200,value);
+          const recommendationState=await db.get('recommendations')||seed.recommendations||{items:[]};
+          const pool=[...freshRecommendations(recommendationState).items,...rows.filter(row=>keywordFit(row).tone==='good').map(row=>({...row,checkedAt:value.fetchedAt}))];
+          const unique=[...new Map(pool.map(row=>[row.keyword,row])).values()].sort(compareKeywordFit).slice(0,30);await db.set('recommendations',{...recommendationState,items:unique});return json(200,value);
         }catch(error){if(cached){await remember(cached);return json(200,{...cached,source:'cache',stale:true,warnings:[...(cached.warnings||[]),'새 조회가 제한되어 저장된 결과를 표시합니다.']});}throw error;}finally{if(lock)await db.unlock(lock);}
       }
       throw fail('없는 API입니다.',404);

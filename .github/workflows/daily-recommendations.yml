@@ -1,0 +1,21 @@
+name: Daily keyword recommendations
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: daily-keyword-recommendations
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh within shared API budgets
+        env:
+          CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 65 \
+            -H "Authorization: Bearer $CRON_TOKEN" \
+            https://keyword-on-kangyou04.vercel.app/api/cron/recommendations

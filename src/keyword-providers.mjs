@@ -18,10 +18,10 @@ export function normalizeRow(item) {
     pcClicks: metric(item.monthlyAvePcClkCnt), mobileClicks: metric(item.monthlyAveMobileClkCnt),
     adCompetition: item.compIdx ?? null, adDepth: metric(item.plAvgDepth), blogCount: null, demandRatio: null, status: 'not_queried' };
 }
-export function createProviders({ fetchImpl = globalThis.fetch } = {}) {
+export function createProviders({ fetchImpl = globalThis.fetch, timeoutMs = 25000 } = {}) {
   async function request(provider, url, options) {
     let response;
-    try { response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(25000) }); }
+    try { response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(timeoutMs) }); }
     catch { throw new ProviderError(provider, 502, `${provider}: 연결이 지연되거나 네트워크 요청이 실패했습니다.`); }
     if (!response.ok) {
       const detail = { 400: '요청 조건 또는 API 사용 권한을 확인해 주세요.', 401: '인증 정보가 올바르지 않습니다.', 403: '계정 권한·API 활성화·IP 제한을 확인해 주세요.', 429: '호출 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.' };
