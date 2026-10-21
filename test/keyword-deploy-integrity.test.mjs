@@ -18,3 +18,11 @@ test('deployment check accepts matching files and blocks changed, missing, extra
  await writeFile(join(deploy,'.env'),'fixture-not-a-real-secret');const privateFile=run();assert.notEqual(privateFile.status,0);assert.ok(!privateFile.stdout.includes('fixture-not-a-real-secret'));await rm(join(deploy,'.env'));
  await writeFile(join(source,'src/app.js'),'new source');assert.notEqual(run().status,0,'unexported source change must fail');
 });
+
+test('JSON configuration allows formatting changes but rejects changed settings',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'keyword-json-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ await writeFile(join(dir,'vercel.json'),'{ "outputDirectory": "public", "version": 2 }\n');
+ await writeFile(join(dir,'deploy-manifest.json'),JSON.stringify({version:1,files:[{target:'vercel.json',source:null,sha256:createHash('sha256').update('{"outputDirectory":"public","version":2}').digest('hex')}]}));
+ const run=()=>spawnSync(process.execPath,[checker,'--deployment',dir],{encoding:'utf8'});assert.equal(run().status,0);
+ await writeFile(join(dir,'vercel.json'),'{"outputDirectory":"wrong","version":2}');assert.notEqual(run().status,0);
+});

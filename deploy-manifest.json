@@ -19,7 +19,7 @@
     {
       "target": "package.json",
       "source": null,
-      "sha256": "1277e58ad372dd2eec9d41918934f7ed9c98d4aeeae8a32c896b09bd1489d19e"
+      "sha256": "3c7ea254e90fe139724dd474e206c5cc28e45820a45e203cbd57aeeb5e94364d"
     },
     {
       "target": "public/admin-tools.js",
@@ -154,7 +154,7 @@
     {
       "target": "scripts/check-keyword-deploy.mjs",
       "source": "scripts/check-keyword-deploy.mjs",
-      "sha256": "bb3ab20d6839257e651d5a4425688fd517f64c8adf219d9fdee6f97dde539429"
+      "sha256": "eccdb0d3f80287e6a9e366cea4fe857e5a48c75c4f802af239a53b5a5b85b5ca"
     },
     {
       "target": "scripts/check-keyword-syntax.mjs",
@@ -449,7 +449,7 @@
     {
       "target": "test/keyword-deploy-integrity.test.mjs",
       "source": "test/keyword-deploy-integrity.test.mjs",
-      "sha256": "1cd7c60f3545a5a266c13c07d721455284f194e7ea894d056bf26c403601484e"
+      "sha256": "7c74eaeb1b4ed124861f298485f918a5aa6dfa9c1e8468236bc2dd70e90d3931"
     },
     {
       "target": "test/keyword-feedback.test.mjs",
@@ -519,7 +519,7 @@
     {
       "target": "vercel.json",
       "source": null,
-      "sha256": "77cc50e4dc8bec01213514eb4e45428bb2b769efc25f31425aa4dd64c2d76dff"
+      "sha256": "3be4fe7ca393e709fd7d216b42249d0ca38e02f32714fa875ea78ec39ec17f4c"
     }
   ]
 }
