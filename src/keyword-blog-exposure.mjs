@@ -14,7 +14,7 @@ export async function checkPostRank(input,keyword,{cache,search,admit,now=Date.n
  try{
   let results=await cache.get(shared);
   if(!results||now-results.at>=3600000){await admit();const response=await search(query);results={at:now,identities:response.items.map(item=>postIdentity(item.link))};await cache.set(shared,results,172800);}
-  const index=results.identities.indexOf(identity),value={state:index>=0?'found':'not_found',keyword:query,postUrl:`https://blog.naver.com/${identity}`,position:index>=0?index+1:null,examined:results.identities.length,checkedAt:new Date(results.at).toISOString(),scope:'네이버 블로그 검색 API · 정확도순 상위 100개 · 통합검색 화면의 순위와 다를 수 있습니다.'};
+  const index=results.identities.indexOf(identity),value={state:index>=0?'found':'not_found',keyword:query,postUrl:`https://blog.naver.com/${identity}`,position:index>=0?index+1:null,examined:results.identities.length,checkedAt:new Date(results.at).toISOString(),scope:'네이버 블로그 검색 API · 정확도순 상위 100개 · 실제 블로그·통합검색 화면의 순위와 다를 수 있습니다.'};
   await cache.set(key,{at:results.at,value});return {...value,cached:results.at!==now};
  }catch(error){const message=error.status===429?'호출 한도로 새 순위 조회를 중지했습니다.':error.status===503?'검색 API 연결 상태를 확인해 주세요.':'검색 요청에 실패했습니다. 잠시 후 다시 확인해 주세요.';
   if(cached&&cached.value.state!=='error')return {...cached.value,cached:true,stale:true,message:message+' 이전 결과를 표시합니다.'};
