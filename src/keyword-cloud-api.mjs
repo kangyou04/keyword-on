@@ -89,6 +89,9 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       }
       if(path==='/api/admin/session'&&req.method==='GET')return json(200,{authenticated:await admin(),publicDeployment:true});
       if(path==='/api/admin/logout'&&req.method==='POST'){if(token)await db.delete('session:'+fingerprint(token));res.appendHeader('Set-Cookie','keyword_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0');return json(200,{ok:true});}
+      const track=async(kind,value='')=>{try{if(!await admin())await db.analytics(owner,kind,value);}catch{/* Statistics must not break search or diagnosis. */}};
+      if(path==='/api/visit'&&req.method==='POST'){if(!await admin()&&await db.limit('analytics-visit:'+owner+':'+Math.floor(Date.now()/1800000),1,3600))await track('visit');return json(200,{ok:true});}
+      if(path==='/api/admin/analytics'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);const days=Number(new URL(req.url,origin).searchParams.get('days')||7);if(![7,30].includes(days))throw fail('통계 기간을 확인하세요.');const key='analytics-summary:'+days,cached=await db.get(key);if(cached&&Date.now()-Date.parse(cached.updatedAt)<60000)return json(200,cached);const value=await db.analyticsSummary(days);await db.set(key,value,60);return json(200,value);}
       if(path==='/api/admin/advisor-status'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);return json(200,advisorMonitorView(await db.get('advisor-monitor')||{},await db.get('advisor')||seed.advisor||{}));}
       if(path==='/api/admin/usage'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);return json(200,{budgets,...await db.usage(Object.keys(budgets)),publicDeployment:true});}
       if(path==='/api/feedback'&&req.method==='GET'){if(!await admin())throw fail('관리자만 확인할 수 있습니다.',401);return json(200,{items:await db.feedbackList()});}
@@ -113,13 +116,13 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       }
       if(path==='/api/blog-diagnose'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');const key='blog:'+fingerprint(body.url.trim()),cached=await db.get(key);
-        if(cached&&Date.now()-cached.at<600000)return json(200,{...cached.value,cached:true});
-        let lock;try{await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);const value=await blogDiagnoser(body.url);await db.set(key,{at:Date.now(),value});return json(200,value);}catch(error){if(cached)return json(200,{...cached.value,stale:true});throw error;}finally{if(lock)await db.unlock(lock);}
+        if(cached&&Date.now()-cached.at<600000){if(cached.value.blogUrl)await track('blog',cached.value.blogUrl);return json(200,{...cached.value,cached:true});}
+        let lock;try{await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);const value=await blogDiagnoser(body.url);await db.set(key,{at:Date.now(),value});if(value.blogUrl)await track('blog',value.blogUrl);return json(200,value);}catch(error){if(cached)return json(200,{...cached.value,stale:true});throw error;}finally{if(lock)await db.unlock(lock);}
       }
       if(path==='/api/analyze'&&req.method==='POST'){
         const keyword=typeof body.keyword==='string'?body.keyword.trim():'';if(!keyword||keyword.length>100||/[\u0000-\u001f]/.test(keyword))throw fail('키워드를 1~100자로 입력해 주세요.');
         const options=cloudOptions(body),identity=fingerprint(JSON.stringify([keyword,options])),cacheKey='query:'+identity,cached=await db.get(cacheKey);
-        const remember=async value=>{await db.remember(owner,{id:randomBytes(12).toString('hex'),keyword,options,result:value,fetchedAt:value.fetchedAt});};
+        const remember=async value=>{await track('search',keyword);await db.remember(owner,{id:randomBytes(12).toString('hex'),keyword,options,result:value,fetchedAt:value.fetchedAt});};
         if(cached&&Date.now()-Date.parse(cached.fetchedAt)<86400000){await remember(cached);return json(200,{...cached,source:'cache'});}
         let lock;
         try{
