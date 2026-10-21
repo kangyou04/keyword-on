@@ -6,7 +6,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "test": "node --test test/keyword*.test.mjs",
+    "test": "node scripts/run-keyword-tests.mjs",
     "build": "node scripts/check-keyword-deploy.mjs && npm run test && node scripts/check-keyword-syntax.mjs"
   }
 }

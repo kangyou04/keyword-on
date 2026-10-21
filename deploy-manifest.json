@@ -19,7 +19,7 @@
     {
       "target": "package.json",
       "source": null,
-      "sha256": "3c7ea254e90fe139724dd474e206c5cc28e45820a45e203cbd57aeeb5e94364d"
+      "sha256": "32b10ee6be3274c0b56f780ba6a9450e1ebfea3bfc72df43f1b59f5c1344b0f5"
     },
     {
       "target": "public/admin-tools.js",
@@ -170,6 +170,11 @@
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
       "source": "scripts/keyword-advisor-cloud-browser.mjs",
       "sha256": "6e860b4bc3b5ed21a9b7e3021239a0fb61ea48a15fb566016c80a3f1471c30d7"
+    },
+    {
+      "target": "scripts/run-keyword-tests.mjs",
+      "source": "scripts/run-keyword-tests.mjs",
+      "sha256": "c5b582548d81ab34c4cafee1de2e5f566f3645fb0ddf1c2a68d3349d36df7bd0"
     },
     {
       "target": "src/contracts.mjs",
@@ -449,7 +454,7 @@
     {
       "target": "test/keyword-deploy-integrity.test.mjs",
       "source": "test/keyword-deploy-integrity.test.mjs",
-      "sha256": "7c74eaeb1b4ed124861f298485f918a5aa6dfa9c1e8468236bc2dd70e90d3931"
+      "sha256": "0e9bfef6060f0ba187b9c1fd487c8011d72c277c67099d8e5c5df2c9fbd4d5bb"
     },
     {
       "target": "test/keyword-feedback.test.mjs",

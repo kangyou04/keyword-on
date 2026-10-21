@@ -26,3 +26,10 @@ test('JSON configuration allows formatting changes but rejects changed settings'
  const run=()=>spawnSync(process.execPath,[checker,'--deployment',dir],{encoding:'utf8'});assert.equal(run().status,0);
  await writeFile(join(dir,'vercel.json'),'{"outputDirectory":"wrong","version":2}');assert.notEqual(run().status,0);
 });
+
+test('deployment tests never inherit provider credentials and propagate test failures',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'keyword-env-'));t.after(()=>rm(dir,{recursive:true,force:true}));const file=join(dir,'keyword-env.test.mjs');
+ await writeFile(file,'import test from "node:test";import assert from "node:assert/strict";test("no deployment secrets",()=>{assert.equal(process.env.NAVER_CLIENT_ID,undefined);assert.equal(process.env.KEYWORD_ADMIN_PASSWORD,undefined);});');
+ const run=()=>spawnSync(process.execPath,[resolve('scripts/run-keyword-tests.mjs'),'--directory',dir],{encoding:'utf8',env:{...process.env,NAVER_CLIENT_ID:'fake-fixture-only',KEYWORD_ADMIN_PASSWORD:'fake-fixture-only'}});assert.equal(run().status,0);
+ await writeFile(file,'import test from "node:test";test("failing fixture",()=>{throw Error("intentional failure");});');assert.notEqual(run().status,0);
+});
