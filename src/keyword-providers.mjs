@@ -52,6 +52,13 @@ export function createProviders({ fetchImpl = globalThis.fetch, timeoutMs = 2500
       const data = await request('naver', url, { headers: naverHeaders(credentials) });
       return metric(data.total);
     },
+    async blogResults(credentials, keyword) {
+      const url=new URL(credentials.mode==='HUB'?'https://naverapihub.apigw.ntruss.com/search/v1/blog':'https://openapi.naver.com/v1/search/blog.json');
+      url.searchParams.set('query',keyword);url.searchParams.set('display','100');url.searchParams.set('start','1');url.searchParams.set('sort','sim');
+      const data=await request('naver',url,{headers:naverHeaders(credentials)});
+      if(!Array.isArray(data.items)||data.items.length>100||data.items.some(item=>typeof item?.link!=='string'))throw new ProviderError('naver',502,'블로그 검색 결과 형식이 올바르지 않습니다.');
+      return {items:data.items.map(item=>({link:item.link}))};
+    },
     async trend(credentials, keyword, options = {}) {
       const end = new Date(), start = new Date(end); start.setUTCFullYear(start.getUTCFullYear() - 1);
       const date = value => value.toISOString().slice(0, 10);

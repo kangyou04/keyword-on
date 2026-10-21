@@ -1,0 +1,33 @@
+import {createHash} from 'node:crypto';
+import {naverBlogId} from './keyword-blog.mjs';
+export function postIdentity(input){
+ try{const url=new URL(input);if(!['http:','https:'].includes(url.protocol)||!['blog.naver.com','m.blog.naver.com'].includes(url.hostname)||url.port||url.username||url.password)return null;
+ const id=naverBlogId(input),number=/^\/(PostView)\.naver$/.test(url.pathname)?url.searchParams.get('logNo'):url.pathname.match(/^\/[^/]+\/(\d+)\/?$/)?.[1];
+ return /^\d{1,25}$/.test(number||'')?`${id.toLowerCase()}/${number}`:null;}catch{return null;}
+}
+const keyFor=post=>'exposure:v1:'+createHash('sha256').update(JSON.stringify([postIdentity(post.link),post.title])).digest('hex');
+export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,admit,now=Date.now()}={}){
+ const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>15||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
+ let admitted=false;const admission=async()=>{if(!admitted){await admit();admitted=true;}};
+ const rssKey='exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value;
+ if(!rss||now-rss.at>=600000){await admission();try{data=await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});}catch(error){if(!data)throw error;}}
+ const posts=(data.posts||[]).slice(0,20),selected=new Set(posts.slice(offset,offset+5));let calls=0;
+ const rows=[];
+ for(const post of posts){
+  const identity=postIdentity(post.link);let exposure={state:'unchecked',message:'아직 확인하지 않은 글입니다.'};
+  if(!identity||!post.title?.trim()){rows.push({...post,exposure:{state:'invalid',message:'글 주소 또는 제목을 확인할 수 없습니다.'}});continue;}
+  const key=keyFor(post),cached=await cache.get(key),fresh=cached&&now-cached.at<(cached.value.state==='error'?300000:86400000);
+  if(cached)exposure={...cached.value,cached:true,stale:!fresh};
+  if(selected.has(post)&&!fresh){
+   try{await admission();const query=post.title.trim().slice(0,200);calls++;const results=await search(query);const found=results.items.findIndex(item=>postIdentity(item.link)===identity);
+    exposure={state:found>=0?'found':'not_found',query,checkedAt:new Date(now).toISOString(),examined:results.items.length,position:found>=0?found+1:null,message:found>=0?'제목 검색 결과에서 글 주소를 확인했습니다.':'제목 검색 결과 상위 100개 내에서 글 주소를 찾지 못했습니다.'};
+    await cache.set(key,{at:now,value:exposure});
+   }catch(error){const message=error.status===429?'호출 한도로 새 확인을 중지했습니다.':error.status===503?'검색 API 연결 또는 서비스 상태를 확인해 주세요.':'검색 요청에 실패했습니다. 잠시 후 다시 확인해 주세요.';
+    if(cached&&cached.value.state!=='error')exposure={...cached.value,cached:true,stale:true,message:message+' 이전 결과입니다.'};
+    else{exposure={state:'error',message,attemptedAt:new Date(now).toISOString()};await cache.set(key,{at:now,value:exposure});}
+   }
+  }
+  rows.push({...post,exposure});
+ }
+ return {blogId,blogUrl:data.blogUrl,title:data.title,posts:rows,offset,nextOffset:offset+5<posts.length?offset+5:null,sampleCount:posts.length,availableCount:data.posts?.length||0,checkedAt:new Date(now).toISOString(),searchAttempts:calls,rssFetchedAt:data.fetchedAt,limit:5,notice:'공개 RSS 최근 최대 20개 글 · 제목 검색 상위 100개 URL 대조 · 검색 순위·공식 색인 판정이 아닙니다. 미발견은 누락 확정이 아닙니다. 글별 결과 24시간 재사용.'};
+}

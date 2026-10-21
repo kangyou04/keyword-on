@@ -5,6 +5,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createProviders, normalizeRow } from './keyword-providers.mjs';
 import { diagnoseBlog } from './keyword-blog.mjs';
+import {checkBlogExposure} from './keyword-blog-exposure.mjs';
 import { getRisingKeywords } from './keyword-trends.mjs';
 import { keywordFit, compareKeywordFit } from './keyword-web/content-fit.js';
 import { createCloudStore, fingerprint } from './keyword-cloud-store.mjs';
@@ -109,6 +110,11 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(path==='/api/recommendations'&&req.method==='GET')return json(200,freshRecommendations(await db.get('recommendations')||seed.recommendations||{items:[]}));
       const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120)||!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('새 조회 한도에 도달했습니다. 저장된 결과를 확인해 주세요.',429);};
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
+      if(path==='/api/blog-exposure'&&req.method==='POST'){
+        if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');
+        const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 확인해 주세요.',429);
+        try{const value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});return json(200,value);}finally{await db.unlock(lock);}
+      }
       if(path==='/api/rising'&&req.method==='GET'){
         const cached=await db.get('rising');if(cached&&Date.now()-cached.at<300000)return json(200,cached.value);
         const lock=await db.lock();if(!lock)return json(cached?200:429,cached?{...cached.value,stale:true}:{message:'수집 중입니다. 잠시 후 확인해 주세요.'});
