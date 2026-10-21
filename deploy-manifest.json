@@ -99,12 +99,12 @@
     {
       "target": "public/home-recommendations.js",
       "source": "src/keyword-web/home-recommendations.js",
-      "sha256": "3349fad243695e4883bf4f17dd56885c5cfb9ab71fc8ab0a02e759964bad604a"
+      "sha256": "bd7864e09b17d131fb676ae97d34519d3f56d1632b613e46a89e7d481425ce7b"
     },
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "95da3d40530a0e18aba69b43c7c2e5d2e2da90973e206e622b5fd95c4c238f02"
+      "sha256": "e58353454f027ae40903b9a719d7e30d41469abeda934a5c966fa35f9105952d"
     },
     {
       "target": "public/paste-tools.js",
@@ -150,6 +150,21 @@
       "target": "public/workbench.js",
       "source": "src/keyword-web/workbench.js",
       "sha256": "3c7ee41de0d5583b42498e954e27bef40aa667f08a17d80b8892aaf1b2941d24"
+    },
+    {
+      "target": "public/writing-model.js",
+      "source": "src/keyword-web/writing-model.js",
+      "sha256": "9d6af26b48e0cad837a9b522149aa1fb024920d8addbed2de76e987d88f67c6b"
+    },
+    {
+      "target": "public/writing-tools.js",
+      "source": "src/keyword-web/writing-tools.js",
+      "sha256": "46ee3bc6a432fc66f41f8c72d777d02ff76dca14bf875c7ed7c076d777a56920"
+    },
+    {
+      "target": "public/writing.css",
+      "source": "src/keyword-web/writing.css",
+      "sha256": "b176794db9a9e2bcb6c3d303dc6e606a7a8ec4385d008b16751a098628df2105"
     },
     {
       "target": "scripts/check-keyword-deploy.mjs",
@@ -339,12 +354,12 @@
     {
       "target": "src/keyword-web/home-recommendations.js",
       "source": "src/keyword-web/home-recommendations.js",
-      "sha256": "3349fad243695e4883bf4f17dd56885c5cfb9ab71fc8ab0a02e759964bad604a"
+      "sha256": "bd7864e09b17d131fb676ae97d34519d3f56d1632b613e46a89e7d481425ce7b"
     },
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "95da3d40530a0e18aba69b43c7c2e5d2e2da90973e206e622b5fd95c4c238f02"
+      "sha256": "e58353454f027ae40903b9a719d7e30d41469abeda934a5c966fa35f9105952d"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
@@ -380,6 +395,21 @@
       "target": "src/keyword-web/workbench.js",
       "source": "src/keyword-web/workbench.js",
       "sha256": "3c7ee41de0d5583b42498e954e27bef40aa667f08a17d80b8892aaf1b2941d24"
+    },
+    {
+      "target": "src/keyword-web/writing-model.js",
+      "source": "src/keyword-web/writing-model.js",
+      "sha256": "9d6af26b48e0cad837a9b522149aa1fb024920d8addbed2de76e987d88f67c6b"
+    },
+    {
+      "target": "src/keyword-web/writing-tools.js",
+      "source": "src/keyword-web/writing-tools.js",
+      "sha256": "46ee3bc6a432fc66f41f8c72d777d02ff76dca14bf875c7ed7c076d777a56920"
+    },
+    {
+      "target": "src/keyword-web/writing.css",
+      "source": "src/keyword-web/writing.css",
+      "sha256": "b176794db9a9e2bcb6c3d303dc6e606a7a8ec4385d008b16751a098628df2105"
     },
     {
       "target": "src/trend-sources.mjs",
@@ -515,6 +545,11 @@
       "target": "test/keyword-workbench.test.mjs",
       "source": "test/keyword-workbench.test.mjs",
       "sha256": "5a16b7ecb5d9b1f4a26eee2dbd99664186e75f5aceed70f820041cd77b80b842"
+    },
+    {
+      "target": "test/keyword-writing.test.mjs",
+      "source": "test/keyword-writing.test.mjs",
+      "sha256": "3be88201d670dfbf83d6051a2c99937cf5f943565b76e629f94cdfedd7d50d47"
     },
     {
       "target": "test/keyword.test.mjs",
