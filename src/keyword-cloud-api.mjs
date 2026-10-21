@@ -51,7 +51,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
           if(requestPath==='/api/cron/advisor-status'){let event;try{if(Buffer.byteLength(raw)>2048)throw Error('상태 요청이 너무 큽니다.');event=JSON.parse(raw);if(event.state==='succeeded')throw Error('성공 상태는 자료 저장 시 기록합니다.');await recordAdvisorEvent(db,event);}catch(error){throw fail(error.message,400);}return json(200,{ok:true});}
           let value;try{value=validateAdvisorSnapshot(JSON.parse(raw));}catch(error){throw fail(error.message,400);}
           const lock=await db.lock();if(!lock)throw fail('다른 수집이 진행 중입니다.',429);
-          try{const current=await db.get('advisor');if(current&&(current.period>value.period||current.period===value.period&&Date.parse(current.capturedAt)>=Date.parse(value.capturedAt)))return json(200,{ok:true,skipped:true,period:current.period});await db.set('advisor',value,7776000);await recordAdvisorEvent(db,{state:'succeeded'});return json(200,{ok:true,period:value.period,rows:value.rows.length,topics:value.coverage.collected});}finally{await db.unlock(lock);}
+          let result;try{const current=await db.get('advisor');if(current&&(current.period>value.period||current.period===value.period&&Date.parse(current.capturedAt)>=Date.parse(value.capturedAt)))result={ok:true,skipped:true,period:current.period};else{await db.set('advisor',value,7776000);await recordAdvisorEvent(db,{state:'succeeded'});result={ok:true,period:value.period,rows:value.rows.length,topics:value.coverage.collected};}}finally{await db.unlock(lock);}return json(200,result);
         }
         if(!configured('searchad')||!configured('naver'))throw fail('자동 추천 API 설정이 필요합니다.',503);
         const state=await refreshDailyRecommendations({db,providers:dailyProviders,config,budgets,risingProvider,seed});
@@ -129,12 +129,12 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(path==='/api/rising'&&req.method==='GET'){
         const cached=await db.get('rising');if(cached&&Date.now()-cached.at<300000)return json(200,cached.value);
         const lock=await db.lock();if(!lock)return json(cached?200:429,cached?{...cached.value,stale:true}:{message:'수집 중입니다. 잠시 후 확인해 주세요.'});
-        try{const value=await risingProvider();await db.set('rising',{at:Date.now(),value});return json(200,value);}catch{if(cached)return json(200,{...cached.value,stale:true});throw fail('관심 키워드 수집에 실패했습니다.',502);}finally{await db.unlock(lock);}
+        let result;try{const value=await risingProvider();await db.set('rising',{at:Date.now(),value});result=value;}catch{if(cached)result={...cached.value,stale:true};else throw fail('관심 키워드 수집에 실패했습니다.',502);}finally{await db.unlock(lock);}return json(200,result);
       }
       if(path==='/api/blog-diagnose'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');const key='blog:'+fingerprint(body.url.trim()),cached=await db.get(key);
         if(cached&&Date.now()-cached.at<600000){if(cached.value.blogUrl)await track('blog',cached.value.blogUrl);return json(200,{...cached.value,cached:true});}
-        let lock;try{await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);const value=await blogDiagnoser(body.url);await db.set(key,{at:Date.now(),value});if(value.blogUrl)await track('blog',value.blogUrl);return json(200,value);}catch(error){if(cached)return json(200,{...cached.value,stale:true});throw error;}finally{if(lock)await db.unlock(lock);}
+        let lock,result;try{await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);const value=await blogDiagnoser(body.url);await db.set(key,{at:Date.now(),value});if(value.blogUrl)await track('blog',value.blogUrl);result=value;}catch(error){if(cached)result={...cached.value,stale:true};else throw error;}finally{if(lock)await db.unlock(lock);}return json(200,result);
       }
       if(path==='/api/analyze'&&req.method==='POST'){
         const keyword=typeof body.keyword==='string'?body.keyword.trim():'';if(!keyword||keyword.length>100||/[\u0000-\u001f]/.test(keyword))throw fail('키워드를 1~100자로 입력해 주세요.');
@@ -142,9 +142,9 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
         const remember=async value=>{await track('search',keyword);await db.remember(owner,{id:randomBytes(12).toString('hex'),keyword,options,result:value,fetchedAt:value.fetchedAt});};
         if(cached&&Date.now()-Date.parse(cached.fetchedAt)<86400000){await remember(cached);return json(200,{...cached,source:'cache'});}
         let lock;
-        try{
+        const result=await (async()=>{try{
           await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);
-          const repeated=await db.get(cacheKey);if(repeated&&Date.now()-Date.parse(repeated.fetchedAt)<86400000){await remember(repeated);return json(200,{...repeated,source:'cache'});}
+          const repeated=await db.get(cacheKey);if(repeated&&Date.now()-Date.parse(repeated.fetchedAt)<86400000){await remember(repeated);return {...repeated,source:'cache'};}
           if(!configured('searchad')&&!configured('naver'))throw fail('운영자가 API 연결을 준비 중입니다.',503);
           const started=Date.now(),warnings=[];let rows;
           if(configured('searchad')){await reserve('searchad');rows=await providers.keywords(config.searchad,keyword);}else{rows=[normalizeRow({relKeyword:keyword})];warnings.push('검색광고 API 미연결: 검색량은 미조회입니다.');}
@@ -157,8 +157,8 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
           const value={keyword,rows,trend,trendSeries,warnings,fetchedAt:new Date().toISOString(),source:'live'};await db.set(cacheKey,value);await remember(value);
           const recommendationState=await db.get('recommendations')||seed.recommendations||{items:[]};
           const pool=[...freshRecommendations(recommendationState).items,...rows.filter(row=>keywordFit(row).tone==='good').map(row=>({...row,checkedAt:value.fetchedAt}))];
-          const unique=[...new Map(pool.map(row=>[row.keyword,row])).values()].sort(compareKeywordFit).slice(0,30);await db.set('recommendations',{...recommendationState,items:unique});return json(200,value);
-        }catch(error){if(cached){await remember(cached);return json(200,{...cached,source:'cache',stale:true,warnings:[...(cached.warnings||[]),'새 조회가 제한되어 저장된 결과를 표시합니다.']});}throw error;}finally{if(lock)await db.unlock(lock);}
+          const unique=[...new Map(pool.map(row=>[row.keyword,row])).values()].sort(compareKeywordFit).slice(0,30);await db.set('recommendations',{...recommendationState,items:unique});return value;
+        }catch(error){if(cached){await remember(cached);return {...cached,source:'cache',stale:true,warnings:[...(cached.warnings||[]),'새 조회가 제한되어 저장된 결과를 표시합니다.']};}throw error;}finally{if(lock)await db.unlock(lock);}})();return json(200,result);
       }
       throw fail('없는 API입니다.',404);
     }catch(error){return json([400,401,403,404,413,415,429,502,503].includes(error.status)?error.status:503,{message:error.status&&(error.status<500||error.status===503)?error.message:'서비스가 잠시 제한되었습니다. 잠시 후 다시 이용해 주세요.'});}

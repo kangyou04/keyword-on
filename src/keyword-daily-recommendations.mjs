@@ -5,13 +5,14 @@ export function freshRecommendations(snapshot={},now=Date.now()) {
 }
 export async function refreshDailyRecommendations({db,providers,config,budgets,risingProvider,seed={},now=Date.now}) {
  const started=now(),day=recommendationDay(started);
+ const canAttempt=state=>state.attemptDay!==day||(state.retryable===true&&(state.attemptCount||1)<2&&started-Date.parse(state.lastAttemptAt)>=3600000);
  const existing=await db.get('recommendations')||seed.recommendations||{items:[]};
- if(existing.attemptDay===day)return {skipped:true,...freshRecommendations(existing,started)};
+ if(!canAttempt(existing))return {skipped:true,...freshRecommendations(existing,started)};
  const lock=await db.lock();if(!lock)return {skipped:true,message:'다른 조회가 진행 중입니다.'};
  try{
-  const latest=await db.get('recommendations')||existing;if(latest.attemptDay===day)return {skipped:true,...freshRecommendations(latest,started)};
-  let state={...latest,attemptDay:day,lastAttemptAt:new Date(started).toISOString(),message:''};
-  // Persist attempt before providers so scheduler retries cannot spend the budget again.
+  const latest=await db.get('recommendations')||existing;if(!canAttempt(latest))return {skipped:true,...freshRecommendations(latest,started)};
+  let state={...latest,attemptDay:day,attemptCount:latest.attemptDay===day?(latest.attemptCount||1)+1:1,retryable:false,lastAttemptAt:new Date(started).toISOString(),message:''};
+  // Persist before providers: only a reported failure can retry once, after an hour.
   await db.set('recommendations',state);
   const calls={searchad:0,blog:0};let discovered=[],checked=[],limited=false,failed=false;
   const reserve=async kind=>{if(!await db.reserve(kind,1,budgets[kind])){limited=true;return false;}calls[kind]++;return true;};
@@ -44,6 +45,7 @@ export async function refreshDailyRecommendations({db,providers,config,budgets,r
   }catch{failed=true;}
   const revised=new Set(checked.map(r=>r.keyword));
   state=freshRecommendations({...state,items:[...(latest.items||[]).filter(r=>!revised.has(r.keyword)),...checked],lastCompletedAt:new Date(now()).toISOString(),calls,message:limited?'오늘 호출 예산에 도달해 확인된 추천을 표시합니다.':failed?'일부 갱신에 실패해 유효한 저장 추천을 표시합니다.':'매일 오전 6시경 자동 점검 · 48시간 내 확인한 추천입니다.'},now());
+  state.retryable=failed&&!limited&&state.attemptCount<2;
   if(checked.length)state.lastSuccessAt=new Date(now()).toISOString();
   await db.set('recommendations',state);return state;
  }finally{await db.unlock(lock);}

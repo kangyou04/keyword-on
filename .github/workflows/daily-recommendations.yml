@@ -2,6 +2,7 @@ name: Daily keyword recommendations
 on:
   schedule:
     - cron: '0 21 * * *'
+    - cron: '10 22 * * *' # One bounded retry after a transient failure; successful days skip.
   workflow_dispatch:
 permissions: {}
 concurrency:

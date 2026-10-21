@@ -24,8 +24,8 @@ export async function checkPostRank(input,keyword,{cache,search,admit,now=Date.n
 export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,admit,now=Date.now()}={}){
  const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>15||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
  let admitted=false;const admission=async()=>{if(!admitted){await admit();admitted=true;}};
- const rssKey='exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value;
- if(!rss||now-rss.at>=600000){await admission();try{data=await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});}catch(error){if(!data)throw error;}}
+ const rssKey='exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value,rssStale=false,rssAt=rss?.at;
+ if(!rss||now-rss.at>=600000){try{await admission();data=await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});rssAt=now;}catch(error){if(!data)throw error;rssStale=true;}}
  const posts=(data.posts||[]).slice(0,20),selected=new Set(posts.slice(offset,offset+5));let calls=0;
  const rows=[];
  for(const post of posts){
@@ -44,5 +44,5 @@ export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,ad
   }
   rows.push({...post,exposure});
  }
- return {blogId,blogUrl:data.blogUrl,title:data.title,posts:rows,offset,nextOffset:offset+5<posts.length?offset+5:null,sampleCount:posts.length,availableCount:data.posts?.length||0,checkedAt:new Date(now).toISOString(),searchAttempts:calls,rssFetchedAt:data.fetchedAt,limit:5,notice:'공개 RSS 최근 최대 20개 글 · 제목 검색 상위 100개 URL 대조 · 검색 순위·공식 색인 판정이 아닙니다. 미발견은 누락 확정이 아닙니다. 글별 결과 24시간 재사용.'};
+ return {blogId,blogUrl:data.blogUrl,title:data.title,posts:rows,offset,nextOffset:offset+5<posts.length?offset+5:null,sampleCount:posts.length,availableCount:data.posts?.length||0,checkedAt:new Date(now).toISOString(),searchAttempts:calls,rssFetchedAt:data.fetchedAt||(rssAt?new Date(rssAt).toISOString():null),rssStale,limit:5,notice:'공개 RSS 최근 최대 20개 글 · 제목 검색 상위 100개 URL 대조 · 검색 순위·공식 색인 판정이 아닙니다. 미발견은 누락 확정이 아닙니다. 글별 결과 24시간 재사용.'};
 }
