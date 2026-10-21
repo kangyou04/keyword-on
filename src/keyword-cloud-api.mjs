@@ -1,0 +1,114 @@
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
+import { createProviders, normalizeRow } from './keyword-providers.mjs';
+import { diagnoseBlog } from './keyword-blog.mjs';
+import { getRisingKeywords } from './keyword-trends.mjs';
+import { keywordFit, compareKeywordFit } from './keyword-web/content-fit.js';
+import { createCloudStore, fingerprint } from './keyword-cloud-store.mjs';
+
+const budgets = { searchad:[200,4000], blog:[2000,40000], trend:[200,4000] };
+const fail = (message,status=400) => Object.assign(new Error(message),{status});
+export function cloudOptions(body) {
+  const incoming=body.trendOptions, trendOptions={};
+  if(incoming!==undefined){
+    if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw fail('추이 조건을 확인해 주세요.');
+    for(const name of ['startDate','endDate'])if(incoming[name]){const value=incoming[name];if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value||value<'2016-01-01'||value>new Date().toISOString().slice(0,10))throw fail('추이 날짜를 확인해 주세요.');trendOptions[name]=value;}
+    if(trendOptions.startDate&&trendOptions.endDate&&trendOptions.startDate>trendOptions.endDate)throw fail('시작일과 종료일을 확인해 주세요.');
+    if(incoming.timeUnit&&!['month','week','date'].includes(incoming.timeUnit)||incoming.device&&!['pc','mo'].includes(incoming.device))throw fail('추이 단위와 기기를 확인해 주세요.');
+    trendOptions.timeUnit=incoming.timeUnit||'month';trendOptions.device=incoming.device||'';
+    if(incoming.compareKeyword){if(typeof incoming.compareKeyword!=='string'||incoming.compareKeyword.length>100||/[\u0000-\u001f]/.test(incoming.compareKeyword))throw fail('비교 키워드를 확인해 주세요.');trendOptions.compareKeyword=incoming.compareKeyword.trim();}
+  }
+  return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
+}
+export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={} }={}) {
+  const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
+  const config={searchad:{apiKey:env.SEARCHAD_API_KEY,secretKey:env.SEARCHAD_SECRET_KEY,customerId:env.SEARCHAD_CUSTOMER_ID},naver:{clientId:env.NAVER_CLIENT_ID,clientSecret:env.NAVER_CLIENT_SECRET,mode:env.NAVER_API_MODE||'HUB'}};
+  const configured=kind=>Object.values(config[kind]).every(Boolean);
+  return async(req,res)=>{
+    const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(JSON.stringify(value));};
+    let db;
+    try{
+      if(env.VERCEL!=='1'||!env.PUBLIC_ORIGIN||new URL(env.PUBLIC_ORIGIN).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
+      const origin=new URL(env.PUBLIC_ORIGIN).origin;
+      if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
+      const address=req.headers['x-vercel-forwarded-for'];
+      if(typeof address!=='string'||!isIP(address))throw fail('클라이언트 주소를 확인할 수 없습니다.',403);
+      const path=new URL(req.url,origin).pathname;
+      // No process execution, browser control, secret management or CSV imports on the public server.
+      if(path==='/api/settings'||path.startsWith('/api/connections/')||path.startsWith('/api/import')||path.startsWith('/api/advisor/')&&req.method!=='GET')throw fail('이 관리 기능은 로컬에서만 사용할 수 있습니다.',403);
+      db=getStore();
+      const ip=fingerprint(address),minute=Math.floor(Date.now()/60000),day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+      if(!await db.limit(`request:${ip}:${minute}`,90,120))throw fail('요청이 많습니다. 잠시 후 다시 이용해 주세요.',429);
+      let visitor=/(?:^|;\s*)keyword_visitor=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
+      if(!visitor){visitor=randomBytes(32).toString('base64url');res.appendHeader('Set-Cookie',`keyword_visitor=${visitor}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=2592000`);}
+      const owner=fingerprint(visitor);
+      let body={};
+      if(['POST','PUT','DELETE'].includes(req.method)){
+        if(req.method!=='DELETE'&&!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw fail('JSON 형식으로 요청해 주세요.',415);
+        const chunks=[];let bytes=0;for await(const chunk of req){bytes+=Buffer.byteLength(chunk);if(bytes>16384)throw fail('요청이 너무 큽니다.',413);chunks.push(Buffer.from(chunk));}
+        try{body=chunks.length?JSON.parse(Buffer.concat(chunks).toString('utf8')):{};}catch{throw fail('JSON 형식을 확인해 주세요.');}
+        if(!body||typeof body!=='object'||Array.isArray(body))throw fail('JSON 객체로 요청해 주세요.');
+      }
+      const token=/(?:^|;\s*)keyword_admin=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
+      const admin=async()=>Boolean(token&&await db.get('session:'+fingerprint(token)));
+      if(path==='/api/admin/login'&&req.method==='POST'){
+        if(!env.KEYWORD_ADMIN_PASSWORD||env.KEYWORD_ADMIN_PASSWORD.length<24)throw fail('관리자 인증이 설정되지 않았습니다.',503);
+        if(!await db.limit(`login:${ip}:${Math.floor(Date.now()/600000)}`,5,660))throw fail('로그인 시도가 많습니다.',429);
+        if(typeof body.password!=='string'||!timingSafeEqual(Buffer.from(fingerprint(body.password)),Buffer.from(fingerprint(env.KEYWORD_ADMIN_PASSWORD))))throw fail('관리자 인증에 실패했습니다.',401);
+        const value=randomBytes(32).toString('base64url');await db.set('session:'+fingerprint(value),true,3600);res.appendHeader('Set-Cookie',`keyword_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600`);return json(200,{authenticated:true});
+      }
+      if(path==='/api/admin/session'&&req.method==='GET')return json(200,{authenticated:await admin(),publicDeployment:true});
+      if(path==='/api/admin/logout'&&req.method==='POST'){if(token)await db.delete('session:'+fingerprint(token));res.appendHeader('Set-Cookie','keyword_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0');return json(200,{ok:true});}
+      if(path==='/api/admin/usage'&&req.method==='GET'){if(!await admin())throw fail('관리자 로그인이 필요합니다.',401);return json(200,{budgets,...await db.usage(Object.keys(budgets)),publicDeployment:true});}
+      if(path==='/api/feedback'&&req.method==='GET'){if(!await admin())throw fail('관리자만 확인할 수 있습니다.',401);return json(200,{items:await db.feedbackList()});}
+      if(path==='/api/feedback'&&req.method==='POST'){
+        if(!['개선 제안','오류 신고','기타 문의'].includes(body.category)||typeof body.title!=='string'||!body.title.trim()||body.title.length>100||typeof body.message!=='string'||body.message.trim().length<5||body.message.length>3000)throw fail('제목과 내용, 문의 유형을 확인해 주세요.');
+        if(!await db.limit(`feedback:${ip}:${minute}`,1,120)||!await db.limit(`feedback:${ip}:${day}`,10,172800))throw fail('접수는 1분에 1건, 하루 10건까지 가능합니다.',429);
+        const item={id:randomBytes(12).toString('hex'),category:body.category,title:body.title.trim(),message:body.message.trim(),createdAt:new Date().toISOString()};
+        if(!await db.feedback(item))throw fail('접수함이 가득 찼습니다. 이메일로 문의해 주세요.',503);return json(201,{id:item.id,message:'비공개로 접수했습니다. 관리자만 확인할 수 있습니다.'});
+      }
+      if(path==='/api/status'&&req.method==='GET')return json(200,{publicDeployment:true,credentials:{searchad:{configured:configured('searchad'),verified:false},naver:{configured:configured('naver'),verified:false,mode:config.naver.mode,capabilities:{blog:configured('naver'),trend:configured('naver')}}}});
+      if(path==='/api/history'&&req.method==='GET')return json(200,{items:await db.history(owner)});
+      if(path.startsWith('/api/history/')&&req.method==='DELETE'){if(!await db.removeHistory(owner,path.slice(13)))throw fail('본인 기록을 찾을 수 없습니다.',404);return json(200,{ok:true});}
+      if(path==='/api/advisor/status'&&req.method==='GET')return json(200,{state:'snapshot',enabled:false,message:'클라우드에 보관된 자료입니다.'});
+      if(path==='/api/advisor/data'&&req.method==='GET')return json(200,seed.advisor||{rows:[],message:'연결된 창작 트렌드 자료가 없습니다.'});
+      if(path==='/api/recommendations'&&req.method==='GET')return json(200,await db.get('recommendations')||seed.recommendations||{items:[]});
+      const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120)||!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('새 조회 한도에 도달했습니다. 저장된 결과를 확인해 주세요.',429);};
+      const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
+      if(path==='/api/rising'&&req.method==='GET'){
+        const cached=await db.get('rising');if(cached&&Date.now()-cached.at<300000)return json(200,cached.value);
+        const lock=await db.lock();if(!lock)return json(cached?200:429,cached?{...cached.value,stale:true}:{message:'수집 중입니다. 잠시 후 확인해 주세요.'});
+        try{const value=await risingProvider();await db.set('rising',{at:Date.now(),value});return json(200,value);}catch{if(cached)return json(200,{...cached.value,stale:true});throw fail('관심 키워드 수집에 실패했습니다.',502);}finally{await db.unlock(lock);}
+      }
+      if(path==='/api/blog-diagnose'&&req.method==='POST'){
+        if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');const key='blog:'+fingerprint(body.url.trim()),cached=await db.get(key);
+        if(cached&&Date.now()-cached.at<600000)return json(200,{...cached.value,cached:true});
+        let lock;try{await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);const value=await blogDiagnoser(body.url);await db.set(key,{at:Date.now(),value});return json(200,value);}catch(error){if(cached)return json(200,{...cached.value,stale:true});throw error;}finally{if(lock)await db.unlock(lock);}
+      }
+      if(path==='/api/analyze'&&req.method==='POST'){
+        const keyword=typeof body.keyword==='string'?body.keyword.trim():'';if(!keyword||keyword.length>100||/[\u0000-\u001f]/.test(keyword))throw fail('키워드를 1~100자로 입력해 주세요.');
+        const options=cloudOptions(body),identity=fingerprint(JSON.stringify([keyword,options])),cacheKey='query:'+identity,cached=await db.get(cacheKey);
+        const remember=async value=>{await db.remember(owner,{id:randomBytes(12).toString('hex'),keyword,options,result:value,fetchedAt:value.fetchedAt});};
+        if(cached&&Date.now()-Date.parse(cached.fetchedAt)<86400000){await remember(cached);return json(200,{...cached,source:'cache'});}
+        let lock;
+        try{
+          await admit();lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);
+          const repeated=await db.get(cacheKey);if(repeated&&Date.now()-Date.parse(repeated.fetchedAt)<86400000){await remember(repeated);return json(200,{...repeated,source:'cache'});}
+          if(!configured('searchad')&&!configured('naver'))throw fail('운영자가 API 연결을 준비 중입니다.',503);
+          const started=Date.now(),warnings=[];let rows;
+          if(configured('searchad')){await reserve('searchad');rows=await providers.keywords(config.searchad,keyword);}else{rows=[normalizeRow({relKeyword:keyword})];warnings.push('검색광고 API 미연결: 검색량은 미조회입니다.');}
+          rows.sort((a,b)=>Number(b.keyword.replace(/\s/g,'')===keyword.replace(/\s/g,''))-Number(a.keyword.replace(/\s/g,'')===keyword.replace(/\s/g,'')));
+          let trend=[],trendSeries=[];
+          if(options.includeBlog&&configured('naver'))for(const row of rows.slice(0,5)){if(Date.now()-started>20000){warnings.push('응답 시간 보호로 나머지 문서 수는 미조회입니다.');break;}await reserve('blog');row.blogCount=await providers.blog(config.naver,row.keyword);row.demandRatio=typeof row.totalSearch==='number'&&row.blogCount>0?row.totalSearch/row.blogCount:null;}
+          if(options.includeTrend&&configured('naver')&&Date.now()-started<25000){await reserve('trend');trend=await providers.trend(config.naver,keyword,options.trendOptions);trendSeries=trend.series??[{keyword,data:trend}];}else if(options.includeTrend)warnings.push('검색 추이는 미조회입니다.');
+          if(options.includeBids)warnings.push('공개 서비스에서는 호출량 보호를 위해 예상 입찰가 조회를 제공하지 않습니다.');
+          if(rows.length>5&&options.includeBlog)warnings.push('공개 서비스의 문서 수는 상위 5개까지 확인합니다.');
+          const value={keyword,rows,trend,trendSeries,warnings,fetchedAt:new Date().toISOString(),source:'live'};await db.set(cacheKey,value);await remember(value);
+          const pool=[...(await db.get('recommendations')||seed.recommendations||{items:[]}).items,...rows.filter(row=>keywordFit(row).tone==='good').map(row=>({...row,checkedAt:value.fetchedAt}))];
+          const unique=[...new Map(pool.map(row=>[row.keyword,row])).values()].sort(compareKeywordFit).slice(0,30);await db.set('recommendations',{items:unique});return json(200,value);
+        }catch(error){if(cached){await remember(cached);return json(200,{...cached,source:'cache',stale:true,warnings:[...(cached.warnings||[]),'새 조회가 제한되어 저장된 결과를 표시합니다.']});}throw error;}finally{if(lock)await db.unlock(lock);}
+      }
+      throw fail('없는 API입니다.',404);
+    }catch(error){return json([400,401,403,404,413,415,429,502,503].includes(error.status)?error.status:503,{message:error.status&&error.status<500?error.message:'서비스가 잠시 제한되었습니다. 잠시 후 다시 이용해 주세요.'});}
+  };
+}
