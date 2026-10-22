@@ -74,7 +74,7 @@
     {
       "target": "public/demographic-inflow.js",
       "source": "src/keyword-web/demographic-inflow.js",
-      "sha256": "4ae08f3c8c00c2ee4c3a57f88b3d8d8780e3321a218e6f29d2901b403600266c"
+      "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
     },
     {
       "target": "public/favicon.svg",
@@ -179,7 +179,7 @@
     {
       "target": "public/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "6d285cc68592e7d5928ba08fba0305473d9d46b8f0465afa1e446bd9b1bad23a"
+      "sha256": "d518e18099dbef0be747ae47cf1d6ee54778de321508025fd0f810c7a0ac9c5c"
     },
     {
       "target": "scripts/check-keyword-deploy.mjs",
@@ -364,7 +364,7 @@
     {
       "target": "src/keyword-web/demographic-inflow.js",
       "source": "src/keyword-web/demographic-inflow.js",
-      "sha256": "4ae08f3c8c00c2ee4c3a57f88b3d8d8780e3321a218e6f29d2901b403600266c"
+      "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
     },
     {
       "target": "src/keyword-web/favicon.svg",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "6d285cc68592e7d5928ba08fba0305473d9d46b8f0465afa1e446bd9b1bad23a"
+      "sha256": "d518e18099dbef0be747ae47cf1d6ee54778de321508025fd0f810c7a0ac9c5c"
     },
     {
       "target": "src/trend-sources.mjs",
