@@ -13,4 +13,5 @@
 @media(max-width:750px){.home-main>.home-main-inflow{order:5;width:100%;margin:0}}
 /* Demographic choices use cached aggregates; keep both controls usable on phones. */
 .demographic-filters{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.demographic-filters label{flex:1;min-width:140px}.demographic-filters select{width:100%}
+.naver-inflow-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.naver-inflow-tabs button{min-width:0;word-break:keep-all;font-size:clamp(12px,2.8vw,14px)}
 #advisorDemoPanel .table-card{margin-top:16px}#advisorDemoPanel .section-heading{padding:16px}#advisorDemoPanel .writing-actions{flex-wrap:wrap}#advisorDemoPanel [aria-pressed="false"]{background:#eef2f7;color:#41536d}

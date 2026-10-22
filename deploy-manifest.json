@@ -74,7 +74,7 @@
     {
       "target": "public/demographic-inflow.js",
       "source": "src/keyword-web/demographic-inflow.js",
-      "sha256": "5067393a41514a9256239cdb385f1db17ac6c1b1928e7c0faced7531f1dce5e7"
+      "sha256": "4ae08f3c8c00c2ee4c3a57f88b3d8d8780e3321a218e6f29d2901b403600266c"
     },
     {
       "target": "public/favicon.svg",
@@ -119,7 +119,7 @@
     {
       "target": "public/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "0593ce6a7bdf8c3583e8d870c643fa9935b22b807552a33128987790f8160b00"
+      "sha256": "e66b0cb94b21236eb418a4cf2a3cda9bd718466e287767134a6eacbef2f6710a"
     },
     {
       "target": "public/paste-tools.js",
@@ -179,7 +179,7 @@
     {
       "target": "public/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "4e70bf6c727675c0a96e8b45d98769c6bc8112b5a290e3f6bc3fe8800f808007"
+      "sha256": "6d285cc68592e7d5928ba08fba0305473d9d46b8f0465afa1e446bd9b1bad23a"
     },
     {
       "target": "scripts/check-keyword-deploy.mjs",
@@ -364,7 +364,7 @@
     {
       "target": "src/keyword-web/demographic-inflow.js",
       "source": "src/keyword-web/demographic-inflow.js",
-      "sha256": "5067393a41514a9256239cdb385f1db17ac6c1b1928e7c0faced7531f1dce5e7"
+      "sha256": "4ae08f3c8c00c2ee4c3a57f88b3d8d8780e3321a218e6f29d2901b403600266c"
     },
     {
       "target": "src/keyword-web/favicon.svg",
@@ -394,7 +394,7 @@
     {
       "target": "src/keyword-web/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "0593ce6a7bdf8c3583e8d870c643fa9935b22b807552a33128987790f8160b00"
+      "sha256": "e66b0cb94b21236eb418a4cf2a3cda9bd718466e287767134a6eacbef2f6710a"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "4e70bf6c727675c0a96e8b45d98769c6bc8112b5a290e3f6bc3fe8800f808007"
+      "sha256": "6d285cc68592e7d5928ba08fba0305473d9d46b8f0465afa1e446bd9b1bad23a"
     },
     {
       "target": "src/trend-sources.mjs",
@@ -464,12 +464,12 @@
     {
       "target": "test/keyword-advisor-demo.test.mjs",
       "source": "test/keyword-advisor-demo.test.mjs",
-      "sha256": "b0e7d99fab6491ab28784234f64e2004d7150ef653d85cb8063cebeddea31ecf"
+      "sha256": "b3472f38f0b44ad6ea205f08d27a8e9f3533b262e8616a57a7a925760ef730f0"
     },
     {
       "target": "test/keyword-advisor-job.test.mjs",
       "source": "test/keyword-advisor-job.test.mjs",
-      "sha256": "41c8402a08b4b4927703c58ec920c0e0a7e49453d02b69a8446c965047540a5e"
+      "sha256": "149d3f63544d9d128d8b75d7976240c5948bdec0a70b944d05f06cf739b82f74"
     },
     {
       "target": "test/keyword-advisor-sort.test.mjs",

@@ -4,7 +4,7 @@ const time=value=>Number.isFinite(Date.parse(value))?new Date(value).toLocaleStr
 const naver=document.querySelector('#naver'),search=document.createElement('div');search.id='advisorSearchPanel';
 for(const child of [...naver.children])if(!child.matches('h1,.eyebrow'))search.append(child);
 naver.append(search);
-const tabs=document.createElement('div');tabs.className='writing-actions';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','네이버 유입 유형');tabs.innerHTML='<button type="button" id="searchInflowTab" aria-pressed="true">검색 유입 트렌드</button><button type="button" id="demoInflowTab" aria-pressed="false">성별·연령별 검색 유입</button><button type="button" id="mainInflowTab" aria-pressed="false">메인 유입 트렌드</button>';search.before(tabs);
+const tabs=document.createElement('div');tabs.className='writing-actions naver-inflow-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','네이버 유입 유형');tabs.innerHTML='<button type="button" id="searchInflowTab" aria-pressed="true">검색 유입 트렌드</button><button type="button" id="demoInflowTab" aria-pressed="false">성별·연령별</button><button type="button" id="mainInflowTab" aria-pressed="false">메인 유입 트렌드</button>';search.before(tabs);
 const panel=document.createElement('div');panel.id='advisorMainPanel';panel.hidden=true;search.after(panel);
 const demoPanel=document.createElement('div');demoPanel.id='advisorDemoPanel';demoPanel.hidden=true;panel.after(demoPanel);const demoView=createDemographicView(demoPanel);
 const home=document.createElement('section');home.className='card home-main-inflow';home.setAttribute('aria-label','메인 인기 콘텐츠 주제');document.querySelector('#homeRecommendations').closest('section').after(home);
