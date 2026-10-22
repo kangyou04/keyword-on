@@ -1,4 +1,5 @@
 import {validateMainInflow} from './keyword-advisor-main.mjs';
+import {validateAdvisorDemographics} from './keyword-advisor-demo.mjs';
 export const advisorTopics=['맛집','패션·미용','세계여행','국내여행','육아·결혼','상품리뷰','비즈니스·경제','일상·생각','요리·레시피','건강·의학','교육·학문','IT·컴퓨터','인테리어·DIY','스타·연예인','자동차','취미','스포츠','방송','사회·정치','드라마','게임','문학·책','영화','반려동물','공연·전시','음악','어학·외국어','만화·애니','원예·재배','좋은글·이미지','사진','미술·디자인'];
 export function advisorPeriod(now=Date.now()){return new Date(now+9*3600000-86400000).toISOString().slice(0,10);}
 export function validateAdvisorSnapshot(value,now=Date.now()){
@@ -12,7 +13,7 @@ export function validateAdvisorSnapshot(value,now=Date.now()){
   rows.push({keyword:row.keyword.trim(),topic:row.topic,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,changeText:row.rankChange===null?'new':row.rankChange===0?'-':(row.rankChange>0?'↑':'↓')+Math.abs(row.rankChange),share:row.ratio*100,shareUnit:'% (원본 ratio × 100)',kind:'category',period:value.period,sourceUrl:'https://creator-advisor.naver.com/'});
  }
  if(covered.size!==advisorTopics.length)throw Error('32개 주제 중 누락된 자료가 있습니다.');
- return {version:1,source:'NAVER Creator Advisor',capturedAt:new Date(captured).toISOString(),period:value.period,rows,topics:[...covered],coverage:{expected:32,collected:covered.size},...(value.main?{main:validateMainInflow(value.main,now)}:{}),...(value.mainError==='COLLECTION_FAILED'?{mainError:value.mainError}:{}),...(value.changeSource==='NAVER official rankChange'?{changeSource:value.changeSource}:{}),stale:false,message:'전체 주제 일간 자료입니다.'};
+ return {version:1,source:'NAVER Creator Advisor',capturedAt:new Date(captured).toISOString(),period:value.period,rows,topics:[...covered],coverage:{expected:32,collected:covered.size},...(value.main?{main:validateMainInflow(value.main,now)}:{}),...(value.demographics?{demographics:validateAdvisorDemographics(value.demographics,now)}:{}),...(value.demographicsError==='COLLECTION_FAILED'?{demographicsError:value.demographicsError}:{}),...(value.mainError==='COLLECTION_FAILED'?{mainError:value.mainError}:{}),...(value.changeSource==='NAVER official rankChange'?{changeSource:value.changeSource}:{}),stale:false,message:'전체 주제 일간 자료입니다.'};
 }
 export async function collectAdvisorTopics({cookie,fetchImpl=fetch,now=Date.now,sleep=ms=>new Promise(r=>setTimeout(r,ms)),previousSnapshot}){
  if(typeof cookie!=='string'||!cookie||/[\r\n]/.test(cookie))throw Error('클라우드 네이버 로그인 세션이 필요합니다.');

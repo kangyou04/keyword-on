@@ -7,7 +7,7 @@ test('cloud job skips source requests only for a complete latest snapshot',()=>{
  for(const count of [640,639]){
   const preload=`const period=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
   globalThis.fetch=async(url,options)=>{
-   if(String(url).endsWith('/api/advisor/data'))return {json:async()=>({period,coverage:{collected:32},rows:Array(${count}).fill({}),changeSource:'NAVER official rankChange',main:{period}})};
+   if(String(url).endsWith('/api/advisor/data'))return {json:async()=>({period,coverage:{collected:32},rows:Array(${count}).fill({}),changeSource:'NAVER official rankChange',main:{period},demographics:{period,coverage:{collected:22},rows:Array(440).fill({})}})};
    if(String(url).endsWith('/api/cron/advisor-status')){console.log('state:'+JSON.parse(options.body).state);return {ok:true};}
    throw Error('Unexpected network request');
   };`;
