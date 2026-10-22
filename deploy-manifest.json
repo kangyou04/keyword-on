@@ -2,6 +2,11 @@
   "version": 1,
   "files": [
     {
+      "target": ".github/workflows/naver-advisor.yml",
+      "source": "scripts/keyword-advisor.yml",
+      "sha256": "bce025098e686be7d47538663f75f29a52d3c1548b920304e866706b9f5f5e0f"
+    },
+    {
       "target": ".github/workflows/verify.yml",
       "source": "scripts/keyword-verify.yml",
       "sha256": "57d65cfb7e7f262a557cbcfcdb45602c862f315c1b7639e4f19464a1dcfdf675"
@@ -174,7 +179,7 @@
     {
       "target": "scripts/check-keyword-deploy.mjs",
       "source": "scripts/check-keyword-deploy.mjs",
-      "sha256": "eccdb0d3f80287e6a9e366cea4fe857e5a48c75c4f802af239a53b5a5b85b5ca"
+      "sha256": "1b8089e0cacf83ea2effc4aec438f1c067723bdc3f92e5514369de4beacba6fe"
     },
     {
       "target": "scripts/check-keyword-syntax.mjs",
@@ -184,7 +189,7 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "31529defe09a36880fa22c19869a36ddf2b4136a0a6c234be1b968594833c061"
+      "sha256": "43c6b9b3c21a823f23a6e2742649254b73fb6216d575fd76377d9478c0fb5f9a"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
@@ -214,7 +219,7 @@
     {
       "target": "src/keyword-advisor-cloud.mjs",
       "source": "src/keyword-advisor-cloud.mjs",
-      "sha256": "39355ff9a1754683fabacaae375bfdfa310ac3b8d28557ccc7b2b7e0e106acaf"
+      "sha256": "84f69397a5faa9d442588098919ebbcaa53ce2abe52ee5a4c07a78619cf19e3a"
     },
     {
       "target": "src/keyword-advisor-collector.mjs",
@@ -229,7 +234,7 @@
     {
       "target": "src/keyword-advisor-status.mjs",
       "source": "src/keyword-advisor-status.mjs",
-      "sha256": "c4b0eae876ecfa56081b3a6844e85e589a956346e814278cccea97eaf6f111a6"
+      "sha256": "97bb6a134965a86baad9744cf289218881860cb834422937749f4600cbf5c4a3"
     },
     {
       "target": "src/keyword-analytics.mjs",
@@ -434,12 +439,17 @@
     {
       "target": "test/keyword-advisor-cloud.test.mjs",
       "source": "test/keyword-advisor-cloud.test.mjs",
-      "sha256": "7f2c50c8c954ac7036c9fe7ded43dc8c963b281d3ba37e48bd0a05e969a278b7"
+      "sha256": "98373f2b31ea9ae9bda70ff5cba718a25c80521ede2293b93efd9b379ca51776"
     },
     {
       "target": "test/keyword-advisor-collector.test.mjs",
       "source": "test/keyword-advisor-collector.test.mjs",
       "sha256": "938776f7c03f2d6f9069035a0b918d57ae1c1d65374f840d1f7b766227c9d334"
+    },
+    {
+      "target": "test/keyword-advisor-job.test.mjs",
+      "source": "test/keyword-advisor-job.test.mjs",
+      "sha256": "84fcc0d8459bdbc6df2e23fbe925976921ef94cb55fef53256df8e156f7f0db4"
     },
     {
       "target": "test/keyword-advisor-sort.test.mjs",
@@ -499,7 +509,7 @@
     {
       "target": "test/keyword-deploy-integrity.test.mjs",
       "source": "test/keyword-deploy-integrity.test.mjs",
-      "sha256": "0e9bfef6060f0ba187b9c1fd487c8011d72c277c67099d8e5c5df2c9fbd4d5bb"
+      "sha256": "78010b7f72b144c930c373d9e8da6d329d24694309e041aa60b752ffe7e99382"
     },
     {
       "target": "test/keyword-feedback.test.mjs",

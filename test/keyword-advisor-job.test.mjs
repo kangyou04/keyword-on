@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {resolve} from 'node:path';
+
+test('cloud job skips source requests only for a complete latest snapshot',()=>{
+ for(const count of [640,639]){
+  const preload=`const period=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
+  globalThis.fetch=async(url,options)=>{
+   if(String(url).endsWith('/api/advisor/data'))return {json:async()=>({period,coverage:{collected:32},rows:Array(${count}).fill({}),changeSource:'NAVER official rankChange',main:{period}})};
+   if(String(url).endsWith('/api/cron/advisor-status')){console.log('state:'+JSON.parse(options.body).state);return {ok:true};}
+   throw Error('Unexpected network request');
+  };`;
+  const run=spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(preload),resolve('scripts/collect-keyword-advisor.mjs')],{encoding:'utf8',env:{SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,KEYWORD_CRON_TOKEN:'fixture',NAVER_BROWSER:'1'}});
+  if(count===640){assert.equal(run.status,0);assert.match(run.stdout,/state:skipped/);assert.doesNotMatch(run.stdout,/state:started/);}
+  else {assert.notEqual(run.status,0);assert.match(run.stdout,/state:started/);assert.doesNotMatch(run.stdout,/state:skipped/);}
+ }
+});

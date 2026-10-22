@@ -27,6 +27,17 @@ test('JSON configuration allows formatting changes but rejects changed settings'
  await writeFile(join(dir,'vercel.json'),'{"outputDirectory":"wrong","version":2}');assert.notEqual(run().status,0);
 });
 
+test('advisor schedule is verified like application files and tampered cron blocks deployment',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'keyword-schedule-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const name='.github/workflows/naver-advisor.yml',content="on:\n  schedule:\n    - cron: '17 21,23,1,3,5,7,9,11 * * *'\n";
+ await mkdir(join(dir,'.github/workflows'),{recursive:true});await writeFile(join(dir,name),content);
+ await writeFile(join(dir,'deploy-manifest.json'),JSON.stringify({version:1,files:[{target:name,source:null,sha256:createHash('sha256').update(content).digest('hex')}]}));
+ const run=()=>spawnSync(process.execPath,[checker,'--deployment',dir],{encoding:'utf8'});
+ assert.equal(run().status,0,'tracked schedule must pass');
+ await writeFile(join(dir,name),content.replace('21,23,1,3,5,7,9,11','21'));
+ assert.notEqual(run().status,0,'changed schedule must block deployment');
+});
+
 test('deployment tests never inherit provider credentials and propagate test failures',async t=>{
  const dir=await mkdtemp(join(tmpdir(),'keyword-env-'));t.after(()=>rm(dir,{recursive:true,force:true}));const file=join(dir,'keyword-env.test.mjs');
  await writeFile(file,'import test from "node:test";import assert from "node:assert/strict";test("no deployment secrets",()=>{assert.equal(process.env.NAVER_CLIENT_ID,undefined);assert.equal(process.env.KEYWORD_ADMIN_PASSWORD,undefined);});');

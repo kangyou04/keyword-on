@@ -26,7 +26,7 @@ export async function collectAdvisorTopics({cookie,fetchImpl=fetch,now=Date.now,
    if(!response.ok)throw Error('네이버 자료 요청이 실패했습니다. 기존 자료를 유지합니다.');
    const text=await response.text();if(Buffer.byteLength(text)>2097152)throw Error('네이버 응답이 너무 큽니다.');let payload;try{payload=JSON.parse(text);}catch{throw Error('네이버 응답 형식이 올바르지 않습니다.');}
    if(payload.parameters?.date!==period||!Array.isArray(payload.data))throw Error('네이버 집계일·응답 형식이 일치하지 않습니다.');
-   for(const topic of topics){const category=payload.data.find(item=>item.category===topic);if(!category||!Array.isArray(category.queryList)||!category.queryList.length)throw Error('일부 주제의 자료가 준비되지 않았습니다.');for(const row of category.queryList)rows.push({keyword:row.query,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,topic,period});}
+   for(const topic of topics){const category=payload.data.find(item=>item.category===topic);if(!category||!Array.isArray(category.queryList)||category.queryList.length!==20||new Set(category.queryList.map(row=>row.rank)).size!==20||category.queryList.some(row=>!Number.isInteger(row.rank)||row.rank<1||row.rank>20))throw Error('일부 주제의 상위 20개 자료가 준비되지 않았습니다.');for(const row of category.queryList)rows.push({keyword:row.query,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,topic,period});}
    if(i+3<advisorTopics.length)await sleep(1000);
   }
   return rows;
