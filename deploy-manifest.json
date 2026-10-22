@@ -109,7 +109,7 @@
     {
       "target": "public/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "0ea331aaa5ebe00e4c40706ba3f09ddda6473b3ac4c943f4983b1b7a96683cd3"
+      "sha256": "447894998c7749f078a8581b864f86a61a1d2275499928417f4ff0d8176472e3"
     },
     {
       "target": "public/paste-tools.js",
@@ -374,7 +374,7 @@
     {
       "target": "src/keyword-web/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "0ea331aaa5ebe00e4c40706ba3f09ddda6473b3ac4c943f4983b1b7a96683cd3"
+      "sha256": "447894998c7749f078a8581b864f86a61a1d2275499928417f4ff0d8176472e3"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
