@@ -3,7 +3,7 @@ import {resolve,join,relative,isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;
-const hash=(bytes,path='')=>{let text=bytes.toString('utf8').replace(/\r\n/g,'\n');if(path.endsWith('.json'))text=JSON.stringify(canonical(JSON.parse(text)));return createHash('sha256').update(text).digest('hex');};
+const hash=(bytes,path='')=>{if(/\.(png|ico)$/.test(path))return createHash('sha256').update(bytes).digest('hex');let text=bytes.toString('utf8').replace(/\r\n/g,'\n');if(path.endsWith('.json'))text=JSON.stringify(canonical(JSON.parse(text)));return createHash('sha256').update(text).digest('hex');};
 const safe=(root,path)=>{if(typeof path!=='string'||isAbsolute(path)||path.includes('\\')||path.split('/').some(x=>x==='..'||!x))throw Error('Invalid manifest path');const full=resolve(root,path);if(relative(root,full).startsWith('..'))throw Error('Path outside export');return full;};
 const args=process.argv.slice(2),deployment=resolve(args.includes('--deployment')?args[args.indexOf('--deployment')+1]:'.'),sourceRoot=args.includes('--source-root')?resolve(args[args.indexOf('--source-root')+1]):null;
 try{

@@ -57,6 +57,11 @@
       "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
     },
     {
+      "target": "public/apple-touch-icon.png",
+      "source": "src/keyword-web/apple-touch-icon.png",
+      "sha256": "74d151f29fccdd2770a7fbc31d0db10a71b7127133b8bab6c6e01e033b8f367a"
+    },
+    {
       "target": "public/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
       "sha256": "a3c37231814b64845cd4e8a9de0db7a0fe96b49368fff1c50f4865077be8b475"
@@ -77,6 +82,16 @@
       "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
     },
     {
+      "target": "public/favicon.ico",
+      "source": "src/keyword-web/favicon.ico",
+      "sha256": "9eed1b7e42d842ed6693a81e0827fcbdff0fe9c09d99ef51d9a97ce66e253685"
+    },
+    {
+      "target": "public/favicon.png",
+      "source": "src/keyword-web/favicon.png",
+      "sha256": "8ebcae83458bc14ce198c37e75dcfb947f94dc014acd35c8bc1907aef7ce53e7"
+    },
+    {
       "target": "public/favicon.svg",
       "source": "src/keyword-web/favicon.svg",
       "sha256": "d1102978185eef7dafc13744d1d11cc420b29fb153059f743bc1e3d573240c7d"
@@ -94,22 +109,22 @@
     {
       "target": "public/guides/about.html",
       "source": null,
-      "sha256": "b54792768acf0543b7c5034719bcb792d403aaad38710e4efd4ea99a78c3eba0"
+      "sha256": "1b860c4e21e1552ad0f877c9d5f3b47f15467e8508adeeb1b401904fd2604501"
     },
     {
       "target": "public/guides/blog-keywords.html",
       "source": null,
-      "sha256": "345db9524053cbcf8a776ff48b6aa29e9e9e66e24690577877ed0c70929093af"
+      "sha256": "8d5e67b5049211ed125115baa00bc1af263d06530058705d305b61e7d69a258c"
     },
     {
       "target": "public/guides/creator-trends.html",
       "source": null,
-      "sha256": "9a4de0f968fbdb4b9dd60fc6debb901c766b69ec6a0028226bab4499dd3e97f6"
+      "sha256": "1c3e14ca36ecd4ceac15c9854b1fb3007dcff1d8eb3efe8ed349fc238d3c58d1"
     },
     {
       "target": "public/guides/keyword-research.html",
       "source": null,
-      "sha256": "e963f83ca5c6a19f49de10c70239b8b821e545f2b52cb19065929ac3a14be0e5"
+      "sha256": "14a6f5903f80b9115119aafe9406467fa105f31126d98b0fb85d33ad638a566b"
     },
     {
       "target": "public/home-recommendations.js",
@@ -119,7 +134,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "65995425740b544df554391728991254018f9696f7c2ac4c52fe3551815c2757"
+      "sha256": "1fb801736d57b2cca927c3a22a8fb31561352f5787d601dac7920f43094a03fd"
     },
     {
       "target": "public/main-inflow.js",
@@ -189,7 +204,7 @@
     {
       "target": "scripts/check-keyword-deploy.mjs",
       "source": "scripts/check-keyword-deploy.mjs",
-      "sha256": "1b8089e0cacf83ea2effc4aec438f1c067723bdc3f92e5514369de4beacba6fe"
+      "sha256": "547b5b2d5cfea39b8de3758ff5f4d10b5c2ae8e4756b34a3228e202e87a959fa"
     },
     {
       "target": "scripts/check-keyword-syntax.mjs",
@@ -352,6 +367,11 @@
       "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
     },
     {
+      "target": "src/keyword-web/apple-touch-icon.png",
+      "source": "src/keyword-web/apple-touch-icon.png",
+      "sha256": "74d151f29fccdd2770a7fbc31d0db10a71b7127133b8bab6c6e01e033b8f367a"
+    },
+    {
       "target": "src/keyword-web/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
       "sha256": "a3c37231814b64845cd4e8a9de0db7a0fe96b49368fff1c50f4865077be8b475"
@@ -370,6 +390,16 @@
       "target": "src/keyword-web/demographic-inflow.js",
       "source": "src/keyword-web/demographic-inflow.js",
       "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
+    },
+    {
+      "target": "src/keyword-web/favicon.ico",
+      "source": "src/keyword-web/favicon.ico",
+      "sha256": "9eed1b7e42d842ed6693a81e0827fcbdff0fe9c09d99ef51d9a97ce66e253685"
+    },
+    {
+      "target": "src/keyword-web/favicon.png",
+      "source": "src/keyword-web/favicon.png",
+      "sha256": "8ebcae83458bc14ce198c37e75dcfb947f94dc014acd35c8bc1907aef7ce53e7"
     },
     {
       "target": "src/keyword-web/favicon.svg",
@@ -394,7 +424,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "65995425740b544df554391728991254018f9696f7c2ac4c52fe3551815c2757"
+      "sha256": "1fb801736d57b2cca927c3a22a8fb31561352f5787d601dac7920f43094a03fd"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
