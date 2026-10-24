@@ -92,19 +92,24 @@
       "sha256": "5f650b2635467a1c78848456ba41d04871531b8eaa4b038af7a3b92a4326d5f6"
     },
     {
+      "target": "public/guides/about.html",
+      "source": null,
+      "sha256": "b54792768acf0543b7c5034719bcb792d403aaad38710e4efd4ea99a78c3eba0"
+    },
+    {
       "target": "public/guides/blog-keywords.html",
       "source": null,
-      "sha256": "a9f69047c2d452ff6790fc33e19fdc1e33baeb0e00517cd4f4e973f95c85c826"
+      "sha256": "345db9524053cbcf8a776ff48b6aa29e9e9e66e24690577877ed0c70929093af"
     },
     {
       "target": "public/guides/creator-trends.html",
       "source": null,
-      "sha256": "700f247914a4a3bf5a009ca6b98de69135c3cc2fb5f608f5e5f5885af96acea1"
+      "sha256": "9a4de0f968fbdb4b9dd60fc6debb901c766b69ec6a0028226bab4499dd3e97f6"
     },
     {
       "target": "public/guides/keyword-research.html",
       "source": null,
-      "sha256": "6d74983ffc2f51e7c85b61900225d7a4543ab1376f44463bdc9a381dfadf96f6"
+      "sha256": "e963f83ca5c6a19f49de10c70239b8b821e545f2b52cb19065929ac3a14be0e5"
     },
     {
       "target": "public/home-recommendations.js",
@@ -114,7 +119,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "e12e09a575d135bec5f40548c8155746f9e63331d3624a4d9100fa75796beb9e"
+      "sha256": "65995425740b544df554391728991254018f9696f7c2ac4c52fe3551815c2757"
     },
     {
       "target": "public/main-inflow.js",
@@ -139,7 +144,7 @@
     {
       "target": "public/sitemap.xml",
       "source": null,
-      "sha256": "69575f18614c2969a82c6cd18b9bfe1b2ea4dc0fd4ae94888bf10cf4d2c22f2d"
+      "sha256": "e4d530c97a7891650aa37d689f9faddd5404b77693981b6b9d99bc9f2721c77b"
     },
     {
       "target": "public/style.css",
@@ -389,7 +394,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "e12e09a575d135bec5f40548c8155746f9e63331d3624a4d9100fa75796beb9e"
+      "sha256": "65995425740b544df554391728991254018f9696f7c2ac4c52fe3551815c2757"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
