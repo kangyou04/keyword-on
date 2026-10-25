@@ -164,7 +164,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "792969755ca21503533071a337c779ac32bf381f476bac9dd721228ab33de8a2"
+      "sha256": "42f1bdd2a29353b4c9ced190ebb7937594c5b5f2f8cd7e1098d9355793bedfdf"
     },
     {
       "target": "public/table-scroll.js",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "792969755ca21503533071a337c779ac32bf381f476bac9dd721228ab33de8a2"
+      "sha256": "42f1bdd2a29353b4c9ced190ebb7937594c5b5f2f8cd7e1098d9355793bedfdf"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
