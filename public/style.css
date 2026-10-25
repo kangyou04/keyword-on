@@ -86,3 +86,5 @@ th{color:#526782;font-size:12px}
  .muted,.table-footer,.chart-note,.interest-source,.recommendation-item p,.recommendation-item small,.recommendation-note{font-size:12px}
  #resultArea .toolbar>input,#resultArea .toolbar>select,.post-rank-form input,#adminPassword{font-size:16px}
 }
+
+#blogExposure .exposure-heading{flex-wrap:wrap;justify-content:flex-start;gap:10px}#blogExposure .exposure-heading>strong{flex:1 1 300px;min-width:0}#blogExposure .exposure-links{display:flex;flex-wrap:wrap;gap:8px}#blogExposure .exposure-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #dfe5ef;border-radius:8px;color:#2458da;background:#fff;font-size:12px;font-weight:600}#blogExposure .exposure-links a:hover{background:#eef3ff}
