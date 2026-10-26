@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {fetchBlogScreen} from './keyword-screen-rank.mjs';
+import {postIdentity} from './keyword-blog-exposure.mjs';
 
 const error=(message,status=502)=>Object.assign(new Error(message),{status});
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -66,4 +67,44 @@ export async function compareTopPosts(keyword,{cache,admit,reserve,fetchScreen=f
   const value={keyword:query,rows,average,analyzed:ok.length,examined:rows.length,checkedAt:new Date(now).toISOString(),cached:false,stale:false,budgetReached,scope:'네이버 블로그 검색 PC 관련도순 첫 화면 상위 10개 · 로그인 없는 조회 · 환경과 시점에 따라 순서가 다를 수 있습니다.',method:'공개 본문 기준 · 글자 수는 공백 제외 UTF-16 단위 · 키워드 횟수는 공백을 제외한 정확한 문자열의 중복 없는 일치 · 평균은 읽기에 성공한 글만 포함합니다.'};
   await cache.set(key,{at:now,value,partial:ok.length<rows.length},172800);return value;
  }catch(err){if(cached)return {...cached.value,cached:true,stale:true,message:'새 조회에 실패하거나 제한되어 이전 결과를 표시합니다.'};throw err;}
+}
+
+export function compareMetrics(metrics,average){
+ if(!metrics||!average)return null;
+ return Object.fromEntries(['characters','photos','keywordCount'].map(name=>{
+  const delta=Math.round((metrics[name]-average[name])*10)/10;
+  return [name,{delta,percent:average[name]>0?Math.round(delta/average[name]*1000)/10:null}];
+ }));
+}
+
+export async function compareBlogPosts(keyword,{postUrl,cache,admit,reserve,fetchPost=fetchPublicPost,now=Date.now(),...options}={}){
+ let identity;
+ if(postUrl!==undefined&&postUrl!==''){
+  if(typeof postUrl!=='string'||postUrl.length>500||/[\u0000-\u001f\u007f]/.test(postUrl)||!(identity=postIdentity(postUrl.trim())))throw error('네이버 블로그 글 주소를 입력해 주세요. 블로그 홈 주소는 비교할 수 없습니다.',400);
+ }
+ let admitted=false;
+ const admitOnce=async()=>{if(!admitted){await admit();admitted=true;}};
+ const base=await compareTopPosts(keyword,{...options,cache,admit:admitOnce,reserve,fetchPost,now});
+ if(!identity)return base;
+ const url='https://blog.naver.com/'+identity;
+ const same=base.rows.find(row=>postIdentity(row.url)===identity&&row.state==='ok');
+ let target;
+ if(same)target={url,state:'ok',metrics:same.metrics,checkedAt:base.checkedAt,cached:!!base.cached,stale:!!base.stale,fromTopResults:true};
+ else{
+  const key='blog-post-metrics:v1:'+digest(JSON.stringify([identity,base.keyword])),cached=await cache.get(key);
+  if(cached&&now-cached.at<(cached.value.state==='ok'?86400000:300000))target={...cached.value,cached:true};
+  else{
+   try{
+    await admitOnce();await reserve();
+    const metrics=parsePostMetrics(await fetchPost(identity),base.keyword);
+    target={url,state:'ok',metrics,checkedAt:new Date(now).toISOString(),cached:false,stale:false};
+    await cache.set(key,{at:now,value:target},172800);
+   }catch(err){
+    const message=err.status===429?'조회 한도로 내 글을 새로 확인하지 못했습니다.':'내 글의 공개 본문을 확인하지 못했습니다.';
+    if(cached?.value.state==='ok')target={...cached.value,cached:true,stale:true,message:message+' 이전 수치입니다.'};
+    else{target={url,state:'unavailable',metrics:null,message,attemptedAt:new Date(now).toISOString()};await cache.set(key,{at:now,value:target},300);}
+   }
+  }
+ }
+ return {...base,target,difference:target.state==='ok'?compareMetrics(target.metrics,base.average):null};
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parsePostMetrics,compareTopPosts,fetchPublicPost} from '../src/keyword-blog-comparison.mjs';
+import {parsePostMetrics,compareTopPosts,compareBlogPosts,compareMetrics,fetchPublicPost} from '../src/keyword-blog-comparison.mjs';
 
 const html='<html><head><title>제목 제외</title><script>가짜 키워드</script></head><body><div class="se-main-container"><p>키 워 드 &amp; 키워드 😀</p><img class="se-image-resource" src="x"><div><img class="se-image-resource" src="y"></div><style>.x{color:red}</style></div><p>본문 밖 키워드</p></body></html>';
 const cache=()=>{const entries=new Map();return {get:async key=>entries.get(key),set:async(key,value)=>entries.set(key,value)};};
@@ -35,4 +35,29 @@ test('budget exhaustion produces missing metrics, never fabricated zeros or an a
 test('invalid keywords and unrecognized response are rejected',async()=>{
  await assert.rejects(compareTopPosts('',{}),/키워드/);await assert.rejects(compareTopPosts('a'.repeat(101),{}),/키워드/);
  await assert.rejects(compareTopPosts('hello\u0001',{}),/키워드/);
+});
+test('own post outside top results consumes one additional fetch, preserves average and reuses its cache',async()=>{
+ const store=cache();let requests=0,admissions=0;const options={cache:store,now:1000000,postUrl:'https://m.blog.naver.com/PostView.naver?blogId=mine&logNo=2',admit:async()=>{admissions++;},reserve:async()=>{requests++;},fetchScreen:async()=>[{identity:'top/1',url:'https://blog.naver.com/top/1',title:'상위 글'}],fetchPost:async id=>id==='mine/2'?'<div class="se-main-container">키워드키워드키워드<img class="se-image-resource"><img class="se-image-resource"><img class="se-image-resource"></div>':html};
+ const first=await compareBlogPosts('키워드',options);assert.equal(requests,3);assert.equal(admissions,1);assert.equal(first.rows.length,1);assert.equal(first.target.url,'https://blog.naver.com/mine/2');assert.equal(first.target.metrics.keywordCount,3);assert.equal(first.difference.keywordCount.delta,1);assert.equal(first.difference.keywordCount.percent,50);assert.equal(first.difference.photos.delta,1);
+ const second=await compareBlogPosts('키워드',options);assert.equal(second.target.cached,true);assert.equal(requests,3);assert.equal(admissions,1);
+});
+test('own post already in the top results uses the measured row without another request',async()=>{
+ let requests=0;const result=await compareBlogPosts('키워드',{cache:cache(),postUrl:'https://m.blog.naver.com/top/1?fromRss=true',admit:async()=>{},reserve:async()=>{requests++;},fetchScreen:async()=>[{identity:'top/1',url:'https://blog.naver.com/top/1',title:'상위 글'}],fetchPost:async()=>html});
+ assert.equal(requests,2);assert.equal(result.target.fromTopResults,true);assert.equal(result.difference.characters.delta,0);assert.equal(result.difference.keywordCount.delta,0);
+});
+test('own URL validation prevents arbitrary fetches, credentials and blog home inputs',async()=>{
+ for(const postUrl of ['https://example.com/a','http://127.0.0.1/a','https://blog.naver.com/id','https://user:pass@blog.naver.com/id/1','https://blog.naver.com:8080/id/1','https://blog.naver.com/id/../a/1',42,null])await assert.rejects(compareBlogPosts('키워드',{postUrl,admit:()=>{throw Error('should not admit');}}),/글 주소/);
+});
+test('failure cannot fabricate own values, and an expired own success survives exhausted budget',async()=>{
+ const store=cache();let rejectPost=false;const options={cache:store,postUrl:'https://blog.naver.com/mine/2',admit:async()=>{},reserve:async()=>{},fetchScreen:async()=>[{identity:'top/1',url:'https://blog.naver.com/top/1',title:'상위 글'}],fetchPost:async id=>{if(id==='mine/2'&&rejectPost)throw Error('blocked');return html;}};
+ const good=await compareBlogPosts('키워드',{...options,now:1000000});rejectPost=true;
+ const retained=await compareBlogPosts('키워드',{...options,now:1000000+86400001,reserve:async()=>{throw Object.assign(new Error('budget'),{status:429});}});assert.equal(retained.target.stale,true);assert.deepEqual(retained.target.metrics,good.target.metrics);assert.equal(retained.target.checkedAt,good.target.checkedAt);
+ const missing=await compareBlogPosts('키워드',{...options,postUrl:'https://blog.naver.com/mine/2',cache:cache(),fetchPost:async id=>{if(id==='mine/2')throw Error('private');return html;}});assert.equal(missing.target.state,'unavailable');assert.equal(missing.target.metrics,null);assert.equal(missing.difference,null);
+});
+test('zero baselines do not produce infinite percentages or imply a ranking score',()=>{
+ const diff=compareMetrics({characters:10,photos:0,keywordCount:2},{characters:20,photos:0,keywordCount:0});assert.deepEqual(diff.characters,{delta:-10,percent:-50});assert.deepEqual(diff.photos,{delta:0,percent:null});assert.deepEqual(diff.keywordCount,{delta:2,percent:null});assert.equal(compareMetrics(null,{}),null);
+});
+test('own metrics remain available when no top post could be read, without inventing differences',async()=>{
+ const value=await compareBlogPosts('키워드',{cache:cache(),postUrl:'https://blog.naver.com/mine/2',admit:async()=>{},reserve:async()=>{},fetchScreen:async()=>[{identity:'top/1',url:'https://blog.naver.com/top/1',title:'글'}],fetchPost:async id=>id==='mine/2'?html:'<p>본문 미확인</p>'});
+ assert.equal(value.average,null);assert.equal(value.target.state,'ok');assert.equal(value.target.metrics.keywordCount,2);assert.equal(value.difference,null);
 });
