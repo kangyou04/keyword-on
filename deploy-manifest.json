@@ -64,12 +64,12 @@
     {
       "target": "public/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "aa20413bb3a5a533d1ecffa2b9b1d625202a81597826b8d683936974196582f3"
+      "sha256": "3ca3b5b711f0844feb81d04a24ac69d1f825bad8b24cea13efd0501d023f948e"
     },
     {
       "target": "public/blog-tools.js",
       "source": "src/keyword-web/blog-tools.js",
-      "sha256": "4bed49047d237a1b5255d97716d8d010a11e30ae65c52f57798eff82d4c3d3f1"
+      "sha256": "d69d545dd48e4e807c618f97ad314338130349bbb4684a6bb8efca38814b64bc"
     },
     {
       "target": "public/content-fit.js",
@@ -164,7 +164,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "507c9d96b09270d47c5e67aeb96d1c635d74e9a43ad04293245fa8ed331a3e52"
+      "sha256": "f098ec97cd1282a071bc8e2adc3b1e8f193c0d615ccc0ae86d60c5f056694a0f"
     },
     {
       "target": "public/table-scroll.js",
@@ -374,12 +374,12 @@
     {
       "target": "src/keyword-web/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "aa20413bb3a5a533d1ecffa2b9b1d625202a81597826b8d683936974196582f3"
+      "sha256": "3ca3b5b711f0844feb81d04a24ac69d1f825bad8b24cea13efd0501d023f948e"
     },
     {
       "target": "src/keyword-web/blog-tools.js",
       "source": "src/keyword-web/blog-tools.js",
-      "sha256": "4bed49047d237a1b5255d97716d8d010a11e30ae65c52f57798eff82d4c3d3f1"
+      "sha256": "d69d545dd48e4e807c618f97ad314338130349bbb4684a6bb8efca38814b64bc"
     },
     {
       "target": "src/keyword-web/content-fit.js",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "507c9d96b09270d47c5e67aeb96d1c635d74e9a43ad04293245fa8ed331a3e52"
+      "sha256": "f098ec97cd1282a071bc8e2adc3b1e8f193c0d615ccc0ae86d60c5f056694a0f"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
