@@ -7,6 +7,7 @@ import { createProviders, normalizeRow } from './keyword-providers.mjs';
 import { diagnoseBlog } from './keyword-blog.mjs';
 import {checkBlogExposure,checkPostRank} from './keyword-blog-exposure.mjs';
 import {checkScreenRank} from './keyword-screen-rank.mjs';
+import {compareTopPosts} from './keyword-blog-comparison.mjs';
 import { getRisingKeywords } from './keyword-trends.mjs';
 import { keywordFit, compareKeywordFit } from './keyword-web/content-fit.js';
 import { createCloudStore, fingerprint } from './keyword-cloud-store.mjs';
@@ -25,7 +26,7 @@ export function cloudOptions(body) {
   }
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
-export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
+export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, blogComparison=compareTopPosts, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
   const publicOrigin=env.KEYWORD_PUBLIC_ORIGIN||env.PUBLIC_ORIGIN;
   const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
@@ -111,6 +112,10 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       if(path==='/api/recommendations'&&req.method==='GET')return json(200,freshRecommendations(await db.get('recommendations')||seed.recommendations||{items:[]}));
       const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120)||!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('새 조회 한도에 도달했습니다. 저장된 결과를 확인해 주세요.',429);};
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
+      if(path==='/api/blog-comparison'&&req.method==='POST'){
+        const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 시도해 주세요.',429);
+        try{return json(200,await blogComparison(body.keyword,{cache:db,admit,reserve:()=>reserve('screen')}));}finally{await db.unlock(lock);}
+      }
       if(path==='/api/blog-screen-rank'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 글 주소를 확인해 주세요.');
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다.',429);

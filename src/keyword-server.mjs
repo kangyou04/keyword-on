@@ -10,6 +10,7 @@ import { createFeedback } from './keyword-feedback.mjs';
 import { diagnoseBlog } from './keyword-blog.mjs';
 import {checkBlogExposure,checkPostRank} from './keyword-blog-exposure.mjs';
 import {checkScreenRank} from './keyword-screen-rank.mjs';
+import {compareTopPosts} from './keyword-blog-comparison.mjs';
 import { getRisingKeywords } from './keyword-trends.mjs';
 import { launchAdvisorBrowser } from './keyword-advisor-browser.mjs';
 import { createAdvisorCollector } from './keyword-advisor-collector.mjs';
@@ -146,6 +147,10 @@ export async function createKeywordServer({ dataDir = resolve(root, '../data/key
           if (risingCache) return json(200, { ...risingCache.value, stale: true, message: '갱신에 실패했습니다. 마지막 수집 자료입니다.' });
           return json(502, { error: 'rising', message: '인기 검색어를 수집하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
         }
+      }
+      if(url.pathname==='/api/blog-comparison'&&req.method==='POST'){
+        if(blogPending)return json(429,{message:'다른 조회를 처리 중입니다.'});blogPending=true;
+        try{return json(200,await compareTopPosts(body.keyword,{cache:exposureCache,admit:()=>protection.admit(req),reserve:()=>protection.reserve('screen')}));}finally{blogPending=false;}
       }
       if(url.pathname==='/api/blog-screen-rank'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)return json(400,{message:'글 주소를 확인해 주세요.'});

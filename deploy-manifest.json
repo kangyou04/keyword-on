@@ -62,6 +62,11 @@
       "sha256": "74d151f29fccdd2770a7fbc31d0db10a71b7127133b8bab6c6e01e033b8f367a"
     },
     {
+      "target": "public/blog-comparison.js",
+      "source": "src/keyword-web/blog-comparison.js",
+      "sha256": "797e5fd0e9067cb9003eb4776ebaf0d76246cf5149982fbcc7cdfb0dccdbfcdf"
+    },
+    {
       "target": "public/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
       "sha256": "3ca3b5b711f0844feb81d04a24ac69d1f825bad8b24cea13efd0501d023f948e"
@@ -134,7 +139,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "b44164fb19951ec2544778c0a22acb6ac3d5f7b8e53a412c8baff373a1fdad5f"
+      "sha256": "0e19baff6499f36ce62beb49e5aa6b8060418e988dc87cb32f70f19d422476c8"
     },
     {
       "target": "public/main-inflow.js",
@@ -174,7 +179,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "ee6d96369fd3ff17158176acf3c39701cfd9c7ecdb4bbd612d8ac29159dffec2"
+      "sha256": "cc1e405d5e105a5740aef06c741ea24200cc30f7fc3620891e6141721dbcd905"
     },
     {
       "target": "public/table-scroll.js",
@@ -282,6 +287,11 @@
       "sha256": "3c5a244ef4971cda5194c1563b0fe04609b5735e5381f4cb376410ada4abca5c"
     },
     {
+      "target": "src/keyword-blog-comparison.mjs",
+      "source": "src/keyword-blog-comparison.mjs",
+      "sha256": "794f45380b79d2f7de3d7dd8a7300781057b275040ecbe8bb38e095acc9bf501"
+    },
+    {
       "target": "src/keyword-blog-exposure.mjs",
       "source": "src/keyword-blog-exposure.mjs",
       "sha256": "6d5cf61d4702930ab72712a28e4f614a57a4ad1a9d6cbd043c68f17801cdf3d9"
@@ -294,7 +304,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "8cda6dc1aea4b82458ace7d14c2bb4f8153b12ae3a57e8420a5600c65a2ccd41"
+      "sha256": "89df4e5abbc535dad57cc035a4b15ec3cbb1cc53651ddcafcd158721730f7286"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -339,7 +349,7 @@
     {
       "target": "src/keyword-server.mjs",
       "source": "src/keyword-server.mjs",
-      "sha256": "feb5a7034e9d90794c6616c2be7113794f0783e7e65c367b3c87c134c671d14a"
+      "sha256": "ed3a4197b78e3fef402cda528b509a17fdb642274d15da3ecb8ffc6770e37c8d"
     },
     {
       "target": "src/keyword-trends.mjs",
@@ -380,6 +390,11 @@
       "target": "src/keyword-web/apple-touch-icon.png",
       "source": "src/keyword-web/apple-touch-icon.png",
       "sha256": "74d151f29fccdd2770a7fbc31d0db10a71b7127133b8bab6c6e01e033b8f367a"
+    },
+    {
+      "target": "src/keyword-web/blog-comparison.js",
+      "source": "src/keyword-web/blog-comparison.js",
+      "sha256": "797e5fd0e9067cb9003eb4776ebaf0d76246cf5149982fbcc7cdfb0dccdbfcdf"
     },
     {
       "target": "src/keyword-web/blog-exposure.js",
@@ -434,7 +449,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "b44164fb19951ec2544778c0a22acb6ac3d5f7b8e53a412c8baff373a1fdad5f"
+      "sha256": "0e19baff6499f36ce62beb49e5aa6b8060418e988dc87cb32f70f19d422476c8"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
@@ -464,7 +479,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "ee6d96369fd3ff17158176acf3c39701cfd9c7ecdb4bbd612d8ac29159dffec2"
+      "sha256": "cc1e405d5e105a5740aef06c741ea24200cc30f7fc3620891e6141721dbcd905"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
@@ -557,6 +572,11 @@
       "sha256": "297e5e56b140bdb45789eea35aa4fd26c5fbb4ac3ee16fb040bd4bee44d20748"
     },
     {
+      "target": "test/keyword-blog-comparison.test.mjs",
+      "source": "test/keyword-blog-comparison.test.mjs",
+      "sha256": "b612ead56e3b909aa679ca4e91a07f1cc193b0ac1e183eaf58504bf176ba9926"
+    },
+    {
       "target": "test/keyword-blog-exposure.test.mjs",
       "source": "test/keyword-blog-exposure.test.mjs",
       "sha256": "08a97d54a165413ca3c4cee188b2ad6e1dcdebcebfd2418d2ab672be8e04a7a9"
@@ -569,7 +589,7 @@
     {
       "target": "test/keyword-cloud.test.mjs",
       "source": "test/keyword-cloud.test.mjs",
-      "sha256": "697548283e0e33e101e8098de9fbfd80322f66a3a1a9eb66c0bef1b66e77cacb"
+      "sha256": "e96abe0ee88347926ff57171effd499c33745ea2a9921f559177544aa3763b62"
     },
     {
       "target": "test/keyword-content-fit.test.mjs",
