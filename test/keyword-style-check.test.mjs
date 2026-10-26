@@ -15,8 +15,8 @@ test('untrusted markup remains text and input work is bounded',()=>{
  assert.throws(()=>checkStyle('가'.repeat(MAX_STYLE_LENGTH+1)),/20,000/);
 });
 test('every published rule has an independently triggering example',()=>{
- const samples={summary:'결론적으로',significance:'시사하는 바가 크다',emphasis:'주목할 만하다',in:'에 있어서',passive:'되어졌다',need:'확인할 필요가 있다',vague:'다양한 측면에서',also:'또한 추가한다.',therefore:'따라서 진행한다.',about:'정책에 대해 설명한다.',related:'일정과 관련하여 문의한다.',based:'자료에 기반하여 계산한다.',purpose:'자료를 위해 준비한다.',by:'기관에 의해 진행한다.',particles:'현장에서의 경험이다.',intro:'크게 세 가지로 나눌 수 있다',following:'다음과 같은 항목이다.',point:'주목할 점은 이것이다.',core:'핵심은 결과다.',meaning:'그렇다는 것이다.',remaining:'과제도 남아 있다.',eventually:'결국 끝났다.',namely:'즉 같다.',further:'나아가 진행한다.',summarize:'요약하면 끝이다.',contrast:'그것이 아니라 이것이다.',reason:'그렇게 하는 이유다.',comma:'확인했고, 다시 읽었다.',bold:'**강조**',dash:'설명—추가'};
- assert.equal(STYLE_RULE_COUNT,30);assert.equal(Object.keys(samples).length,STYLE_RULE_COUNT);
+ const samples={summary:'결론적으로',significance:'시사하는 바가 크다',emphasis:'주목할 만하다',in:'에 있어서',passive:'되어졌다',need:'확인할 필요가 있다',vague:'다양한 측면에서',also:'또한 추가한다.',therefore:'따라서 진행한다.',about:'정책에 대해 설명한다.',related:'일정과 관련하여 문의한다.',based:'자료에 기반하여 계산한다.',purpose:'자료를 위해 준비한다.',by:'기관에 의해 진행한다.',particles:'현장에서의 경험이다.',intro:'크게 세 가지로 나눌 수 있다',following:'다음과 같은 항목이다.',point:'주목할 점은 이것이다.',core:'핵심은 결과다.',meaning:'그렇다는 것이다.',remaining:'과제도 남아 있다.',eventually:'결국 끝났다.',namely:'즉 같다.',further:'나아가 진행한다.',summarize:'요약하면 끝이다.',contrast:'그것이 아니라 이것이다.',reason:'그렇게 하는 이유다.',comma:'확인했고, 다시 읽었다.',bold:'**강조**',dash:'설명—추가',through:'도구를 통해 확인한다.',aspect:'다르다는 점에서 중요하다.',essence:'본질적으로 다르다.',hype:'획기적인 변화다.',authority:'전문가들은 말한다.',fact:'다르다는 사실을 안다.',nominal:'분석을 수행합니다.',doubleSeen:'보여진다',chatIntro:'요청하신 내용에 대해 설명해 드리겠습니다',chatEnd:'추가 질문이 있으시면 언제든지 말씀해 주세요'};
+ assert.equal(STYLE_RULE_COUNT,40);assert.equal(Object.keys(samples).length,STYLE_RULE_COUNT);
  for(const rule of STYLE_RULE_CATALOG){const text=Array(rule.minimum).fill(samples[rule.id]).join(' ');assert.ok(checkStyle(text).some(x=>x.id===rule.id),rule.id);}
 });
 test('quotes, code and URLs are preserved and never counted as findings',()=>{

@@ -55,6 +55,16 @@ const rules = [
  {id:'comma',pattern:/[가-힣]+(?:고|며|지만|면서|아서|어서),/gu,min:6,label:'연결어미 뒤 쉼표 밀집',example:'“확인했고, 다시 읽었다” → “확인했고 다시 읽었다”. 호흡상 필요하면 유지하세요.'},
  {id:'bold',pattern:/\*\*[^*\n]{1,100}\*\*/gu,min:6,label:'굵은 강조 밀집',example:'독자가 꼭 찾아야 할 핵심만 굵게 남겨 보세요.'},
  {id:'dash',pattern:/—/gu,min:4,label:'긴 대시 반복',example:'부가 설명을 괄호나 별도 문장으로 나눌지 확인하세요. 필요한 대시는 유지하세요.'},
+ {id:'through',pattern:/(?:을|를) 통(?:해|하여)/gu,min:4,scope:'paragraph',label:'수단 표현 밀집',example:'수단·경로의 뜻은 유지하고 반복되는 문장 구조만 바꿔 보세요.'},
+ {id:'aspect',pattern:/(?:라|다)는 점에서/gu,min:3,scope:'paragraph',label:'관점 구문 반복',example:'판단의 이유를 구체적으로 쓰되 의미를 생략하지 마세요.'},
+ {id:'essence',pattern:/본질적으로|핵심적으로/gu,min:3,label:'추상 부사 반복',example:'부사가 없어도 뜻이 통하는지 확인하세요.'},
+ {id:'hype',pattern:/획기적인|압도적인|파격적인|진정한/gu,min:4,label:'과장 수식 밀집',example:'주장을 뒷받침하는 수치나 비교 근거가 있는지 확인하세요.'},
+ {id:'authority',pattern:/전문가들은|전문가들에 따르면/gu,min:3,label:'막연한 출처 반복',example:'전문가 이름과 실제 출처를 확인해 적으세요. 출처를 지어내지 마세요.'},
+ {id:'fact',pattern:/(?:라는|다는) 사실(?:은|을|이)/gu,min:3,scope:'paragraph',label:'사실 명사구 반복',example:'사실관계와 강조의 뜻을 유지하며 문장을 직접 풀어 보세요.'},
+ {id:'nominal',pattern:/(?:분석|검토|확인)을 수행(?:합니다|했다|한다|했습니다)/gu,min:3,label:'불필요하게 길어진 서술',example:'“분석을 수행합니다” → “분석합니다”. 실제 절차명이라면 유지하세요.'},
+ {id:'doubleSeen',pattern:/보여(?:진다|집니다|졌다|졌습니다|지는)/gu,label:'겹친 피동 후보',example:'“보여진다” → “보인다”. 보여 주는 행위의 뜻이면 유지하세요.'},
+ {id:'chatIntro',pattern:/(?:요청하신|문의하신) (?:내용|주제)에 대해 (?:설명|정리)해 ?드리겠습니다/gu,label:'대화형 답변 도입',example:'독자에게 전달할 내용으로 바로 시작할지 검토하세요. 상담 답변이라면 유지하세요.'},
+ {id:'chatEnd',pattern:/추가(?:적인)? (?:질문|문의)(?:이|가) 있으시면 언제든지 (?:말씀|문의)해 ?주세요/gu,label:'대화형 마무리',example:'본문에 필요한 안내인지 확인하세요. 고객 응대 문구라면 유지하세요.'},
 ];
 export const STYLE_RULE_COUNT=rules.length;
 export const STYLE_RULE_CATALOG=rules.map(({id,label,min=1,scope='document'})=>({id,label,minimum:min,scope}));
@@ -69,16 +79,44 @@ export function checkStyle(text) {
  const paragraphAt=index=>{let n=0;while(n+1<paragraphs.length&&paragraphs[n+1]<=index)n++;return n;};
  const findings=[];
  for(const rule of rules){
-  const matches=[...masked.matchAll(rule.pattern)].filter(match=>!rule.start||/(?:^|[.!?。！？]\s*|\n\s*)$/u.test(masked.slice(0,match.index)));
+  const matches=[...masked.matchAll(rule.pattern)].filter(match=>{
+   const before=masked.slice(0,match.index);
+   if(rule.id==='in'&&/(?:여기|거기|저기|집|방|학교|회사|병원|책상|위|아래|옆|안|밖)$/u.test(before))return false;
+   return !rule.start||/(?:^|[.!?。！？]\s*|\n\s*)$/u.test(before);
+  });
   const groups=new Map();
   for(const match of matches){const key=rule.scope==='paragraph'?paragraphAt(match.index):0;const group=groups.get(key)||[];group.push(match);groups.set(key,group);}
   for(const group of groups.values()){
    if(group.length<(rule.min||1))continue;
-   for(const match of group)findings.push({id:rule.id,start:match.index,end:match.index+match[0].length,phrase:text.slice(match.index,match.index+match[0].length),label:rule.label,reason:rule.min?`${rule.scope==='paragraph'?'같은 문단':'글'}에서 ${group.length}회 발견됐습니다. 반복이 필요한지 문맥을 확인하세요.`:'더 직접적인 표현으로 바꿀 수 있는지 확인하세요. 잘못된 표현이라는 뜻은 아닙니다.',example:rule.example});
+   for(const match of group){const phrase=text.slice(match.index,match.index+match[0].length);findings.push({id:rule.id,start:match.index,end:match.index+match[0].length,phrase,label:rule.label,reason:rule.min?`${rule.scope==='paragraph'?'같은 문단':'글'}에서 ${group.length}회 발견됐습니다. 반복이 필요한지 문맥을 확인하세요.`:'더 직접적인 표현으로 바꿀 수 있는지 확인하세요. 잘못된 표현이라는 뜻은 아닙니다.',example:rule.example,replacement:suggestReplacement(rule.id,phrase)});}
   }
  }
  // Overlapping matches must not duplicate any portion of the source preview.
  const ordered=findings.sort((a,b)=>a.start-b.start||b.end-a.end),result=[];
  for(const item of ordered)if(!result.length||item.start>=result.at(-1).end)result.push(item);
  return result;
+}
+
+// Only local grammatical substitutions are prefilled. Contextual judgements
+// require the reader to write a replacement; never fabricate missing facts.
+function suggestReplacement(id,phrase){
+ if(id==='passive')return ({'되어진다':'된다','되어졌다':'됐다','되어지는':'되는','되어져':'돼','되어질':'될'})[phrase]??null;
+ if(id==='nominal')return phrase.replace('을 수행','');
+ if(id==='doubleSeen')return phrase.replace('보여진','보인').replace('보여집','보입').replace('보여졌','보였').replace('보여지는','보이는');
+ if(id==='comma')return phrase.slice(0,-1);
+ if(id==='bold')return phrase.slice(2,-2);
+ return null;
+}
+
+export function applyStyleEdit(text,finding,replacement){
+ if(typeof text!=='string'||typeof replacement!=='string'||!finding||!Number.isInteger(finding.start)||!Number.isInteger(finding.end)||finding.start<0||finding.end<=finding.start||finding.end>text.length||text.slice(finding.start,finding.end)!==finding.phrase)throw new Error('글이 변경됐습니다. 다시 점검해 주세요.');
+ if(!checkStyle(text).some(row=>row.id===finding.id&&row.start===finding.start&&row.end===finding.end))throw new Error('현재 점검 결과에 없는 표현입니다. 다시 점검해 주세요.');
+ const next=text.slice(0,finding.start)+replacement+text.slice(finding.end);
+ if(next.length>MAX_STYLE_LENGTH)throw new Error('수정 후 글은 20,000자 이내여야 합니다.');
+ return next;
+}
+
+export function createStyleHistory(initial=''){
+ let current=initial;const previous=[];
+ return {get value(){return current;},get canUndo(){return previous.length>0;},set(next){if(next!==current){previous.push(current);if(previous.length>50)previous.shift();current=next;}return current;},undo(){if(previous.length)current=previous.pop();return current;}};
 }

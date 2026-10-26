@@ -174,17 +174,17 @@
     {
       "target": "public/style-check-ui.js",
       "source": "src/keyword-web/style-check-ui.js",
-      "sha256": "8eeb27ca9153289f2901f6c0a68730822c7d2cc151f70a21fc54993877c013bd"
+      "sha256": "21d7a29808acd0ed61d97e8f7d07ac115ac3c6fa03f8ed5a7da7835ddef4fca2"
     },
     {
       "target": "public/style-check.js",
       "source": "src/keyword-web/style-check.js",
-      "sha256": "b13a542ded9082af463d5b1f3017752e1e6a7b309cf3c4e786aba4f3df0de683"
+      "sha256": "6666d4cd5cfa8aeaa7d26b3d19dcc0f05f6967f6e41183783cfdd95959b906df"
     },
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "b35158e9f5039ec7953bdfc30e414550b90191584bff9a19a74611806f2334d4"
+      "sha256": "7bbfb7b6e5849ebba9197410cc6d16f51bf91f82a75cf056d27ea7de82cf13f8"
     },
     {
       "target": "public/table-scroll.js",
@@ -479,17 +479,17 @@
     {
       "target": "src/keyword-web/style-check-ui.js",
       "source": "src/keyword-web/style-check-ui.js",
-      "sha256": "8eeb27ca9153289f2901f6c0a68730822c7d2cc151f70a21fc54993877c013bd"
+      "sha256": "21d7a29808acd0ed61d97e8f7d07ac115ac3c6fa03f8ed5a7da7835ddef4fca2"
     },
     {
       "target": "src/keyword-web/style-check.js",
       "source": "src/keyword-web/style-check.js",
-      "sha256": "b13a542ded9082af463d5b1f3017752e1e6a7b309cf3c4e786aba4f3df0de683"
+      "sha256": "6666d4cd5cfa8aeaa7d26b3d19dcc0f05f6967f6e41183783cfdd95959b906df"
     },
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "b35158e9f5039ec7953bdfc30e414550b90191584bff9a19a74611806f2334d4"
+      "sha256": "7bbfb7b6e5849ebba9197410cc6d16f51bf91f82a75cf056d27ea7de82cf13f8"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
@@ -669,7 +669,12 @@
     {
       "target": "test/keyword-style-check.test.mjs",
       "source": "test/keyword-style-check.test.mjs",
-      "sha256": "daaa64bf764fca434683039d01831ba58c1c53f399d2ea0d01a7ae74078ee016"
+      "sha256": "8a2ebecffd4ceb27209617d729946355c1e9b6bc786d09d79dd6b6943bbe23bd"
+    },
+    {
+      "target": "test/keyword-style-edit.test.mjs",
+      "source": "test/keyword-style-edit.test.mjs",
+      "sha256": "5e1e85bb82c8bf4714da1d4671afac39709b47b0a275da9e81058ae3ba02c34f"
     },
     {
       "target": "test/keyword-table-sort.test.mjs",
