@@ -32,19 +32,19 @@ export function parsePostMetrics(html,keyword){
  return {characters:plain.length,photos,keywordCount};
 }
 
-async function getPost(identity,{fetchImpl=fetch}={}){
+export async function fetchPublicPost(identity,{fetchImpl=fetch}={}){
  if(!/^[a-z0-9_-]{1,50}\/\d{1,25}$/.test(identity||''))throw error('지원하지 않는 글 주소입니다.');
  const [id,number]=identity.split('/'),url=new URL('https://m.blog.naver.com/PostView.naver');url.searchParams.set('blogId',id);url.searchParams.set('logNo',number);
- let response;try{response=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(8000),headers:{Accept:'text/html','Accept-Language':'ko-KR'}});}catch{throw error('본문 연결이 지연되거나 차단됐습니다.');}
+ let response;try{response=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(8000),headers:{Accept:'text/html','Accept-Language':'ko-KR','User-Agent':'Mozilla/5.0 (compatible; KeywordOn/1.0; +https://keyword-on.vercel.app/)'}});}catch{throw error('본문 연결이 지연되거나 차단됐습니다.');}
  if(!response.ok||!response.body)throw error('공개 본문을 읽을 수 없습니다.');
  const chunks=[];let bytes=0;for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>2*1024*1024)throw error('본문 크기 제한을 초과했습니다.');chunks.push(chunk);}
  return Buffer.concat(chunks).toString('utf8');
 }
 
-export async function compareTopPosts(keyword,{cache,admit,reserve,fetchScreen=fetchBlogScreen,fetchPost=getPost,now=Date.now()}={}){
+export async function compareTopPosts(keyword,{cache,admit,reserve,fetchScreen=fetchBlogScreen,fetchPost=fetchPublicPost,now=Date.now()}={}){
  const query=typeof keyword==='string'?keyword.trim().replace(/\s+/g,' '):'';
  if(!query||query.length>100||/[\u0000-\u001f\u007f]/.test(query))throw error('키워드를 1~100자로 입력해 주세요.',400);
- const key='blog-comparison:v1:'+digest(query),cached=await cache.get(key);
+ const key='blog-comparison:v2:'+digest(query),cached=await cache.get(key);
  if(cached&&now-cached.at<86400000&&!cached.partial)return {...cached.value,cached:true};
  if(cached&&now-cached.at<300000&&cached.partial)return {...cached.value,cached:true};
  try{

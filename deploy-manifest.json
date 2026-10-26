@@ -289,7 +289,7 @@
     {
       "target": "src/keyword-blog-comparison.mjs",
       "source": "src/keyword-blog-comparison.mjs",
-      "sha256": "794f45380b79d2f7de3d7dd8a7300781057b275040ecbe8bb38e095acc9bf501"
+      "sha256": "26ebc77bbde0b234fa760191da4f320304bf0634838355210d15f2e798e3c7b5"
     },
     {
       "target": "src/keyword-blog-exposure.mjs",
@@ -574,7 +574,7 @@
     {
       "target": "test/keyword-blog-comparison.test.mjs",
       "source": "test/keyword-blog-comparison.test.mjs",
-      "sha256": "b612ead56e3b909aa679ca4e91a07f1cc193b0ac1e183eaf58504bf176ba9926"
+      "sha256": "271cdde59f33cc931d207a8b7b89f4903739972888fc97f340aae813bced79ef"
     },
     {
       "target": "test/keyword-blog-exposure.test.mjs",

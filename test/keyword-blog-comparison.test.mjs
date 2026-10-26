@@ -1,9 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parsePostMetrics,compareTopPosts} from '../src/keyword-blog-comparison.mjs';
+import {parsePostMetrics,compareTopPosts,fetchPublicPost} from '../src/keyword-blog-comparison.mjs';
 
 const html='<html><head><title>제목 제외</title><script>가짜 키워드</script></head><body><div class="se-main-container"><p>키 워 드 &amp; 키워드 😀</p><img class="se-image-resource" src="x"><div><img class="se-image-resource" src="y"></div><style>.x{color:red}</style></div><p>본문 밖 키워드</p></body></html>';
 const cache=()=>{const entries=new Map();return {get:async key=>entries.get(key),set:async(key,value)=>entries.set(key,value)};};
+test('public post request is restricted to a fixed Naver host and identifies the service',async()=>{
+ let seen;const body=await fetchPublicPost('test/123',{fetchImpl:async(url,options)=>{seen={url:String(url),options};return new Response(html,{status:200});}});
+ assert.equal(body,html);assert.equal(new URL(seen.url).origin,'https://m.blog.naver.com');assert.match(seen.options.headers['User-Agent'],/KeywordOn/);assert.equal(seen.options.redirect,'error');
+ await assert.rejects(fetchPublicPost('evil.example/123',{fetchImpl:()=>{throw Error('must not call');}}),/주소/);
+});
 test('counts only the recognized body, no whitespace, photos and nonoverlapping keyword occurrences',()=>{
  assert.deepEqual(parsePostMetrics(html,'키워드'),{characters:'키워드&키워드😀'.length,photos:2,keywordCount:2});
  assert.deepEqual(parsePostMetrics('<div class="se-main-container">ㅋㅋㅋ<img></div>','ㅋㅋ'),{characters:3,photos:0,keywordCount:1});
