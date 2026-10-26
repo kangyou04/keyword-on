@@ -164,7 +164,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "f098ec97cd1282a071bc8e2adc3b1e8f193c0d615ccc0ae86d60c5f056694a0f"
+      "sha256": "f45484fc4efe7e6555e43e4a2e58313692f9a502c84524fa7d87b6ffcb49a44e"
     },
     {
       "target": "public/table-scroll.js",
@@ -199,7 +199,7 @@
     {
       "target": "public/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "d518e18099dbef0be747ae47cf1d6ee54778de321508025fd0f810c7a0ac9c5c"
+      "sha256": "64e6e3e2462e84c65b546611bd82e0dd72ce43e527569c9d7c93d23882ef9843"
     },
     {
       "target": "scripts/check-keyword-deploy.mjs",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "f098ec97cd1282a071bc8e2adc3b1e8f193c0d615ccc0ae86d60c5f056694a0f"
+      "sha256": "f45484fc4efe7e6555e43e4a2e58313692f9a502c84524fa7d87b6ffcb49a44e"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
@@ -479,7 +479,7 @@
     {
       "target": "src/keyword-web/writing.css",
       "source": "src/keyword-web/writing.css",
-      "sha256": "d518e18099dbef0be747ae47cf1d6ee54778de321508025fd0f810c7a0ac9c5c"
+      "sha256": "64e6e3e2462e84c65b546611bd82e0dd72ce43e527569c9d7c93d23882ef9843"
     },
     {
       "target": "src/trend-sources.mjs",

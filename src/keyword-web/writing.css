@@ -11,6 +11,18 @@
 
 .home-main-inflow{margin-top:24px;min-width:0}.main-content-list{list-style:none;padding:0}.main-content-list li{padding:14px 0;border-bottom:1px solid #e4eaf5;overflow-wrap:anywhere}.main-content-list a{color:#183f82}.home-main-inflow h3{overflow-wrap:anywhere}#naver [aria-pressed=true]{background:#285af0;color:white}
 @media(max-width:750px){.home-main>.home-main-inflow{order:5;width:100%;margin:0}}
+/* Explicit mobile reading order; keep the desktop interest sidebar unchanged. */
+@media(max-width:750px){
+ #home .home-main>h1{order:1}
+ #home .home-main>.lead{order:2}
+ #home .home-main>.hero-search{order:3}
+ #home .home-main>.home-recommendations{order:4}
+ #home .home-layout>.rising-panel{order:5}
+ #home .home-main>.home-main-inflow{order:6}
+ #home .home-main>.section-heading{order:7}
+ #home .home-main>#recentHome{order:8}
+ .writing-topics label{min-height:44px}
+}
 /* Demographic choices use cached aggregates; keep both controls usable on phones. */
 .demographic-filters{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}.demographic-filters label{flex:1;min-width:140px}.demographic-filters select{width:100%}
 .naver-inflow-tabs{display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.naver-inflow-tabs button{min-width:0;word-break:keep-all;font-size:clamp(12px,2.8vw,14px)}

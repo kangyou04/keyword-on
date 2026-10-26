@@ -151,3 +151,88 @@ th{color:#526782;font-size:12px}
  .topbar{gap:12px}
  .topbar>span{min-width:0}
 }
+
+/* Shared reading hierarchy for the search, recommendation and trend workspaces. */
+#analysis,#naver{max-width:1200px}
+#home .eyebrow,#analysis .eyebrow,#naver>.eyebrow{display:none}
+#analysis h1,#naver>h1{font-size:32px;line-height:1.3;letter-spacing:-.03em}
+#analysis .page-heading p{font-size:14px;line-height:1.7;margin-top:12px}
+#home .home-main h1{font-size:38px!important;line-height:1.35;letter-spacing:-.03em}
+#home .lead{max-width:65ch;font-size:15px;line-height:1.8;margin:16px 0 24px}
+#home .hero-search{box-shadow:none;border-radius:12px}
+#home .home-recommendations,#home .home-main-inflow{padding:24px}
+#home .recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#home .recommendation-item{min-width:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;display:flex;flex-direction:column;align-items:flex-start}
+#home .recommendation-item h3{font-size:17px;line-height:1.5;margin:10px 0}
+#home .recommendation-item p{font-size:13px;line-height:1.7}
+#home .recommendation-item .writing-actions{margin-top:auto;align-self:stretch;padding-top:12px}
+#home .section-heading h2{font-size:20px;line-height:1.5}
+#home .rising-panel{padding:20px}
+#home .rising-list li{padding:10px 0}
+#home .rising-list button{font-size:13px;line-height:1.6}
+#analysis .analysis-form{padding:24px;margin-top:24px}
+#analysis .options{gap:8px 24px;margin-top:12px;font-size:13px}
+#analysis .options label{min-height:44px}
+#analysis .summary-grid{gap:16px}
+#analysis .metric{padding:20px}
+#analysis .metric .label{font-size:13px}
+#analysis .metric small{font-size:12px}
+#analysis .metric strong{font-variant-numeric:tabular-nums}
+#resultArea .toolbar{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#resultArea #rowFilter{grid-column:1/4;order:-2;font-size:14px}
+#resultArea #recommendedOnly{grid-column:4;order:-1}
+#resultArea #resetFilters{grid-column:3}
+#resultArea #exportCsv{grid-column:4}
+#home .home-recommendations>.section-heading,#home .home-main-inflow>.section-heading{margin:0 0 12px}
+#resultArea .toolbar>input,#resultArea .toolbar>select,#resultArea .toolbar>button{min-height:44px;font-size:13px}
+#resultArea .selection-toolbar{gap:8px;line-height:1.7}
+#resultArea .selection-toolbar button{font-size:12px;min-height:40px}
+#resultArea .table-wrap th:first-child,#resultArea .table-wrap td:first-child{position:sticky;left:0;z-index:2;min-width:44px;background:#fff}
+#resultArea .table-wrap th:nth-child(2),#resultArea .table-wrap td:nth-child(2){position:sticky;left:44px;z-index:2;min-width:160px;max-width:200px;white-space:normal;overflow-wrap:anywhere;background:#fff;border-right:1px solid var(--line)}
+#resultArea .table-wrap th:first-child,#resultArea .table-wrap th:nth-child(2){background:#f7f9fc}
+#naver .naver-inflow-tabs{margin:24px 0 20px;gap:8px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#naver .naver-inflow-tabs button{min-height:48px;border-radius:8px;font-size:14px}
+#naver .naver-inflow-tabs button[aria-pressed=false]{background:transparent;color:#526782}
+#naver .naver-inflow-tabs button[aria-pressed=true]{background:#2166ee;color:#fff}
+#naver .advisor-tabs{gap:8px;margin:16px 0}
+#naver .advisor-tabs button{min-height:44px;font-size:13px;padding:12px 16px}
+#naver .advisor-tabs button[aria-pressed=false]{background:#edf2f8;color:#415570}
+#naver #advisorForm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+#naver #advisorForm label{min-width:0;font-size:13px;color:#526782}
+#naver #advisorForm label:has(#advisorKeyword){grid-column:1/4;min-width:0}
+#naver #advisorForm input,#naver #advisorForm select{margin-top:8px;min-height:44px;font-size:14px}
+#naver #advisorForm button{min-height:44px;font-size:14px}
+#naver .advisor-group-heading{padding:20px 24px}
+#naver .advisor-group-heading h3{font-size:18px;margin-top:0}
+#naver .advisor-group-heading .eyebrow{display:none}
+#naver .advisor-update{font-size:13px;margin:16px 0}
+@media(max-width:1000px) and (min-width:751px){
+ #home .home-layout{grid-template-columns:minmax(0,1fr)}
+ #home .rising-panel{position:static}
+}
+@media(max-width:750px){
+ #home .home-main h1{font-size:30px!important;line-height:1.4;letter-spacing:-.03em}
+ #home .home-main>.lead{margin:0}
+ #home .home-recommendations,#home .home-main-inflow{padding:18px}
+ #home .recommendation-grid{grid-template-columns:minmax(0,1fr)}
+ #home .section-heading h2{font-size:18px}
+ #analysis h1,#naver>h1{font-size:28px}
+ #analysis .analysis-form{padding:18px}
+ #analysis .analysis-form .search-row{flex-wrap:wrap}
+ #analysis .analysis-form .search-row input{flex-basis:100%}
+ #analysis .analysis-form .search-row button{width:100%}
+ #analysis .options{gap:4px 16px}
+ #analysis .metric{padding:16px}
+ #resultArea .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #resultArea #rowFilter,#resultArea #recommendedOnly{grid-column:1/-1}
+ #resultArea #resetFilters{grid-column:1}
+ #resultArea #exportCsv{grid-column:2}
+ #resultArea .selection-toolbar button{min-height:44px}
+ #resultArea .table-wrap th:nth-child(2),#resultArea .table-wrap td:nth-child(2){min-width:140px;max-width:160px}
+ #naver .naver-inflow-tabs{gap:4px;margin-top:20px}
+ #naver .naver-inflow-tabs button{padding:10px 4px;font-size:13px}
+ #naver .advisor-tabs button{font-size:13px;padding:12px 8px}
+ #naver #advisorForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #naver #advisorForm label:has(#advisorKeyword),#naver #advisorForm button{grid-column:1/-1}
+ #naver .advisor-group-heading{padding:18px 16px}
+}
