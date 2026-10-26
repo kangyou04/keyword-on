@@ -1,3 +1,4 @@
+import {postImprovement} from './post-improvement.js';
 const section=document.createElement('details');section.className='card blog-comparison';
 section.innerHTML=`<summary>검색 상위 글 비교 <span>글자 수 · 사진 · 키워드</span></summary><p>네이버 블로그 검색 결과의 상위 글 구성을 살펴보세요. 내 글 주소를 넣으면 평균과의 차이도 보여드립니다. 수치는 검색 노출을 보장하는 기준이 아닙니다.</p><form id="comparePostsForm"><label for="comparePostsKeyword">비교할 키워드</label><div class="search-row"><input id="comparePostsKeyword" maxlength="100" placeholder="키워드를 입력하세요" required><button>상위 글 비교하기</button></div><label class="compare-own-label" for="compareOwnUrl">내 글 주소 <span>(선택)</span></label><input id="compareOwnUrl" type="url" maxlength="500" placeholder="https://blog.naver.com/아이디/글번호" aria-describedby="compareOwnHelp"><p id="compareOwnHelp" class="muted">네이버 블로그의 공개 글 주소를 입력하세요. 블로그 홈 주소는 지원하지 않습니다.</p></form><p class="muted">동일 키워드와 내 글의 수치는 최대 24시간 재사용합니다. 공개 본문만 읽으며, 확인하지 못한 글은 평균에서 제외합니다.</p><p id="comparePostsStatus" role="status" aria-live="polite"></p><div id="comparePostsResult"></div>`;
 document.querySelector('#analyzeForm').after(section);
@@ -5,6 +6,13 @@ const input=section.querySelector('#comparePostsKeyword'),form=section.querySele
 section.addEventListener('toggle',()=>{if(section.open&&!input.value)input.value=document.querySelector('#keywordInput').value;});
 const el=(tag,text,className)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
 const safeLink=value=>{try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';}catch{return '';}};
+function renderImprovement(data,box){
+ const advice=postImprovement(data);if(advice.state!=='ready')return;
+ const panel=el('section',undefined,'post-improvement');panel.setAttribute('aria-label','내 글 보완 제안');panel.append(el('h4','내 글 보완 제안'),el('p','이미 조회한 수치로 고른 점검 항목입니다. 문맥과 사실관계까지 확인한 진단은 아닙니다.','muted'));
+ if(advice.stale)panel.append(el('p','이전 저장 수치를 바탕으로 한 제안입니다. 글을 수정했다면 현재 내용과 다를 수 있습니다.','warning'));
+ const list=el('ol');for(const item of advice.items){const row=el('li');row.dataset.advice=item.id;row.className=item.tone==='caution'?'advice-caution':'';row.append(el('h5',item.title),el('p',item.evidence),el('p',item.action));list.append(row);}panel.append(list);
+ const details=el('details');details.append(el('summary','제안 근거와 한계'));details.append(el('p',`키워드 밀도 = 정확히 일치한 횟수 ÷ 공백 제외 글자 수 × 1,000. 내 글을 뺀 비교 가능한 상위 글 ${advice.peerCount}개의 중앙값을 사용합니다. 표본 5개 이상·내 글 300자 이상·양수 중앙값일 때, 키워드 5회 이상이면서 밀도가 중앙값의 2배를 넘으면 반복 검토를 제안합니다. 이 임계값은 자체 점검 기준이며 네이버 공식 기준이나 검색 불이익 판정이 아닙니다.`),el('p','문장별 사용 위치, 검색 의도 충족, 사진 내용과 출처는 수치만으로 확인할 수 없습니다. 글자 수·사진 수를 맞추거나 특정 키워드 횟수를 달성하는 목표로 사용하지 마세요. 보완 제안에는 추가 API 조회가 없습니다.'));panel.append(details);box.append(panel);
+}
 function renderOwn(data){
  const target=data.target;if(!target)return;
  const box=el('section',undefined,'compare-own');box.setAttribute('aria-label','내 글과 상위 글 평균 비교');box.append(el('h3','내 글과 평균 비교'));
@@ -20,7 +28,7 @@ function renderOwn(data){
   else item.append(el('p','상위 글 평균을 확인하지 못해 차이는 미확인입니다.'));
   metrics.append(item);
  }
- box.append(metrics,el('p','수치가 많거나 적다는 이유만으로 글의 품질이나 검색 순위를 판단할 수 없습니다.','muted'));result.append(box);
+ box.append(metrics,el('p','수치가 많거나 적다는 이유만으로 글의 품질이나 검색 순위를 판단할 수 없습니다.','muted'));renderImprovement(data,box);result.append(box);
 }
 function render(data){
  result.replaceChildren();
