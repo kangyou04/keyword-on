@@ -114,7 +114,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
       if(path==='/api/blog-comparison'&&req.method==='POST'){
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 시도해 주세요.',429);
-        try{return json(200,await blogComparison(body.keyword,{cache:db,admit,reserve:()=>reserve('screen')}));}finally{await db.unlock(lock);}
+        let value;try{value=await blogComparison(body.keyword,{cache:db,admit,reserve:()=>reserve('screen')});}finally{await db.unlock(lock);}return json(200,value);
       }
       if(path==='/api/blog-screen-rank'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 글 주소를 확인해 주세요.');

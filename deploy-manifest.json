@@ -304,7 +304,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "89df4e5abbc535dad57cc035a4b15ec3cbb1cc53651ddcafcd158721730f7286"
+      "sha256": "5a365c74867e7e662674f46db009be47b29acee9f16948136a64795000696488"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -589,7 +589,7 @@
     {
       "target": "test/keyword-cloud.test.mjs",
       "source": "test/keyword-cloud.test.mjs",
-      "sha256": "e96abe0ee88347926ff57171effd499c33745ea2a9921f559177544aa3763b62"
+      "sha256": "a40784f107ac36bd085673ba3efe75c38b3d96c29320c5d1024a2280d7a309b1"
     },
     {
       "target": "test/keyword-content-fit.test.mjs",
