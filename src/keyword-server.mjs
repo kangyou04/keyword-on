@@ -1,3 +1,4 @@
+import {relatedKeywords} from './keyword-related.mjs';
 import http from 'node:http';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { resolve, dirname, extname, join } from 'node:path';
@@ -147,6 +148,10 @@ export async function createKeywordServer({ dataDir = resolve(root, '../data/key
           if (risingCache) return json(200, { ...risingCache.value, stale: true, message: '갱신에 실패했습니다. 마지막 수집 자료입니다.' });
           return json(502, { error: 'rising', message: '인기 검색어를 수집하지 못했습니다. 잠시 후 다시 시도해 주세요.' });
         }
+      }
+      if(url.pathname==='/api/related-search'&&req.method==='POST'){
+        if(blogPending)return json(429,{message:'다른 조회를 처리 중입니다.'});blogPending=true;
+        try{return json(200,await relatedKeywords(body.keyword,{cache:exposureCache,admit:()=>protection.admit(req),reserve:()=>protection.reserve('screen')}));}finally{blogPending=false;}
       }
       if(url.pathname==='/api/blog-comparison'&&req.method==='POST'){
         if(blogPending)return json(429,{message:'다른 조회를 처리 중입니다.'});blogPending=true;

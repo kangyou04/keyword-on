@@ -54,7 +54,7 @@
     {
       "target": "public/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "45f9f36d3d3b4f767bb0d3c436f22b0153687a773401f1c4b64d02015c45acd3"
+      "sha256": "5892ab9355b5fbd8d21eca4d4eff1eae126a7d4889163de406bc09060008ea75"
     },
     {
       "target": "public/apple-touch-icon.png",
@@ -189,7 +189,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "1645f1c086d4bde2244e0f7e137be12d0b6657a4baaf3ed3021aab5a53f8244e"
+      "sha256": "e2d4e9e9eb5286957c84117bd4621f86e29b2472daf3d3f0b8447d920d10398b"
     },
     {
       "target": "public/table-scroll.js",
@@ -314,7 +314,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "0710ec701bdd9a0b06ccb8bfa4baed3ac315b7579088116d1bcc50d6686eb96a"
+      "sha256": "6c99bc9cd13cd9f9ad842c1ceba5f86b86226e89443fbdd540bac5d37a8be2a7"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -352,6 +352,11 @@
       "sha256": "b72caa90f80a24a93c9a93d7e66dd81a47a3b40d6c8b09c3c685f08d1f940908"
     },
     {
+      "target": "src/keyword-related.mjs",
+      "source": "src/keyword-related.mjs",
+      "sha256": "36d7a27cc3f791c8e5b2d75dee82355c9b10a41767a58cc7e876365c4cd67752"
+    },
+    {
       "target": "src/keyword-screen-rank.mjs",
       "source": "src/keyword-screen-rank.mjs",
       "sha256": "b5b3a3317fa7598b23424755d52c587d5071f0de5bd7a11b7f2ef7936d8d78c4"
@@ -359,7 +364,7 @@
     {
       "target": "src/keyword-server.mjs",
       "source": "src/keyword-server.mjs",
-      "sha256": "8963fca8ec327291693c15058b6fe608714fbe72dc3a735c88543ccafe29267b"
+      "sha256": "5a9eceb8ffd15391c6fdfcaa0a896aeb9a73cf72859859365cb86447d42bef22"
     },
     {
       "target": "src/keyword-trends.mjs",
@@ -394,7 +399,7 @@
     {
       "target": "src/keyword-web/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "45f9f36d3d3b4f767bb0d3c436f22b0153687a773401f1c4b64d02015c45acd3"
+      "sha256": "5892ab9355b5fbd8d21eca4d4eff1eae126a7d4889163de406bc09060008ea75"
     },
     {
       "target": "src/keyword-web/apple-touch-icon.png",
@@ -499,7 +504,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "1645f1c086d4bde2244e0f7e137be12d0b6657a4baaf3ed3021aab5a53f8244e"
+      "sha256": "e2d4e9e9eb5286957c84117bd4621f86e29b2472daf3d3f0b8447d920d10398b"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
@@ -670,6 +675,11 @@
       "target": "test/keyword-recommendations.test.mjs",
       "source": "test/keyword-recommendations.test.mjs",
       "sha256": "0d8ef49b128a7f750fb84e75ec8d1d2dc21148fca9c24d703c1140d3ce9f5185"
+    },
+    {
+      "target": "test/keyword-related.test.mjs",
+      "source": "test/keyword-related.test.mjs",
+      "sha256": "284bfa92592a4db1374d2fe9559809e7e3aaf4506b6557271d3eed096c20dcd3"
     },
     {
       "target": "test/keyword-screen-rank.test.mjs",
