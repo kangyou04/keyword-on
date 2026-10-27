@@ -2,6 +2,16 @@ import { attachTableScroll } from './table-scroll.js';
 import { compareColumn } from './table-sort.js';
 import { keywordFit, compareKeywordFit, fitBadge, fitGuide } from './content-fit.js';
 const $ = (s) => document.querySelector(s);
+// Collapse only after the toggle exists; every route stays available without JS.
+const mobileMenu=document.createElement('button'),navigation=document.querySelector('.sidebar nav');
+mobileMenu.type='button';mobileMenu.className='mobile-menu-toggle secondary';mobileMenu.textContent='메뉴';
+navigation.id='primaryNavigation';mobileMenu.setAttribute('aria-controls',navigation.id);
+function closeMobileMenu(){document.querySelector('.sidebar').dataset.menuOpen='false';mobileMenu.setAttribute('aria-expanded','false');}
+closeMobileMenu();navigation.before(mobileMenu);document.querySelector('.sidebar').classList.add('mobile-nav-ready');
+mobileMenu.onclick=()=>{const open=mobileMenu.getAttribute('aria-expanded')!=='true';mobileMenu.setAttribute('aria-expanded',String(open));document.querySelector('.sidebar').dataset.menuOpen=String(open);};
+navigation.addEventListener('click',event=>{if(event.target.closest('a'))closeMobileMenu();});
+navigation.addEventListener('keydown',event=>{if(event.key==='Escape'){closeMobileMenu();mobileMenu.focus();}});
+window.addEventListener('hashchange',closeMobileMenu);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (v) => v === null || v === undefined || v === '' ? '미조회' : typeof v === 'number' ? v.toLocaleString('ko-KR',{maximumFractionDigits:2}) : String(v);
 let result = null, history = [], onlyFavorites = false, noticeTimer, batchController = null;

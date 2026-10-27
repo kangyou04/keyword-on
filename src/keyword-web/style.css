@@ -252,3 +252,21 @@ th{color:#526782;font-size:12px}
 
 .post-improvement{margin-top:20px;padding-top:20px;border-top:1px solid #e6ebf3}.post-improvement h4{font-size:18px;margin:0 0 8px}.post-improvement ol{margin:16px 0;padding-left:22px}.post-improvement li{padding:12px 0;line-height:1.75;overflow-wrap:anywhere}.post-improvement li+li{border-top:1px solid #e6ebf3}.post-improvement h5{font-size:15px;line-height:1.6;margin:0 0 8px}.post-improvement li p{margin:6px 0;font-size:13px}.post-improvement .advice-caution h5{color:#805000}.post-improvement details{font-size:13px;border-top:1px solid #e6ebf3;padding-top:12px}.blog-comparison .post-improvement summary{font-size:13px;font-weight:600;min-height:44px}.post-improvement details p{font-size:13px;margin:8px 0}@media(max-width:600px){.post-improvement ol{padding-left:20px}.post-improvement h4{font-size:17px}}
 .style-edit-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.style-edit-controls label{grid-column:1/-1;font-size:13px}.style-edit-controls input{box-sizing:border-box;min-width:0;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #cbd5e1;border-radius:8px}.style-edit-controls button{min-height:44px}.style-check button:disabled{opacity:.5;cursor:default}@media(max-width:600px){.style-edit-controls{grid-template-columns:minmax(0,1fr)}.style-edit-controls button{width:100%}}
+/* Hallmark polish: preserve Keyword-on branding and layout; improve controls and reading. */
+:root{--control-ink:#405672;--control-target:44px;--label-size:13px}
+.mobile-menu-toggle{display:none}
+.trend-fields label{font-size:var(--label-size);color:var(--control-ink)}
+.trend-controls{color:var(--control-ink)}
+.recommendations-empty{padding-top:8px}.writing-empty{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.writing-empty p{width:100%;margin:0 0 4px}.writing-empty a{display:inline-flex;align-items:center;min-height:var(--control-target);text-decoration:underline;font-size:14px}.recommendation-limits summary{font-size:13px;color:var(--control-ink)}#writingHomeStatus:empty{display:none}
+@media(max-width:750px){
+ .sidebar.mobile-nav-ready{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px 16px}
+ .mobile-menu-toggle{display:block;min-height:var(--control-target);min-width:64px;padding:10px 14px;font-size:14px}
+ .sidebar.mobile-nav-ready nav{grid-column:1/-1;margin-top:4px}
+ .sidebar.mobile-nav-ready[data-menu-open="false"] nav{display:none}
+ #naver .advisor-keyword{display:flex;align-items:center;min-height:var(--control-target);padding-block:10px}
+ .column-sort,.history-card button,#home .home-main-inflow button,#home .rising-panel button{min-height:var(--control-target)}
+ .table-scroll-controls{flex-wrap:wrap}.table-scroll-controls span{color:var(--control-ink);font-size:12px}.table-scroll-controls input[type=range]{min-height:var(--control-target)}
+ #home .writing-empty button{min-height:var(--control-target)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:750px){#combine .combine-grid label{min-width:0}#combine .combine-grid input{width:100%;max-width:100%}}

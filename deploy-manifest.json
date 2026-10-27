@@ -39,7 +39,7 @@
     {
       "target": "public/advisor-tools.js",
       "source": "src/keyword-web/advisor-tools.js",
-      "sha256": "8f0be5d94b5bdcaa238c5de110c76d511a570853a4c74ac07e201eed8779781e"
+      "sha256": "6106437a93a8ab4212c707097efa3d113cb0b6638266b8002f8db5eedfa64641"
     },
     {
       "target": "public/advisor-topic-filter.js",
@@ -54,7 +54,7 @@
     {
       "target": "public/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
+      "sha256": "45f9f36d3d3b4f767bb0d3c436f22b0153687a773401f1c4b64d02015c45acd3"
     },
     {
       "target": "public/apple-touch-icon.png",
@@ -184,12 +184,12 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "7bbfb7b6e5849ebba9197410cc6d16f51bf91f82a75cf056d27ea7de82cf13f8"
+      "sha256": "31367e95fa968e6e868d8989b6f6fd384d4ed02259e75ca47ed046e6fa381762"
     },
     {
       "target": "public/table-scroll.js",
       "source": "src/keyword-web/table-scroll.js",
-      "sha256": "8759d9837bc9851d26e82066a208580e35fc9cdc6f665bacfc5e02ea3660355b"
+      "sha256": "a16d2eadd48e613ee6ced406e8d8b9cf9b57914936da372a8557cb8ecedf32ef"
     },
     {
       "target": "public/table-sort.js",
@@ -214,7 +214,7 @@
     {
       "target": "public/writing-tools.js",
       "source": "src/keyword-web/writing-tools.js",
-      "sha256": "3b077484bab14e0e9b1c37c3a288dbef152860b03077f3a396b1f6e3d5a1a26b"
+      "sha256": "2762f512c31fe75096315426d60ea47562942043646b4d79a176af2693ed859f"
     },
     {
       "target": "public/writing.css",
@@ -374,7 +374,7 @@
     {
       "target": "src/keyword-web/advisor-tools.js",
       "source": "src/keyword-web/advisor-tools.js",
-      "sha256": "8f0be5d94b5bdcaa238c5de110c76d511a570853a4c74ac07e201eed8779781e"
+      "sha256": "6106437a93a8ab4212c707097efa3d113cb0b6638266b8002f8db5eedfa64641"
     },
     {
       "target": "src/keyword-web/advisor-topic-filter.js",
@@ -389,7 +389,7 @@
     {
       "target": "src/keyword-web/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "78b44a5df24b30379d4a0e382c3eb05c09ac6523d37bd17f344b027af290a011"
+      "sha256": "45f9f36d3d3b4f767bb0d3c436f22b0153687a773401f1c4b64d02015c45acd3"
     },
     {
       "target": "src/keyword-web/apple-touch-icon.png",
@@ -489,12 +489,12 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "7bbfb7b6e5849ebba9197410cc6d16f51bf91f82a75cf056d27ea7de82cf13f8"
+      "sha256": "31367e95fa968e6e868d8989b6f6fd384d4ed02259e75ca47ed046e6fa381762"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
       "source": "src/keyword-web/table-scroll.js",
-      "sha256": "8759d9837bc9851d26e82066a208580e35fc9cdc6f665bacfc5e02ea3660355b"
+      "sha256": "a16d2eadd48e613ee6ced406e8d8b9cf9b57914936da372a8557cb8ecedf32ef"
     },
     {
       "target": "src/keyword-web/table-sort.js",
@@ -519,7 +519,7 @@
     {
       "target": "src/keyword-web/writing-tools.js",
       "source": "src/keyword-web/writing-tools.js",
-      "sha256": "3b077484bab14e0e9b1c37c3a288dbef152860b03077f3a396b1f6e3d5a1a26b"
+      "sha256": "2762f512c31fe75096315426d60ea47562942043646b4d79a176af2693ed859f"
     },
     {
       "target": "src/keyword-web/writing.css",
@@ -675,6 +675,11 @@
       "target": "test/keyword-style-edit.test.mjs",
       "source": "test/keyword-style-edit.test.mjs",
       "sha256": "5e1e85bb82c8bf4714da1d4671afac39709b47b0a275da9e81058ae3ba02c34f"
+    },
+    {
+      "target": "test/keyword-table-scroll.test.mjs",
+      "source": "test/keyword-table-scroll.test.mjs",
+      "sha256": "e6304b0011086ec235047f01999edeb9be12e97c60e508bfc887ef9e61f408b7"
     },
     {
       "target": "test/keyword-table-sort.test.mjs",
