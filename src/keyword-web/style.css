@@ -270,3 +270,4 @@ th{color:#526782;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:750px){#combine .combine-grid label{min-width:0}#combine .combine-grid input{width:100%;max-width:100%}}
+.exposure-check-context{margin:10px 0;overflow-wrap:anywhere}.exposure-check-context p,#blogExposure .exposure-query-guide{font-size:13px;line-height:1.7;margin:4px 0;color:var(--muted)}.exposure-check-context strong{color:var(--control-ink,#405672);margin-right:6px}#blogExposure .exposure-meta .badge{white-space:normal;line-height:1.6;max-width:100%}
