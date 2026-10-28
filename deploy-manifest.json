@@ -149,7 +149,7 @@
     {
       "target": "public/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "e66b0cb94b21236eb418a4cf2a3cda9bd718466e287767134a6eacbef2f6710a"
+      "sha256": "ef5d8dbf6f8787919afd1772a49adc0215c7093df92499aba8b683079d113356"
     },
     {
       "target": "public/paste-tools.js",
@@ -189,7 +189,7 @@
     {
       "target": "public/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "e2d4e9e9eb5286957c84117bd4621f86e29b2472daf3d3f0b8447d920d10398b"
+      "sha256": "7fe4e22c7412351f6795d6218f8b797c0c7edc1c57226054d75a70b44b4f30b5"
     },
     {
       "target": "public/table-scroll.js",
@@ -474,7 +474,7 @@
     {
       "target": "src/keyword-web/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
-      "sha256": "e66b0cb94b21236eb418a4cf2a3cda9bd718466e287767134a6eacbef2f6710a"
+      "sha256": "ef5d8dbf6f8787919afd1772a49adc0215c7093df92499aba8b683079d113356"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
@@ -504,7 +504,7 @@
     {
       "target": "src/keyword-web/style.css",
       "source": "src/keyword-web/style.css",
-      "sha256": "e2d4e9e9eb5286957c84117bd4621f86e29b2472daf3d3f0b8447d920d10398b"
+      "sha256": "7fe4e22c7412351f6795d6218f8b797c0c7edc1c57226054d75a70b44b4f30b5"
     },
     {
       "target": "src/keyword-web/table-scroll.js",
