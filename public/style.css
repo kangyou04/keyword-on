@@ -303,3 +303,6 @@ th{color:#526782;font-size:12px}
 #naver .naver-inflow-tabs button{font-weight:700}
 #naver .naver-inflow-tabs button[aria-pressed=true]{outline:2px solid #c9d9ff;outline-offset:1px}
 @media(max-width:750px){#naver .naver-inflow-tabs{gap:8px}#home .main-idea-pages{gap:8px}#analysis .selection-toolbar{gap:8px}}
+
+/* Keep demographic filter labels readable on narrow screens. */
+@media(max-width:750px){#advisorDemoPanel [aria-label="성별 연령 키워드 유형"]{display:flex;flex-wrap:wrap;gap:8px}#advisorDemoPanel [data-demo-mode]{flex:1 1 auto;min-width:max-content;min-height:44px;white-space:nowrap;word-break:keep-all}}
