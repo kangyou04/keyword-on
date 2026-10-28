@@ -54,7 +54,7 @@
     {
       "target": "public/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "5892ab9355b5fbd8d21eca4d4eff1eae126a7d4889163de406bc09060008ea75"
+      "sha256": "235169cc8719de48955756b12d695faede8e2302ad6614d0575e78f1963dc16d"
     },
     {
       "target": "public/apple-touch-icon.png",
@@ -404,7 +404,7 @@
     {
       "target": "src/keyword-web/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "5892ab9355b5fbd8d21eca4d4eff1eae126a7d4889163de406bc09060008ea75"
+      "sha256": "235169cc8719de48955756b12d695faede8e2302ad6614d0575e78f1963dc16d"
     },
     {
       "target": "src/keyword-web/apple-touch-icon.png",
