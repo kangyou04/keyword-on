@@ -290,3 +290,16 @@ th{color:#526782;font-size:12px}
 #naver .naver-inflow-tabs button[aria-pressed=true]{box-shadow:0 2px 6px rgba(32,92,232,.2)}
 @media(max-width:750px){#home .hero-search button,#naver .naver-inflow-tabs button,#home .main-idea-pages button{min-height:44px}#home .main-idea-pages button{min-width:44px}#home .rising-list button{min-height:44px}#analysis .page-description,#naver .page-description{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#home .hero-search{transition:none}}
+
+/* UI UX Pro Max: data-dense dashboard and touch-spacing guidance. */
+#home .home-recommendations,#home .home-main-inflow{background:linear-gradient(180deg,#fff 0%,#fbfcff 100%)}
+#home .recommendation-grid{gap:0 20px}
+#home .recommendation-item{border-bottom:1px solid #dce6f5}
+#home .recommendation-item .badge{font-weight:700;letter-spacing:.01em}
+#home .recommendation-item h3{color:#152b50;line-height:1.45}
+#analysis .table-wrap tbody tr:hover td,#naver .table-wrap tbody tr:hover td{background:#edf4ff}
+#analysis .table-wrap tbody tr:focus-within td,#naver .table-wrap tbody tr:focus-within td{background:#edf4ff}
+#analysis .table-wrap tbody tr:hover td:first-child,#analysis .table-wrap tbody tr:hover td:nth-child(2),#analysis .table-wrap tbody tr:focus-within td:first-child,#analysis .table-wrap tbody tr:focus-within td:nth-child(2){background:#edf4ff}
+#naver .naver-inflow-tabs button{font-weight:700}
+#naver .naver-inflow-tabs button[aria-pressed=true]{outline:2px solid #c9d9ff;outline-offset:1px}
+@media(max-width:750px){#naver .naver-inflow-tabs{gap:8px}#home .main-idea-pages{gap:8px}#analysis .selection-toolbar{gap:8px}}
