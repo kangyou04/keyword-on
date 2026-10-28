@@ -144,12 +144,17 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "0e19baff6499f36ce62beb49e5aa6b8060418e988dc87cb32f70f19d422476c8"
+      "sha256": "2c72bd072acf3c2fa91f2e951c118e94987282a1e8cc1fe60d50c107be587ff6"
     },
     {
       "target": "public/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
       "sha256": "ef5d8dbf6f8787919afd1772a49adc0215c7093df92499aba8b683079d113356"
+    },
+    {
+      "target": "public/og-keyword-on.png",
+      "source": "src/keyword-web/og-keyword-on.png",
+      "sha256": "45014035f4f03da698dc9a88ca12cf03751f344bb84dc95acd173b2ed1b200ed"
     },
     {
       "target": "public/paste-tools.js",
@@ -469,12 +474,17 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "0e19baff6499f36ce62beb49e5aa6b8060418e988dc87cb32f70f19d422476c8"
+      "sha256": "2c72bd072acf3c2fa91f2e951c118e94987282a1e8cc1fe60d50c107be587ff6"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
       "source": "src/keyword-web/main-inflow.js",
       "sha256": "ef5d8dbf6f8787919afd1772a49adc0215c7093df92499aba8b683079d113356"
+    },
+    {
+      "target": "src/keyword-web/og-keyword-on.png",
+      "source": "src/keyword-web/og-keyword-on.png",
+      "sha256": "45014035f4f03da698dc9a88ca12cf03751f344bb84dc95acd173b2ed1b200ed"
     },
     {
       "target": "src/keyword-web/paste-tools.js",
