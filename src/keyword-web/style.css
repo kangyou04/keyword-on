@@ -306,3 +306,25 @@ th{color:#526782;font-size:12px}
 
 /* Keep demographic filter labels readable on narrow screens. */
 @media(max-width:750px){#advisorDemoPanel [aria-label="성별 연령 키워드 유형"]{display:flex;flex-wrap:wrap;gap:8px}#advisorDemoPanel [data-demo-mode]{flex:1 1 auto;min-width:max-content;min-height:44px;white-space:nowrap;word-break:keep-all}}
+
+/* KeywordOn visual direction: a clear search workspace for bloggers. */
+#home .home-layout{gap:28px}
+#home .home-main>h1{font-size:clamp(32px,3vw,44px);font-weight:800;line-height:1.18;letter-spacing:-.045em}
+#home .home-main>h1 span{color:#215ce6}
+#home .home-main>.eyebrow{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;padding:7px 11px;border-radius:999px;background:#e7efff;color:#244eb0;font-size:11px;letter-spacing:.08em}
+#home .home-main>.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#2e6cf0}
+#home .home-main>.lead{font-size:15px;line-height:1.7;color:#465d7c}
+#home .hero-search{padding:8px;background:#fff;border:1px solid #b7cbed;box-shadow:0 12px 28px rgba(23,54,105,.10);border-radius:18px}
+#home .hero-search button{min-height:48px;border-radius:12px;font-weight:700;box-shadow:0 4px 12px rgba(33,92,230,.2)}
+#home .home-recommendations,#home .home-main-inflow{background:#fff;border:1px solid #dce6f4;border-radius:20px;box-shadow:0 10px 30px rgba(28,54,100,.06);padding:28px}
+#home .home-recommendations .section-heading h2,#home .home-main-inflow>h2{color:#142a50;font-size:21px;letter-spacing:-.03em}
+#home .recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#home .recommendation-item{border:1px solid #e0e9f5;border-radius:14px;padding:18px;background:#f9fbff;min-width:0}
+#home .recommendation-item h3{font-size:17px;line-height:1.45;color:#102749}
+#home .recommendation-item .writing-actions{gap:8px}
+#home .rising-panel{background:#f8fbff;border:1px solid #d9e7fa;border-radius:20px;box-shadow:0 12px 30px rgba(28,54,100,.08);padding:24px 20px}
+#home .rising-panel h2{font-size:19px;color:#142a50}
+#home .rising-list li{border-color:#dfe8f4}
+#home .rising-list button{border-radius:9px}
+#analysis .result-title,#naver .naver-inflow-tabs{border-radius:16px}
+@media(max-width:750px){#home .home-main>h1{font-size:32px!important;line-height:1.22}#home .home-main>.lead{font-size:14px}#home .home-recommendations,#home .home-main-inflow{padding:20px;border-radius:16px}#home .recommendation-grid{grid-template-columns:minmax(0,1fr);gap:10px}#home .recommendation-item{padding:16px}#home .rising-panel{padding:20px;border-radius:16px}#home .hero-search{border-radius:14px}}
