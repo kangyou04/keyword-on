@@ -274,3 +274,19 @@ th{color:#526782;font-size:12px}
 .related-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.related-chips button{max-width:100%;overflow-wrap:anywhere;text-align:left}
 
 .main-idea-pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.main-idea-pages [aria-current="page"]{background:#245cf1;color:#fff;border-color:#245cf1}
+
+/* KeywordOn: readable, calm analytics surfaces. */
+:root{--ko-ink:#172b4d;--ko-soft:#f3f6fc;--ko-line:#d9e3f2;--ko-accent:#205ce8}
+#home .home-main>h1{line-height:1.2;letter-spacing:-.035em;color:var(--ko-ink)}
+#home .hero-search{border:1px solid #b8cbed;box-shadow:0 8px 24px rgba(24,58,112,.07);border-radius:14px}
+#home .hero-search:focus-within{border-color:var(--ko-accent);box-shadow:0 0 0 3px rgba(32,92,232,.14)}
+#home .home-recommendations,#home .home-main-inflow,#home .rising-panel,#analysis .card,#naver .card{border-color:var(--ko-line);box-shadow:0 3px 14px rgba(24,45,84,.045)}
+#home .recommendation-item h3{color:var(--ko-ink);overflow-wrap:anywhere}
+#home .recommendation-item p,#home .recommendation-item small,#home .rising-description,#home .rising-meta,#home .rising-disclaimer{color:#435a78;font-size:13px;line-height:1.6}
+#home .rising-list li{border-bottom:1px solid #e7edf6}
+#home .rising-list button:hover,#home .rising-list button:focus-visible{background:#edf4ff;border-radius:8px}
+#analysis h1,#naver h1{color:var(--ko-ink);letter-spacing:-.025em}
+#analysis .page-description,#naver .page-description{font-size:15px;line-height:1.6;color:#435a78}
+#naver .naver-inflow-tabs button[aria-pressed=true]{box-shadow:0 2px 6px rgba(32,92,232,.2)}
+@media(max-width:750px){#home .hero-search button,#naver .naver-inflow-tabs button,#home .main-idea-pages button{min-height:44px}#home .main-idea-pages button{min-width:44px}#home .rising-list button{min-height:44px}#analysis .page-description,#naver .page-description{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#home .hero-search{transition:none}}
