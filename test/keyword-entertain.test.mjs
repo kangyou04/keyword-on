@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {cachedEnterTopics,getEnterTopics} from '../src/keyword-entertain.mjs';
+test('enter cache avoids provider calls and retains stale data on errors',async()=>{let entry=null,calls=0;const db={get:async()=>entry,set:async(k,v)=>entry=v,lock:async()=>1,unlock:async()=>{},reserve:async()=>true,limit:async()=>true};const provider=async()=>{calls++;return {items:[{keyword:'주제'}]}};await cachedEnterTopics(db,{provider,now:100});await cachedEnterTopics(db,{provider,now:200});assert.equal(calls,1);const stale=await cachedEnterTopics(db,{provider:async()=>{throw Error()},now:3600200});assert.equal(stale.stale,true);assert.equal(stale.items[0].keyword,'주제');});
+test('enter quota exhaustion does not call upstream',async()=>{let calls=0;const db={get:async()=>null,lock:async()=>1,unlock:async()=>{},limit:async()=>true,reserve:async()=>false};await assert.rejects(cachedEnterTopics(db,{provider:async()=>calls++}));assert.equal(calls,0);});
+test('enter rejects invalid response structure',async()=>{await assert.rejects(getEnterTopics({fetchImpl:async()=>({ok:true,text:async()=>'{"result":{}}'})}));});

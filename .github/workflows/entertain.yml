@@ -1,0 +1,17 @@
+name: Naver entertain hourly refresh
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: entertain-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Refresh shared cache
+        run: curl --fail --silent --show-error --max-time 45 https://keyword-on.vercel.app/api/entertain

@@ -1,3 +1,4 @@
+import {cachedEnterTopics} from './keyword-entertain.mjs';
 import {relatedKeywords} from './keyword-related.mjs';
 import {recordAdvisorEvent,advisorMonitorView} from './keyword-advisor-status.mjs';
 import {validateAdvisorSnapshot,advisorPeriod} from './keyword-advisor-cloud.mjs';
@@ -136,6 +137,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 확인해 주세요.',429);
         let value;try{value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});}finally{await db.unlock(lock);}return json(200,value);
       }
+      if(path==='/api/entertain'&&req.method==='GET')return json(200,await cachedEnterTopics(db));
       if(path==='/api/rising'&&req.method==='GET'){
         const cached=await db.get('rising');if(cached&&Date.now()-cached.at<300000)return json(200,cached.value);
         const lock=await db.lock();if(!lock)return json(cached?200:429,cached?{...cached.value,stale:true}:{message:'수집 중입니다. 잠시 후 확인해 주세요.'});
