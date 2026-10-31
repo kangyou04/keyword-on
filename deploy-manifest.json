@@ -92,9 +92,14 @@
       "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
     },
     {
+      "target": "public/entertain-topics.css",
+      "source": "src/keyword-web/entertain-topics.css",
+      "sha256": "cd18c7099880fbd3ff93d18eb9b653efd5765e57a7e2cb4f363a24f9baafabf1"
+    },
+    {
       "target": "public/entertain-topics.js",
       "source": "src/keyword-web/entertain-topics.js",
-      "sha256": "40a0bbef26b830fddb0b2efaa64e485c48d3252f93c38929a7675c2bf88b142d"
+      "sha256": "92fa608a065dbaebb800f0da42fa91bbf5e7c8006db01ebe035b4313fb94376f"
     },
     {
       "target": "public/exposure-copy.js",
@@ -154,7 +159,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "be125f5116cf30a5c92951c3829c5c8f7a755e929ba848ae86a368eb5fccc4e3"
+      "sha256": "ec66c902f473d1fc021da8c7751a5367e157a945f18d644b2b63e0cbf3a21339"
     },
     {
       "target": "public/main-inflow.js",
@@ -452,9 +457,14 @@
       "sha256": "548fad08dfa075dd0b7f38696333d883da7ea318b3f251cb4ee556de2de4a7cc"
     },
     {
+      "target": "src/keyword-web/entertain-topics.css",
+      "source": "src/keyword-web/entertain-topics.css",
+      "sha256": "cd18c7099880fbd3ff93d18eb9b653efd5765e57a7e2cb4f363a24f9baafabf1"
+    },
+    {
       "target": "src/keyword-web/entertain-topics.js",
       "source": "src/keyword-web/entertain-topics.js",
-      "sha256": "40a0bbef26b830fddb0b2efaa64e485c48d3252f93c38929a7675c2bf88b142d"
+      "sha256": "92fa608a065dbaebb800f0da42fa91bbf5e7c8006db01ebe035b4313fb94376f"
     },
     {
       "target": "src/keyword-web/exposure-copy.js",
@@ -494,7 +504,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "be125f5116cf30a5c92951c3829c5c8f7a755e929ba848ae86a368eb5fccc4e3"
+      "sha256": "ec66c902f473d1fc021da8c7751a5367e157a945f18d644b2b63e0cbf3a21339"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
