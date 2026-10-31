@@ -94,7 +94,7 @@
     {
       "target": "public/entertain-topics.css",
       "source": "src/keyword-web/entertain-topics.css",
-      "sha256": "cd18c7099880fbd3ff93d18eb9b653efd5765e57a7e2cb4f363a24f9baafabf1"
+      "sha256": "20a4872fecf1794ae931f43917000c12fc1b682944073985fda205b2e2a7023a"
     },
     {
       "target": "public/entertain-topics.js",
@@ -459,7 +459,7 @@
     {
       "target": "src/keyword-web/entertain-topics.css",
       "source": "src/keyword-web/entertain-topics.css",
-      "sha256": "cd18c7099880fbd3ff93d18eb9b653efd5765e57a7e2cb4f363a24f9baafabf1"
+      "sha256": "20a4872fecf1794ae931f43917000c12fc1b682944073985fda205b2e2a7023a"
     },
     {
       "target": "src/keyword-web/entertain-topics.js",
