@@ -10,11 +10,11 @@ export async function getEnterTopics({fetchImpl=fetch}={}){
 }
 export async function cachedEnterTopics(db,{provider=getEnterTopics,now=Date.now()}={}){
   const cached=await db.get('enter-topics');
-  if(cached&&now-cached.at<3600000)return {...cached.value,cached:true};
+  if(cached&&Math.floor(now/3600000)===Math.floor(cached.at/3600000))return {...cached.value,cached:true};
   const stale=()=>cached?{...cached.value,stale:true}:null;
   const lock=await db.lock();if(!lock){const old=stale();if(old)return old;throw Error('주제를 수집 중입니다.');}
   try{
-    const fresh=await db.get('enter-topics');if(fresh&&now-fresh.at<3600000)return {...fresh.value,cached:true};
+    const fresh=await db.get('enter-topics');if(fresh&&Math.floor(now/3600000)===Math.floor(fresh.at/3600000))return {...fresh.value,cached:true};
     // Failed attempts also share a one-hour retry window.
     if(!await db.limit('enter-attempt:'+Math.floor(now/3600000),1,7200))throw Error('갱신 대기');
     if(!await db.reserve('entertain',1,[24,744],now))throw Error('주제 갱신 한도');

@@ -344,7 +344,7 @@
     {
       "target": "src/keyword-entertain.mjs",
       "source": "src/keyword-entertain.mjs",
-      "sha256": "00553844aa34d9dab18da29a3f38660ae65dd73f3b4b5dc10765a8c741676a8a"
+      "sha256": "e70e44202be645033b06b0f8e31ec6c2e2d1af16159ad7211f6959b459b1ac39"
     },
     {
       "target": "src/keyword-feedback.mjs",
