@@ -6,7 +6,7 @@ const html='<html><head><title>제목 제외</title><script>가짜 키워드</sc
 const cache=()=>{const entries=new Map();return {get:async key=>entries.get(key),set:async(key,value)=>entries.set(key,value)};};
 test('public post request is restricted to a fixed Naver host and identifies the service',async()=>{
  let seen;const body=await fetchPublicPost('test/123',{fetchImpl:async(url,options)=>{seen={url:String(url),options};return new Response(html,{status:200});}});
- assert.equal(body,html);assert.equal(new URL(seen.url).origin,'https://m.blog.naver.com');assert.match(seen.options.headers['User-Agent'],/KeywordOn/);assert.equal(seen.options.redirect,'error');
+ assert.equal(body,html);assert.equal(new URL(seen.url).origin,'https://m.blog.naver.com');assert.match(seen.options.headers['User-Agent'],/KeywordOn/);assert.equal(seen.options.redirect,'manual');
  await assert.rejects(fetchPublicPost('evil.example/123',{fetchImpl:()=>{throw Error('must not call');}}),/주소/);
 });
 test('counts only the recognized body, no whitespace, photos and nonoverlapping keyword occurrences',()=>{

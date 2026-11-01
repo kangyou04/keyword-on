@@ -2,14 +2,19 @@
   "version": 1,
   "files": [
     {
+      "target": ".github/workflows/daily-recommendations.yml",
+      "source": "scripts/keyword-daily-recommendations.yml",
+      "sha256": "5e7ac61071970e00b839bd4184591c97948d73f84ce06c434f6d0953a78e38ef"
+    },
+    {
       "target": ".github/workflows/entertain.yml",
       "source": "scripts/keyword-entertain.yml",
-      "sha256": "641ed9293bd22ba6f6f373b3d9b22a8e37a88df63f1785168392b696d1b5e1f5"
+      "sha256": "5271e29ca52fad8ee4f49f61bca105e759ae072603c2e91e0665d7275624a1ee"
     },
     {
       "target": ".github/workflows/naver-advisor.yml",
       "source": "scripts/keyword-advisor.yml",
-      "sha256": "216d50ac5a3ef5ebf80dd773852cbf106c75476230f270dffe7206bcbeeca79c"
+      "sha256": "5fdf38d1aa8030ed7dd54a9821bac48a877cac8beabbde1635c89ef6bd35d1c9"
     },
     {
       "target": ".github/workflows/verify.yml",
@@ -19,7 +24,7 @@
     {
       "target": ".gitignore",
       "source": null,
-      "sha256": "64a929ab5dd156388d4072444c9e31995a7f275fc3551f1f8164ac6c5097cd24"
+      "sha256": "b9857b5c7a42fc054df3acdcd2df3aeead5b744c22d9da8c337d28fe1358ffe5"
     },
     {
       "target": "api/index.mjs",
@@ -27,9 +32,19 @@
       "sha256": "fc2f9ee96e8e9f360a05180291ad6b5d6dcffea3d6c111cc1fa50bc08f7f36d0"
     },
     {
+      "target": "package-lock.json",
+      "source": "scripts/keyword-worker-package-lock.json",
+      "sha256": "8134e523988f7102507bb9ad3376d35b23e5957fd616c2673b9c204653f78045"
+    },
+    {
       "target": "package.json",
       "source": null,
-      "sha256": "32b10ee6be3274c0b56f780ba6a9450e1ebfea3bfc72df43f1b59f5c1344b0f5"
+      "sha256": "92ab604b7a928849d18eb4d2e69110099f2cb27a6b0ee7ac04fdd3edc2038b2e"
+    },
+    {
+      "target": "public/_headers",
+      "source": null,
+      "sha256": "aa15e65fcb0e8562f0211f0707f653bed9f86d9e4f3306942704cdc0fb1c26b5"
     },
     {
       "target": "public/admin-tools.js",
@@ -134,22 +149,22 @@
     {
       "target": "public/guides/about.html",
       "source": null,
-      "sha256": "1b860c4e21e1552ad0f877c9d5f3b47f15467e8508adeeb1b401904fd2604501"
+      "sha256": "e605e2a5c494bc4df4bda2ba1af8138bd6b8946cf4d4c4066a9463beda1a9e69"
     },
     {
       "target": "public/guides/blog-keywords.html",
       "source": null,
-      "sha256": "8d5e67b5049211ed125115baa00bc1af263d06530058705d305b61e7d69a258c"
+      "sha256": "fd121c1bb979043d90b3e48bc9a209afa232ee912636796e8cd6da7235555c92"
     },
     {
       "target": "public/guides/creator-trends.html",
       "source": null,
-      "sha256": "1c3e14ca36ecd4ceac15c9854b1fb3007dcff1d8eb3efe8ed349fc238d3c58d1"
+      "sha256": "83aeebfa46c1c1cd874e8370fd7d39b7aa906e0caeaf46c872d18f505a4b5a00"
     },
     {
       "target": "public/guides/keyword-research.html",
       "source": null,
-      "sha256": "14a6f5903f80b9115119aafe9406467fa105f31126d98b0fb85d33ad638a566b"
+      "sha256": "6712da02c0690980691c27971045a2c11d2c3d78cc5249d29b123c5389d55229"
     },
     {
       "target": "public/home-recommendations.js",
@@ -159,7 +174,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "ec66c902f473d1fc021da8c7751a5367e157a945f18d644b2b63e0cbf3a21339"
+      "sha256": "2fbd09434d7a3b595e8a192badddd214d75bd0f4e4925f557ff1e643759936fb"
     },
     {
       "target": "public/main-inflow.js",
@@ -184,7 +199,7 @@
     {
       "target": "public/robots.txt",
       "source": null,
-      "sha256": "5eb5271517950d4ad4d23f1d399a72c5d1669cd586a4115b0f4a038358f75b14"
+      "sha256": "871cdc85a8c8ec0d0bb0d0f69b61f3310bcbb0cc4a47937e78d3d859d10e2932"
     },
     {
       "target": "public/share-tools.js",
@@ -194,7 +209,7 @@
     {
       "target": "public/sitemap.xml",
       "source": null,
-      "sha256": "e4d530c97a7891650aa37d689f9faddd5404b77693981b6b9d99bc9f2721c77b"
+      "sha256": "4258efe36c32f9fdc811937688740bb91ed39f05a834c39e5e1de25b1ac0d6d8"
     },
     {
       "target": "public/style-check-ui.js",
@@ -249,7 +264,7 @@
     {
       "target": "scripts/check-keyword-deploy.mjs",
       "source": "scripts/check-keyword-deploy.mjs",
-      "sha256": "547b5b2d5cfea39b8de3758ff5f4d10b5c2ae8e4756b34a3228e202e87a959fa"
+      "sha256": "e9dd36217af98e32dbc36d072fb5e0798e4f8ce5c9895ce2da353f42179d0541"
     },
     {
       "target": "scripts/check-keyword-syntax.mjs",
@@ -259,7 +274,7 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "99a66580ddd7239c34751110fd5adece2fedff12edb911c85df33abea7fe1029"
+      "sha256": "6b9160433801f300c90341e8ad5d219af37865285585ff9da08be2486407f6c2"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
@@ -319,7 +334,7 @@
     {
       "target": "src/keyword-blog-comparison.mjs",
       "source": "src/keyword-blog-comparison.mjs",
-      "sha256": "25775b5269c6ee52cba09f1e44e14f86364def2e3d849c9b9636e2ca475d04f3"
+      "sha256": "92853f01a56d4a97fb5e5f2a7e40b29ea58b88f7d6331463284b7d69fb7646a7"
     },
     {
       "target": "src/keyword-blog-exposure.mjs",
@@ -329,17 +344,17 @@
     {
       "target": "src/keyword-blog.mjs",
       "source": "src/keyword-blog.mjs",
-      "sha256": "3d01d14369dab22fba263ddb63f0829734e54b4c8ce386047cddbfabc7ef5b7a"
+      "sha256": "481fca509f37ecd87740657c15a5612d60f0f26656447ce62bd48b44f1370901"
     },
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "e98c379d46fb0d21a2a766d7ebe618ef7cf4b5ddafed5212fcb5b83930a97719"
+      "sha256": "3b1eb448a907ddf157e1b2db923ecb1b7c12280c407f2b1f919002371dd170a7"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
       "source": "src/keyword-cloud-store.mjs",
-      "sha256": "a15657ae9e5bfb887e42df9344e050316cc539214d54f3ddf004737aa2fbfa7d"
+      "sha256": "359fd971f0ad5063ebf9b4c8201f1f3bd6329c1f75e534a5b4d3340e20a397f4"
     },
     {
       "target": "src/keyword-daily-recommendations.mjs",
@@ -349,7 +364,7 @@
     {
       "target": "src/keyword-entertain.mjs",
       "source": "src/keyword-entertain.mjs",
-      "sha256": "e70e44202be645033b06b0f8e31ec6c2e2d1af16159ad7211f6959b459b1ac39"
+      "sha256": "49c3cb05badbc7c35649a3f6c015d94073d381be17edcd06ead59765e285bf81"
     },
     {
       "target": "src/keyword-feedback.mjs",
@@ -379,12 +394,12 @@
     {
       "target": "src/keyword-related.mjs",
       "source": "src/keyword-related.mjs",
-      "sha256": "36d7a27cc3f791c8e5b2d75dee82355c9b10a41767a58cc7e876365c4cd67752"
+      "sha256": "332bb3d0ffe1cf2a257347d8e010acebde9ab4f39c9680beffc15ae1deae96ac"
     },
     {
       "target": "src/keyword-screen-rank.mjs",
       "source": "src/keyword-screen-rank.mjs",
-      "sha256": "b5b3a3317fa7598b23424755d52c587d5071f0de5bd7a11b7f2ef7936d8d78c4"
+      "sha256": "c76b0af052c0b19c761a111c822ae2847a98aab292070d4cf78bdc5e79e57f02"
     },
     {
       "target": "src/keyword-server.mjs",
@@ -394,7 +409,7 @@
     {
       "target": "src/keyword-trends.mjs",
       "source": "src/keyword-trends.mjs",
-      "sha256": "658516a27aa6a2a3a6e6b3fcb9d5fbe8216d9d16ae064c0a7f9c9a6aa907fa59"
+      "sha256": "96fc21493083be4fc73a052e5563dc17b127dad4cd0726368b8cfefff77d8f64"
     },
     {
       "target": "src/keyword-web/admin-tools.js",
@@ -504,7 +519,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "ec66c902f473d1fc021da8c7751a5367e157a945f18d644b2b63e0cbf3a21339"
+      "sha256": "2fbd09434d7a3b595e8a192badddd214d75bd0f4e4925f557ff1e643759936fb"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
@@ -582,6 +597,11 @@
       "sha256": "64e6e3e2462e84c65b546611bd82e0dd72ce43e527569c9d7c93d23882ef9843"
     },
     {
+      "target": "src/keyword-worker.mjs",
+      "source": "src/keyword-worker.mjs",
+      "sha256": "61f0475a943d6ed77aa3c26259eada944ba756ce32a57caf3b749aac768c4bf1"
+    },
+    {
       "target": "src/trend-sources.mjs",
       "source": "src/trend-sources.mjs",
       "sha256": "c10dcd7b3c05081af303f4a621138171a2947fb6560eda8948f0587bb05ac181"
@@ -639,7 +659,7 @@
     {
       "target": "test/keyword-blog-comparison.test.mjs",
       "source": "test/keyword-blog-comparison.test.mjs",
-      "sha256": "68a3712106166feba86466ad973745a2e7b5d24a2b7d8fae0cf1a6cac5b382d0"
+      "sha256": "bff69a8e0cd83a1d979dcba48682d03da5d838c768dd2ba2077669a3b5c0aa7d"
     },
     {
       "target": "test/keyword-blog-exposure.test.mjs",
@@ -649,7 +669,7 @@
     {
       "target": "test/keyword-blog.test.mjs",
       "source": "test/keyword-blog.test.mjs",
-      "sha256": "4725ed114ab900ba12a082ae357c97b340134108ccf971ce4fbfb18741eb2e45"
+      "sha256": "67f06f38e244bcef9f5def7e3990d433853936d775bea12dddc765176a9617ea"
     },
     {
       "target": "test/keyword-cloud.test.mjs",
@@ -729,7 +749,7 @@
     {
       "target": "test/keyword-screen-rank.test.mjs",
       "source": "test/keyword-screen-rank.test.mjs",
-      "sha256": "6915041040db8658e8ac5c76ba1e1ee7926c55691fcab689821394f86a4c055a"
+      "sha256": "77e319cd4147a5627d11c5df932df1e4590c190b8cc0e5a21c9ab8dc71eb2de3"
     },
     {
       "target": "test/keyword-security.test.mjs",
@@ -764,12 +784,17 @@
     {
       "target": "test/keyword-trends.test.mjs",
       "source": "test/keyword-trends.test.mjs",
-      "sha256": "d8216574da7eeea7af44243c2c33f2257cb3b760fce208bb2e11650c42c0c534"
+      "sha256": "d42002c6e3a0a1904a61698fb4a18c52b1b761244e5d41b321bbe144803c6be2"
     },
     {
       "target": "test/keyword-workbench.test.mjs",
       "source": "test/keyword-workbench.test.mjs",
       "sha256": "5a16b7ecb5d9b1f4a26eee2dbd99664186e75f5aceed70f820041cd77b80b842"
+    },
+    {
+      "target": "test/keyword-worker.test.mjs",
+      "source": "test/keyword-worker.test.mjs",
+      "sha256": "2da4db2a1390e98a92000fff880e9a8d9ae5b1a909417002f324c6df4d7f68ea"
     },
     {
       "target": "test/keyword-writing.test.mjs",
@@ -785,6 +810,16 @@
       "target": "vercel.json",
       "source": null,
       "sha256": "3be4fe7ca393e709fd7d216b42249d0ca38e02f32714fa875ea78ec39ec17f4c"
+    },
+    {
+      "target": "worker.mjs",
+      "source": null,
+      "sha256": "c2dee8737e30dcfd82969463451bfae6763f48a82aa4d0c48cfcd40a01af29d6"
+    },
+    {
+      "target": "wrangler.jsonc",
+      "source": null,
+      "sha256": "4a487303569a49a761559900f27ea0c10b1f43181b697b8fd67398d141468988"
     }
   ]
 }

@@ -8,5 +8,8 @@
   "scripts": {
     "test": "node scripts/run-keyword-tests.mjs",
     "build": "node scripts/check-keyword-deploy.mjs && npm run test && node scripts/check-keyword-syntax.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.156.0"
   }
 }

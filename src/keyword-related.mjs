@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 const failure=(message,status=502)=>Object.assign(new Error(message),{status});
 async function readBounded(url,max){
- let response;try{response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(8000),headers:{'Accept-Language':'ko-KR','User-Agent':'Mozilla/5.0 (compatible; KeywordOn/1.0; +https://keyword-on.vercel.app/)'}});}catch{throw failure('네이버 연결이 지연되거나 차단됐습니다.');}
+ let response;try{response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(8000),headers:{'Accept-Language':'ko-KR','User-Agent':'Mozilla/5.0 (compatible; KeywordOn/1.0; +https://keyword-on.vercel.app/)'}});}catch{throw failure('네이버 연결이 지연되거나 차단됐습니다.');}
  if(!response.ok||!response.body)throw failure('네이버 응답을 확인할 수 없습니다.');
  const chunks=[];let bytes=0;for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>max)throw failure('네이버 응답 크기 제한을 초과했습니다.');chunks.push(chunk);}return Buffer.concat(chunks).toString('utf8');
 }

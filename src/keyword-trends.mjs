@@ -30,7 +30,7 @@ export function parseTrendsRss(xml) {
 }
 export async function getRisingKeywords({ fetchImpl = globalThis.fetch } = {}) {
   let response;
-  try { response = await fetchImpl(TRENDS_RSS_URL, { redirect: 'error', signal: AbortSignal.timeout(10000), headers: { Accept: 'application/rss+xml, application/xml, text/xml' } }); }
+  try { response = await fetchImpl(TRENDS_RSS_URL, { redirect: 'manual', signal: AbortSignal.timeout(10000), headers: { Accept: 'application/rss+xml, application/xml, text/xml' } }); }
   catch { throw new TrendsError('Google 인기 검색어에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
   if (!response.ok) throw new TrendsError(`Google 인기 검색어 응답 오류 (${response.status}).`);
   if (response.redirected || Number(response.headers.get('content-length') || 0) > MAX_BYTES) throw new TrendsError('인기 검색어 응답이 허용 범위를 벗어났습니다.');

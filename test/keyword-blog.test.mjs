@@ -17,7 +17,7 @@ test('missing/future dates and empty feeds never manufacture a zero total',()=>{
 });
 test('RSS fetch only uses fixed provider and blocks redirects, excessive bodies and hostile links',async()=>{
  let target,opts;const data=await diagnoseBlog('https://blog.naver.com/test_id',{now,fetchImpl:async(url,options)=>{target=url;opts=options;return new Response(xml(item(undefined,'https://evil.test/track')));}});
- assert.equal(target,'https://rss.blog.naver.com/test_id.xml');assert.equal(opts.redirect,'error');assert.equal(data.posts[0].link,'https://blog.naver.com/test_id');
+ assert.equal(target,'https://rss.blog.naver.com/test_id.xml');assert.equal(opts.redirect,'manual');assert.equal(data.posts[0].link,'https://blog.naver.com/test_id');
  await assert.rejects(diagnoseBlog('test_id',{fetchImpl:async()=>new Response('x',{headers:{'content-length':String(3*1024*1024)}})}),/2MB/);
  await assert.rejects(diagnoseBlog('test_id',{fetchImpl:async()=>new Response('denied',{status:404})}),error=>error.status===404);
 });

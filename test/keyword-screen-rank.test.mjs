@@ -17,7 +17,7 @@ test('screen rank shares one-hour query cache, never converts blocked pages into
  await assert.rejects(checkScreenRank('https://evil.test/a/1','test',options),e=>e.status===400);
 });
 test('screen fetch uses fixed host and no cookies, blocks redirects, oversized responses and access errors',async()=>{
- let target,settings;await fetchBlogScreen('키워드',{fetchImpl:async(url,options)=>{target=url;settings=options;return new Response(page(link('https://blog.naver.com/test/1')));}});assert.equal(new URL(target).hostname,'search.naver.com');assert.equal(new URL(target).searchParams.get('ssc'),'tab.blog.all');assert.equal(settings.redirect,'error');assert.equal(settings.headers.Cookie,undefined);
+ let target,settings;await fetchBlogScreen('키워드',{fetchImpl:async(url,options)=>{target=url;settings=options;return new Response(page(link('https://blog.naver.com/test/1')));}});assert.equal(new URL(target).hostname,'search.naver.com');assert.equal(new URL(target).searchParams.get('ssc'),'tab.blog.all');assert.equal(settings.redirect,'manual');assert.equal(settings.headers.Cookie,undefined);
  await assert.rejects(fetchBlogScreen('test',{fetchImpl:async()=>new Response('blocked',{status:403})}),/허용/);
  await assert.rejects(fetchBlogScreen('test',{fetchImpl:async()=>new Response('x'.repeat(2097153))}),/크기/);
 });

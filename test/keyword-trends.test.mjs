@@ -5,7 +5,7 @@ const xml = '<rss><channel><item><title><![CDATA[커피 & 차]]></title><pubDate
 test('official RSS keeps approximate traffic/date/source and decodes news safely', async () => {
   let called;
   const result = await getRisingKeywords({ fetchImpl: async (url, options) => { called = { url, options }; return new Response(xml); } });
-  assert.equal(called.url, TRENDS_RSS_URL); assert.equal(called.options.redirect, 'error');
+  assert.equal(called.url, TRENDS_RSS_URL); assert.equal(called.options.redirect, 'manual');
   assert.equal(result.region, 'KR'); assert.match(result.description, /네이버 전체 인기 순위가 아니/);
   assert.equal(result.items[0].keyword, '커피 & 차'); assert.equal(result.items[0].trafficText, '1000+');
   assert.equal(result.items[0].publishedAt, '2026-10-21T00:00:00.000Z');

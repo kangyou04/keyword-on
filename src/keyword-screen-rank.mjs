@@ -20,7 +20,7 @@ export function parseBlogScreen(html){
 }
 export async function fetchBlogScreen(keyword,{fetchImpl=fetch}={}){
  const url='https://search.naver.com/search.naver?ssc=tab.blog.all&query='+encodeURIComponent(keyword);let response;
- try{response=await fetchImpl(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','Accept-Language':'ko-KR'}});}catch{throw fail('네이버 검색 화면 연결에 실패했습니다.');}
+ try{response=await fetchImpl(url,{redirect:'manual',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','Accept-Language':'ko-KR'}});}catch{throw fail('네이버 검색 화면 연결에 실패했습니다.');}
  if(!response.ok)throw fail('네이버가 화면 조회를 허용하지 않았습니다. 직접 검색으로 확인해 주세요.');
  const chunks=[];let bytes=0;for await(const chunk of response.body){bytes+=chunk.byteLength;if(bytes>2*1024*1024)throw fail('검색 화면 크기 제한을 초과했습니다.');chunks.push(chunk);}
  return parseBlogScreen(Buffer.concat(chunks).toString('utf8'));

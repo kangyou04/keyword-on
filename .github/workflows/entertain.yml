@@ -14,4 +14,6 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Refresh shared cache
-        run: curl --fail --silent --show-error --max-time 45 https://keyword-on.vercel.app/api/entertain
+        env:
+          KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
+        run: curl --fail --silent --show-error --max-time 45 "$KEYWORD_PUBLIC_ORIGIN/api/entertain"

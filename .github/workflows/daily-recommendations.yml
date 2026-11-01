@@ -16,7 +16,8 @@ jobs:
       - name: Refresh within shared API budgets
         env:
           CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
+          KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.rkdxodks82.workers.dev' }}
         run: |
           curl --fail-with-body --silent --show-error --max-time 65 \
             -H "Authorization: Bearer $CRON_TOKEN" \
-            https://keyword-on.vercel.app/api/cron/recommendations
+            "$KEYWORD_PUBLIC_ORIGIN/api/cron/recommendations"

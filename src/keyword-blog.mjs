@@ -41,7 +41,7 @@ export function parseBlogRss(xml, blogId, now = new Date()) {
 export async function diagnoseBlog(input,{fetchImpl=globalThis.fetch,now=new Date()}={}) {
   const blogId=naverBlogId(input),sourceUrl=`https://rss.blog.naver.com/${blogId}.xml`;
   let response;
-  try{response=await fetchImpl(sourceUrl,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'application/rss+xml, application/xml, text/xml'}});}catch{throw new BlogDiagnosisError('공개 RSS 연결이 실패했습니다. 주소·공개 설정을 확인하거나 잠시 후 다시 시도해 주세요.',502);}
+  try{response=await fetchImpl(sourceUrl,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{Accept:'application/rss+xml, application/xml, text/xml'}});}catch{throw new BlogDiagnosisError('공개 RSS 연결이 실패했습니다. 주소·공개 설정을 확인하거나 잠시 후 다시 시도해 주세요.',502);}
   if(!response.ok)throw new BlogDiagnosisError(`공개 RSS가 HTTP ${response.status}를 반환했습니다. 비공개·미발행 블로그는 진단할 수 없습니다.`,response.status===404?404:502);
   const limit=2*1024*1024;
   if(Number(response.headers?.get('content-length'))>limit)throw new BlogDiagnosisError('RSS 응답이 2MB 제한을 초과했습니다.',502);

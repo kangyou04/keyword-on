@@ -9,7 +9,7 @@ export function createCloudStore({ url, token, fetchImpl = fetch, prefix = 'keyw
   if (!url || !token || !/^https:\/\/[a-z0-9-]+\.upstash\.io\/?$/.test(url)) throw new Error('클라우드 DB 설정을 확인해 주세요.');
   const key = value => prefix + value;
   async function command(...args) {
-    let response; try { response = await fetchImpl(url, { method:'POST', headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'}, body:JSON.stringify(args), signal:AbortSignal.timeout(8000), redirect:'error' }); } catch { throw new Error('클라우드 저장소에 연결할 수 없습니다.'); }
+    let response; try { response = await fetchImpl(url, { method:'POST', headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'}, body:JSON.stringify(args), signal:AbortSignal.timeout(8000), redirect:'manual' }); } catch { throw new Error('클라우드 저장소에 연결할 수 없습니다.'); }
     if (!response.ok) throw new Error('클라우드 저장소 요청이 거절되었습니다.');
     const data = await response.json(); if (data.error) throw new Error('클라우드 저장소 작업이 실패했습니다.'); return data.result;
   }

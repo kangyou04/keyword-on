@@ -2,7 +2,8 @@ import {classifyAdvisorFailure} from '../src/keyword-advisor-status.mjs';
 import {openAdvisorCloudBrowser} from './keyword-advisor-cloud-browser.mjs';
 import {collectAdvisorTopics,advisorPeriod} from '../src/keyword-advisor-cloud.mjs';
 import {collectAdvisorDemographics,demoIsCurrent} from '../src/keyword-advisor-demo.mjs';
-const origin='https://keyword-on.vercel.app';
+const origin=new URL(process.env.KEYWORD_PUBLIC_ORIGIN||'https://keyword-on.vercel.app').origin;
+if(!origin.startsWith('https://'))throw Error('Public collector origin must use HTTPS.');
 const token=process.env.KEYWORD_CRON_TOKEN,runId=process.env.GITHUB_RUN_ID;let stage='collect';
 async function report(state,code){if(!token)throw Error('Cloud upload credential is not configured.');const response=await fetch(origin+'/api/cron/advisor-status',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({state,...(code?{code}:{}),...(runId?{runId}:{})}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('Collection status could not be saved.');}
 try{

@@ -1,6 +1,6 @@
 export const ENTER_URL='https://api-gw.entertain.naver.com/ranking/trend-keyword';
 export async function getEnterTopics({fetchImpl=fetch}={}){
-  const r=await fetchImpl(ENTER_URL,{redirect:'error',signal:AbortSignal.timeout(8000)});
+  const r=await fetchImpl(ENTER_URL,{redirect:'manual',signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error('엔터 주제 응답 오류');
   const text=await r.text();if(Buffer.byteLength(text)>524288)throw Error('응답 크기 초과');
   const data=JSON.parse(text).result;

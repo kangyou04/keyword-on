@@ -28,7 +28,7 @@ export function cloudOptions(body) {
   }
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
-export function createPublicHandler({ env=process.env, store, providers=createProviders(), blogDiagnoser=diagnoseBlog, blogComparison=compareBlogPosts, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
+export function createPublicHandler({ env=process.env, platform='vercel', store, providers=createProviders(), blogDiagnoser=diagnoseBlog, blogComparison=compareBlogPosts, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
   const publicOrigin=env.KEYWORD_PUBLIC_ORIGIN||env.PUBLIC_ORIGIN;
   const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
@@ -38,7 +38,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
     const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(JSON.stringify(value));};
     let db;
     try{
-      if(env.VERCEL!=='1'||!publicOrigin||new URL(publicOrigin).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
+      if(!(platform==='cloudflare'||platform==='vercel'&&env.VERCEL==='1')||!publicOrigin||new URL(publicOrigin).protocol!=='https:')throw fail('공개 서버 설정이 완료되지 않았습니다.',503);
       const origin=new URL(publicOrigin).origin;
       if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
       const requestPath=new URL(req.url,origin).pathname;
@@ -87,7 +87,7 @@ export function createPublicHandler({ env=process.env, store, providers=createPr
       const token=/(?:^|;\s*)keyword_admin=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
       const admin=async()=>Boolean(env.KEYWORD_ADMIN_PASSWORD?.length>=24&&token&&await db.get('session:'+fingerprint(token))===passwordVersion);
       if(path==='/api/admin/login'&&req.method==='POST'){
-        if(!env.KEYWORD_ADMIN_PASSWORD||env.KEYWORD_ADMIN_PASSWORD.length<24)throw fail('운영자가 Vercel의 KEYWORD_ADMIN_PASSWORD를 24자 이상으로 저장한 뒤 재배포해야 합니다.',503);
+        if(!env.KEYWORD_ADMIN_PASSWORD||env.KEYWORD_ADMIN_PASSWORD.length<24)throw fail('운영자가 서버의 KEYWORD_ADMIN_PASSWORD를 24자 이상으로 설정해야 합니다.',503);
         if(!await db.limit(`login:${ip}:${Math.floor(Date.now()/600000)}`,5,660))throw fail('로그인 시도가 많습니다.',429);
         if(typeof body.password!=='string'||!timingSafeEqual(Buffer.from(fingerprint(body.password)),Buffer.from(fingerprint(env.KEYWORD_ADMIN_PASSWORD))))throw fail('관리자 인증에 실패했습니다.',401);
         const value=randomBytes(32).toString('base64url');await db.set('session:'+fingerprint(value),passwordVersion,3600);res.appendHeader('Set-Cookie',`keyword_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=3600`);return json(200,{authenticated:true});
