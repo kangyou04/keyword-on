@@ -174,7 +174,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "fbf8b067ad1957ba6496bffe9b0ee51415287c03944179d032a6956c804cfc0b"
+      "sha256": "079360cc02e9e9c8f7bd4a7d5dfd2b5d766d4eef6373c63e8bd1988d6dbe79c7"
     },
     {
       "target": "public/main-inflow.js",
@@ -519,7 +519,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "fbf8b067ad1957ba6496bffe9b0ee51415287c03944179d032a6956c804cfc0b"
+      "sha256": "079360cc02e9e9c8f7bd4a7d5dfd2b5d766d4eef6373c63e8bd1988d6dbe79c7"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
