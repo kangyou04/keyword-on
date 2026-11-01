@@ -4,7 +4,7 @@
     {
       "target": ".github/workflows/daily-recommendations.yml",
       "source": "scripts/keyword-daily-recommendations.yml",
-      "sha256": "5e7ac61071970e00b839bd4184591c97948d73f84ce06c434f6d0953a78e38ef"
+      "sha256": "5be357a51a4ff0f049f987fd0de2391836238734f4f9aa47bed9cf9e6156b7aa"
     },
     {
       "target": ".github/workflows/entertain.yml",
@@ -149,22 +149,22 @@
     {
       "target": "public/guides/about.html",
       "source": null,
-      "sha256": "e605e2a5c494bc4df4bda2ba1af8138bd6b8946cf4d4c4066a9463beda1a9e69"
+      "sha256": "f9de1b22c3852172b6685003a14c5af47baa096f072617a9de8065a262e67ba5"
     },
     {
       "target": "public/guides/blog-keywords.html",
       "source": null,
-      "sha256": "fd121c1bb979043d90b3e48bc9a209afa232ee912636796e8cd6da7235555c92"
+      "sha256": "3fc0d747240a8c7a7a7609f4c8806e16e0888d2b783712a37c8ccbabe29a16a1"
     },
     {
       "target": "public/guides/creator-trends.html",
       "source": null,
-      "sha256": "83aeebfa46c1c1cd874e8370fd7d39b7aa906e0caeaf46c872d18f505a4b5a00"
+      "sha256": "6760aaadb7d35af094f0dcca8aed7763036e875db5dd03bbbdafc698f2d77cab"
     },
     {
       "target": "public/guides/keyword-research.html",
       "source": null,
-      "sha256": "6712da02c0690980691c27971045a2c11d2c3d78cc5249d29b123c5389d55229"
+      "sha256": "3d9b2ff3db53ddc8e0e7210d786192aeab30b9c69efe05bd193343c1e91eaf0a"
     },
     {
       "target": "public/home-recommendations.js",
@@ -174,7 +174,7 @@
     {
       "target": "public/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "2fbd09434d7a3b595e8a192badddd214d75bd0f4e4925f557ff1e643759936fb"
+      "sha256": "fbf8b067ad1957ba6496bffe9b0ee51415287c03944179d032a6956c804cfc0b"
     },
     {
       "target": "public/main-inflow.js",
@@ -199,7 +199,7 @@
     {
       "target": "public/robots.txt",
       "source": null,
-      "sha256": "871cdc85a8c8ec0d0bb0d0f69b61f3310bcbb0cc4a47937e78d3d859d10e2932"
+      "sha256": "3b98b9b2719cfcdc09f9d85859dbbf29f44ed6869140cca94da857a8cd449a38"
     },
     {
       "target": "public/share-tools.js",
@@ -209,7 +209,7 @@
     {
       "target": "public/sitemap.xml",
       "source": null,
-      "sha256": "4258efe36c32f9fdc811937688740bb91ed39f05a834c39e5e1de25b1ac0d6d8"
+      "sha256": "811411b2af55886f55f3ddec907502e2b965ff05a6abc7b3440e7d522105c6f3"
     },
     {
       "target": "public/style-check-ui.js",
@@ -519,7 +519,7 @@
     {
       "target": "src/keyword-web/index.html",
       "source": "src/keyword-web/index.html",
-      "sha256": "2fbd09434d7a3b595e8a192badddd214d75bd0f4e4925f557ff1e643759936fb"
+      "sha256": "fbf8b067ad1957ba6496bffe9b0ee51415287c03944179d032a6956c804cfc0b"
     },
     {
       "target": "src/keyword-web/main-inflow.js",
@@ -819,7 +819,7 @@
     {
       "target": "wrangler.jsonc",
       "source": null,
-      "sha256": "4a487303569a49a761559900f27ea0c10b1f43181b697b8fd67398d141468988"
+      "sha256": "1db5758e890f564e7adf697f052fcd6a857e27c9b80ee99e955a0fa0abc8aa76"
     }
   ]
 }
