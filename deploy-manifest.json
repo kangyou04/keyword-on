@@ -49,7 +49,7 @@
     {
       "target": "public/admin-tools.js",
       "source": "src/keyword-web/admin-tools.js",
-      "sha256": "cc706e1f1793d88b7e5c29447da17948dc2cc8b29e855d6cc857d2621084bef0"
+      "sha256": "589189e930618b203785b699a4b1a40d7c5e49a90ea1d37e154810da083054ad"
     },
     {
       "target": "public/advisor-sort.js",
@@ -414,7 +414,7 @@
     {
       "target": "src/keyword-web/admin-tools.js",
       "source": "src/keyword-web/admin-tools.js",
-      "sha256": "cc706e1f1793d88b7e5c29447da17948dc2cc8b29e855d6cc857d2621084bef0"
+      "sha256": "589189e930618b203785b699a4b1a40d7c5e49a90ea1d37e154810da083054ad"
     },
     {
       "target": "src/keyword-web/advisor-sort.js",
