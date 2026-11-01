@@ -74,7 +74,7 @@
     {
       "target": "public/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "235169cc8719de48955756b12d695faede8e2302ad6614d0575e78f1963dc16d"
+      "sha256": "2d81e5e926fe870eb128e10b58d3ada21b667cae02e4d9a1a118830807ae3c11"
     },
     {
       "target": "public/apple-touch-icon.png",
@@ -439,7 +439,7 @@
     {
       "target": "src/keyword-web/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "235169cc8719de48955756b12d695faede8e2302ad6614d0575e78f1963dc16d"
+      "sha256": "2d81e5e926fe870eb128e10b58d3ada21b667cae02e4d9a1a118830807ae3c11"
     },
     {
       "target": "src/keyword-web/apple-touch-icon.png",
@@ -740,6 +740,11 @@
       "target": "test/keyword-recommendations.test.mjs",
       "source": "test/keyword-recommendations.test.mjs",
       "sha256": "0d8ef49b128a7f750fb84e75ec8d1d2dc21148fca9c24d703c1140d3ce9f5185"
+    },
+    {
+      "target": "test/keyword-related-ui.test.mjs",
+      "source": "test/keyword-related-ui.test.mjs",
+      "sha256": "7d226e5f40607bc7d7154cf249e535fabc089cc0da7075e4197154d30d3f5ac2"
     },
     {
       "target": "test/keyword-related.test.mjs",
