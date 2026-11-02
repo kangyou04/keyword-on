@@ -15,6 +15,7 @@ export function createCloudStore({ url, token, fetchImpl = fetch, prefix = 'keyw
   }
   return {
     async get(name) { const value = await command('GET',key(name)); return value === null ? null : JSON.parse(value); },
+    async getMany(names) { if(!names.length)return [];return (await command('MGET',...names.map(key))).map(value=>value===null?null:JSON.parse(value)); },
     async set(name, value, seconds = 2592000) { return command('SET',key(name),JSON.stringify(value),'EX',seconds); },
     async delete(name) { return command('DEL',key(name)); },
     async limit(name, maximum, seconds) { return Number(await command('EVAL',counterScript,1,key(name),maximum,seconds)) === 1; },

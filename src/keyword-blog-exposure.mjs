@@ -25,14 +25,14 @@ export async function checkBlogExposure(input,{offset=0,cache,diagnose,list,sear
  const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>99995||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
  let admitted=false;const admission=async()=>{if(!admitted){await admit();admitted=true;}};
  const page=Math.floor(offset/30)+1,rssKey=list?`exposure-list:v2:${blogId.toLowerCase()}:${page}`:'exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value,rssStale=false,rssAt=rss?.at,rssError=null;
- if(!rss||now-rss.at>=600000){try{await admission();data=list?await list(blogId,{page}):await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});rssAt=now;}catch(error){if(!data)throw error;rssStale=true;rssError=error.status===429?'호출 한도로 목록 갱신을 중지했습니다.':'네이버 공개 글 목록 연결 또는 응답 오류로 갱신하지 못했습니다.';}}
- const posts=(data.posts||[]).slice(0,list?30:100),listOffset=data.listOffset||0,totalCount=data.totalCount??posts.length,selected=new Set(posts.slice(offset-listOffset,offset-listOffset+5));let calls=0;
+ if(!rss||now-rss.at>=600000){try{await admission();data=list?await list(blogId,{page}):await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});rssAt=now;}catch(error){if(!data&&list){const previous=await cache.get('exposure-rss:'+blogId.toLowerCase());if(previous?.value?.posts?.length){data=previous.value;rssAt=previous.at;}}if(!data)throw error;rssStale=true;rssError=error.status===429?'호출 한도로 목록 갱신을 중지했습니다.':'네이버 공개 글 목록 연결 또는 응답 오류로 갱신하지 못했습니다.';}}
+ const paged=Boolean(list&&data.source==='naver-public-post-list'),posts=(data.posts||[]).slice(0,paged?30:100),listOffset=data.listOffset||0,totalCount=data.totalCount??posts.length,selected=new Set(posts.slice(offset-listOffset,offset-listOffset+5));let calls=0;
  if(offset>=totalCount&&offset!==0)throw Object.assign(new Error('글 목록이 변경됐습니다. 처음부터 다시 확인해 주세요.'),{status:400});
- const rows=[];
+ const rows=[],cachedPosts=cache.getMany?await cache.getMany(posts.map(keyFor)):null;
  for(const post of posts){
   const identity=postIdentity(post.link);let exposure={state:'unchecked',message:'아직 확인하지 않은 글입니다.'};
   if(!identity||!post.title?.trim()){rows.push({...post,exposure:{state:'invalid',message:'글 주소 또는 제목을 확인할 수 없습니다.'}});continue;}
-  const key=keyFor(post),cached=await cache.get(key),fresh=cached&&now-cached.at<(cached.value.state==='error'?300000:86400000);
+  const key=keyFor(post),cached=cachedPosts?cachedPosts[rows.length]:await cache.get(key),fresh=cached&&now-cached.at<(cached.value.state==='error'?300000:86400000);
   if(cached)exposure={...cached.value,cached:true,stale:!fresh};
   if(selected.has(post)&&!fresh){
    try{await admission();const query=post.title.trim().slice(0,200);calls++;const results=await search(query);const found=results.items.findIndex(item=>postIdentity(item.link)===identity);

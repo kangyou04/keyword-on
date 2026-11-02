@@ -339,7 +339,7 @@
     {
       "target": "src/keyword-blog-exposure.mjs",
       "source": "src/keyword-blog-exposure.mjs",
-      "sha256": "17a6a335169f0a61298da9f96cd7e94adb80a0fb78fa8b5cdd44da7fde9efe62"
+      "sha256": "cbf573a633f3d0c5b96c22b7cbf99589ec72ae01df7dc67a471610724f83add7"
     },
     {
       "target": "src/keyword-blog-list.mjs",
@@ -359,7 +359,7 @@
     {
       "target": "src/keyword-cloud-store.mjs",
       "source": "src/keyword-cloud-store.mjs",
-      "sha256": "359fd971f0ad5063ebf9b4c8201f1f3bd6329c1f75e534a5b4d3340e20a397f4"
+      "sha256": "b8b9956c87c9a7559c73b1342405302ade0ab73ebfc39d8ddc9763b806ae14bf"
     },
     {
       "target": "src/keyword-daily-recommendations.mjs",
