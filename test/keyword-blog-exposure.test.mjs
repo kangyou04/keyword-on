@@ -8,11 +8,11 @@ test('post identities normalize mobile and legacy URLs without matching another 
  assert.equal(postIdentity('https://m.blog.naver.com/PostView.naver?blogId=TEST_blog&logNo=100'),'test_blog/100');
  for(const value of ['https://blog.naver.com/test_blog','https://blog.naver.com.evil.test/test_blog/100','https://evil.test/test_blog/100','https://user@blog.naver.com/test_blog/100','file:///test_blog/100'])assert.equal(postIdentity(value),null);
 });
-test('exposure caps recent sample at 20 and calls at five, shares cache across URL forms and continues explicit batches',async()=>{
- const f=fixture(),a=await checkBlogExposure('test_blog',f.options);assert.equal(f.calls,5);assert.equal(f.admissions,1);assert.equal(a.posts.length,20);assert.equal(a.posts[0].exposure.state,'found');assert.equal(a.posts[1].exposure.state,'not_found');assert.equal(a.posts[5].exposure.state,'unchecked');assert.equal(a.nextOffset,5);
+test('exposure includes RSS posts beyond 20 and calls at five, shares cache across URL forms and continues explicit batches',async()=>{
+ const f=fixture(),a=await checkBlogExposure('test_blog',f.options);assert.equal(f.calls,5);assert.equal(f.admissions,1);assert.equal(a.posts.length,25);assert.equal(a.posts[0].exposure.state,'found');assert.equal(a.posts[1].exposure.state,'not_found');assert.equal(a.posts[5].exposure.state,'unchecked');assert.equal(a.nextOffset,5);
  await checkBlogExposure('https://m.blog.naver.com/test_blog',{...f.options,admit:async()=>assert.fail('fresh cache must not consume new-query allowance')});assert.equal(f.calls,5);
  await checkBlogExposure('test_blog',{...f.options,offset:5});assert.equal(f.calls,10);
- for(const offset of [-1,1,20,'0'])await assert.rejects(checkBlogExposure('test_blog',{...f.options,offset}),e=>e.status===400);
+ for(const offset of [-1,1,100000,'0'])await assert.rejects(checkBlogExposure('test_blog',{...f.options,offset}),e=>e.status===400);
 });
 test('budget failure retains old result and new failures never become not-found',async()=>{
  const f=fixture();await checkBlogExposure('test_blog',f.options);
@@ -42,7 +42,7 @@ test('provider requests one 100-result page on fixed Naver endpoint and rejects 
  test('RSS refresh failure explicitly marks a saved list and preserves its capture time',async()=>{
  const f=fixture();const first=await checkBlogExposure('test_blog',f.options);assert.equal(first.rssStale,false);
  const older=await checkBlogExposure('test_blog',{...f.options,now:f.options.now+600001,diagnose:async()=>{throw Error('temporary RSS failure');}});
- assert.equal(older.rssStale,true);assert.equal(older.rssFetchedAt,first.rssFetchedAt);assert.equal(older.posts.length,20);assert.equal(older.posts[0].exposure.state,'found');
- const limited=await checkBlogExposure('test_blog',{...f.options,now:f.options.now+600001,admit:async()=>{throw Object.assign(Error('limit'),{status:429});}});assert.equal(limited.rssStale,true);assert.equal(limited.posts.length,20);assert.equal(limited.posts[0].exposure.state,'found');
+ assert.equal(older.rssStale,true);assert.equal(older.rssFetchedAt,first.rssFetchedAt);assert.equal(older.posts.length,25);assert.equal(older.posts[0].exposure.state,'found');
+ const limited=await checkBlogExposure('test_blog',{...f.options,now:f.options.now+600001,admit:async()=>{throw Object.assign(Error('limit'),{status:429});}});assert.equal(limited.rssStale,true);assert.equal(limited.posts.length,25);assert.equal(limited.posts[0].exposure.state,'found');
  const recovered=await checkBlogExposure('test_blog',{...f.options,now:f.options.now+600002});assert.equal(recovered.rssStale,false);
  });

@@ -1,3 +1,4 @@
+import {listBlogPosts} from './keyword-blog-list.mjs';
 import {relatedKeywords} from './keyword-related.mjs';
 import http from 'node:http';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
@@ -170,7 +171,7 @@ export async function createKeywordServer({ dataDir = resolve(root, '../data/key
       if(url.pathname==='/api/blog-exposure'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)return json(400,{message:'블로그 주소를 확인해 주세요.'});
         if(blogPending)return json(429,{message:'다른 블로그를 확인 중입니다.'});blogPending=true;
-        try{return json(200,await checkBlogExposure(body.url,{offset:body.offset??0,cache:exposureCache,diagnose:blogDiagnoser,admit:()=>protection.admit(req),search:query=>{if(!configured('naver'))throw Object.assign(new Error('API 미연결'),{status:503});return providers.blogResults(settings.naver,query);}}));}finally{blogPending=false;}
+        try{return json(200,await checkBlogExposure(body.url,{offset:body.offset??0,cache:exposureCache,diagnose:blogDiagnoser,list:blogDiagnoser===diagnoseBlog?listBlogPosts:undefined,admit:()=>protection.admit(req),search:query=>{if(!configured('naver'))throw Object.assign(new Error('API 미연결'),{status:503});return providers.blogResults(settings.naver,query);}}));}finally{blogPending=false;}
       }
       if (url.pathname === '/api/blog-diagnose' && req.method === 'POST') {
         if (typeof body.url !== 'string' || body.url.length > 500) return json(400, { error: 'blog_url', message: '네이버 블로그 주소를 입력해 주세요.' });

@@ -7,6 +7,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createProviders, normalizeRow } from './keyword-providers.mjs';
 import { diagnoseBlog } from './keyword-blog.mjs';
+import {listBlogPosts} from './keyword-blog-list.mjs';
 import {checkBlogExposure,checkPostRank} from './keyword-blog-exposure.mjs';
 import {checkScreenRank} from './keyword-screen-rank.mjs';
 import {compareBlogPosts} from './keyword-blog-comparison.mjs';
@@ -28,7 +29,7 @@ export function cloudOptions(body) {
   }
   return {trendOptions,includeBlog:body.includeBlog!==false,includeTrend:body.includeTrend!==false,includeBids:body.includeBids===true};
 }
-export function createPublicHandler({ env=process.env, platform='vercel', store, providers=createProviders(), blogDiagnoser=diagnoseBlog, blogComparison=compareBlogPosts, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
+export function createPublicHandler({ env=process.env, platform='vercel', store, providers=createProviders(), blogDiagnoser=diagnoseBlog, blogLister=blogDiagnoser===diagnoseBlog?listBlogPosts:undefined, blogComparison=compareBlogPosts, risingProvider=getRisingKeywords, seed={}, dailyProviders=createProviders({timeoutMs:6000}) }={}) {
   const publicOrigin=env.KEYWORD_PUBLIC_ORIGIN||env.PUBLIC_ORIGIN;
   const passwordVersion=fingerprint('admin-session:'+String(env.KEYWORD_ADMIN_PASSWORD||''));
   const getStore=()=>store??=createCloudStore({url:env.UPSTASH_REDIS_REST_URL,token:env.UPSTASH_REDIS_REST_TOKEN});
@@ -135,7 +136,7 @@ export function createPublicHandler({ env=process.env, platform='vercel', store,
       if(path==='/api/blog-exposure'&&req.method==='POST'){
         if(typeof body.url!=='string'||body.url.length>500)throw fail('블로그 주소를 확인해 주세요.');
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 확인해 주세요.',429);
-        let value;try{value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});}finally{await db.unlock(lock);}return json(200,value);
+        let value;try{value=await checkBlogExposure(body.url,{offset:body.offset??0,cache:db,diagnose:blogDiagnoser,list:blogLister,admit,search:async query=>{if(!configured('naver'))throw fail('검색 API 연결을 준비 중입니다.',503);await reserve('blog');return dailyProviders.blogResults(config.naver,query);}});}finally{await db.unlock(lock);}return json(200,value);
       }
       if(path==='/api/entertain'&&req.method==='GET')return json(200,await cachedEnterTopics(db));
       if(path==='/api/rising'&&req.method==='GET'){

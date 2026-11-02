@@ -21,12 +21,13 @@ export async function checkPostRank(input,keyword,{cache,search,admit,now=Date.n
   const value={state:'error',keyword:query,message,attemptedAt:new Date(now).toISOString()};await cache.set(key,{at:now,value});return value;
  }
 }
-export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,admit,now=Date.now()}={}){
- const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>15||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
+export async function checkBlogExposure(input,{offset=0,cache,diagnose,list,search,admit,now=Date.now()}={}){
+ const blogId=naverBlogId(input);if(!Number.isInteger(offset)||offset<0||offset>99995||offset%5)throw Object.assign(new Error('확인할 글 범위가 올바르지 않습니다.'),{status:400});
  let admitted=false;const admission=async()=>{if(!admitted){await admit();admitted=true;}};
- const rssKey='exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value,rssStale=false,rssAt=rss?.at;
- if(!rss||now-rss.at>=600000){try{await admission();data=await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});rssAt=now;}catch(error){if(!data)throw error;rssStale=true;}}
- const posts=(data.posts||[]).slice(0,20),selected=new Set(posts.slice(offset,offset+5));let calls=0;
+ const page=Math.floor(offset/30)+1,rssKey=list?`exposure-list:v2:${blogId.toLowerCase()}:${page}`:'exposure-rss:'+blogId.toLowerCase(),rss=await cache.get(rssKey);let data=rss?.value,rssStale=false,rssAt=rss?.at,rssError=null;
+ if(!rss||now-rss.at>=600000){try{await admission();data=list?await list(blogId,{page}):await diagnose(blogId);await cache.set(rssKey,{at:now,value:data});rssAt=now;}catch(error){if(!data)throw error;rssStale=true;rssError=error.status===429?'호출 한도로 목록 갱신을 중지했습니다.':'네이버 공개 글 목록 연결 또는 응답 오류로 갱신하지 못했습니다.';}}
+ const posts=(data.posts||[]).slice(0,list?30:100),listOffset=data.listOffset||0,totalCount=data.totalCount??posts.length,selected=new Set(posts.slice(offset-listOffset,offset-listOffset+5));let calls=0;
+ if(offset>=totalCount&&offset!==0)throw Object.assign(new Error('글 목록이 변경됐습니다. 처음부터 다시 확인해 주세요.'),{status:400});
  const rows=[];
  for(const post of posts){
   const identity=postIdentity(post.link);let exposure={state:'unchecked',message:'아직 확인하지 않은 글입니다.'};
@@ -44,5 +45,5 @@ export async function checkBlogExposure(input,{offset=0,cache,diagnose,search,ad
   }
   rows.push({...post,exposure});
  }
- return {blogId,blogUrl:data.blogUrl,title:data.title,posts:rows,offset,nextOffset:offset+5<posts.length?offset+5:null,sampleCount:posts.length,availableCount:data.posts?.length||0,checkedAt:new Date(now).toISOString(),searchAttempts:calls,rssFetchedAt:data.fetchedAt||(rssAt?new Date(rssAt).toISOString():null),rssStale,limit:5,notice:'공개 RSS 최근 최대 20개 글 · 제목 검색 상위 100개 URL 대조 · 검색 순위·공식 색인 판정이 아닙니다. 미발견은 누락 확정이 아닙니다. 글별 결과 24시간 재사용.'};
+ return {blogId,blogUrl:data.blogUrl,title:data.title,posts:rows,offset,listOffset,totalCount,source:data.source||'naver-public-rss',previousOffset:offset>0?offset-5:null,nextOffset:offset+5<totalCount?offset+5:null,sampleCount:totalCount,availableCount:totalCount,checkedAt:new Date(now).toISOString(),searchAttempts:calls,rssFetchedAt:data.fetchedAt||(rssAt?new Date(rssAt).toISOString():null),rssStale,rssError,limit:5,notice:`${list?'네이버 공개 글 목록을 30개씩 불러옵니다.':'공개 RSS에 제공된 글만 불러옵니다.'} 검색 검사는 한 번에 5개 · 제목 검색 상위 100개 URL 대조 · 검색 순위·공식 색인 판정이 아닙니다. 글 목록 10분·글별 검색 결과 24시간 재사용.`};
 }

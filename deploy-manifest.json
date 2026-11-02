@@ -89,7 +89,7 @@
     {
       "target": "public/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "17c1b93063062124963b4f99c89ddd87060354b3852725a75f92aea64e0034d5"
+      "sha256": "4f3b9a62411e613fbc0e987f1824802ddb1fb1771cff12ae81ba31e1b17b4083"
     },
     {
       "target": "public/blog-tools.js",
@@ -339,7 +339,12 @@
     {
       "target": "src/keyword-blog-exposure.mjs",
       "source": "src/keyword-blog-exposure.mjs",
-      "sha256": "6d5cf61d4702930ab72712a28e4f614a57a4ad1a9d6cbd043c68f17801cdf3d9"
+      "sha256": "17a6a335169f0a61298da9f96cd7e94adb80a0fb78fa8b5cdd44da7fde9efe62"
+    },
+    {
+      "target": "src/keyword-blog-list.mjs",
+      "source": "src/keyword-blog-list.mjs",
+      "sha256": "bd001e6013e54842d22d285399071804ef9e501b0ee72e2dcc57a038877bf6c2"
     },
     {
       "target": "src/keyword-blog.mjs",
@@ -349,7 +354,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "3b1eb448a907ddf157e1b2db923ecb1b7c12280c407f2b1f919002371dd170a7"
+      "sha256": "c255d54b86eee093c60d30c7521f94d3895974dcef5de2b1fe48be3ea4811ff5"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -404,7 +409,7 @@
     {
       "target": "src/keyword-server.mjs",
       "source": "src/keyword-server.mjs",
-      "sha256": "5a9eceb8ffd15391c6fdfcaa0a896aeb9a73cf72859859365cb86447d42bef22"
+      "sha256": "8c7ba14202273d6748e4ed3880cd9a964418bc8d6b967490abbfb46375e3e731"
     },
     {
       "target": "src/keyword-trends.mjs",
@@ -454,7 +459,7 @@
     {
       "target": "src/keyword-web/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "17c1b93063062124963b4f99c89ddd87060354b3852725a75f92aea64e0034d5"
+      "sha256": "4f3b9a62411e613fbc0e987f1824802ddb1fb1771cff12ae81ba31e1b17b4083"
     },
     {
       "target": "src/keyword-web/blog-tools.js",
@@ -664,7 +669,12 @@
     {
       "target": "test/keyword-blog-exposure.test.mjs",
       "source": "test/keyword-blog-exposure.test.mjs",
-      "sha256": "08a97d54a165413ca3c4cee188b2ad6e1dcdebcebfd2418d2ab672be8e04a7a9"
+      "sha256": "34d14c7eda128f4f3d76b8af27fec25e110eb6d933634ec0c898aba9b822166d"
+    },
+    {
+      "target": "test/keyword-blog-list.test.mjs",
+      "source": "test/keyword-blog-list.test.mjs",
+      "sha256": "57a88513df878f17470e9c8350500864bdfaa9ac8ef55b44181f29fdb47767b7"
     },
     {
       "target": "test/keyword-blog.test.mjs",
