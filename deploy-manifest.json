@@ -89,7 +89,7 @@
     {
       "target": "public/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "4f3b9a62411e613fbc0e987f1824802ddb1fb1771cff12ae81ba31e1b17b4083"
+      "sha256": "c7a80bc2daa1344d4539348ba9ab33425c1c6b66c2cca2fcae4499e0c690bbba"
     },
     {
       "target": "public/blog-tools.js",
@@ -354,7 +354,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "c255d54b86eee093c60d30c7521f94d3895974dcef5de2b1fe48be3ea4811ff5"
+      "sha256": "d05c101efc76d8fb8e2566cfd7b464648b8af126970113237d9acadec53c2239"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -459,7 +459,7 @@
     {
       "target": "src/keyword-web/blog-exposure.js",
       "source": "src/keyword-web/blog-exposure.js",
-      "sha256": "4f3b9a62411e613fbc0e987f1824802ddb1fb1771cff12ae81ba31e1b17b4083"
+      "sha256": "c7a80bc2daa1344d4539348ba9ab33425c1c6b66c2cca2fcae4499e0c690bbba"
     },
     {
       "target": "src/keyword-web/blog-tools.js",

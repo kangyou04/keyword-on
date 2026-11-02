@@ -113,7 +113,7 @@ export function createPublicHandler({ env=process.env, platform='vercel', store,
       if(path==='/api/advisor/status'&&req.method==='GET'){const value=await db.get('advisor');return json(200,value?{state:'ready',enabled:true,lastSuccessAt:value.capturedAt,rowCount:value.rows.length,message:value.period<advisorPeriod()?'마지막 성공 자료입니다. 최신 수집 상태를 확인해 주세요.':'클라우드 전체 주제 일간 자료입니다.'}:{state:'snapshot',enabled:false,message:'클라우드 수집 연결 전 저장 자료입니다.'});}
       if(path==='/api/advisor/data'&&req.method==='GET'){const value=await db.get('advisor')||seed.advisor||{rows:[],message:'연결된 창작 트렌드 자료가 없습니다.'};return json(200,{...value,stale:!value.period||value.period<advisorPeriod()});}
       if(path==='/api/recommendations'&&req.method==='GET')return json(200,freshRecommendations(await db.get('recommendations')||seed.recommendations||{items:[]}));
-      const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120)||!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('새 조회 한도에 도달했습니다. 저장된 결과를 확인해 주세요.',429);};
+      const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120))throw fail('분당 새 조회 5회 한도에 도달했습니다. 다음 분에 다시 확인해 주세요.',429);if(!await db.limit(`query:${ip}:${day}`,30,172800))throw fail('하루 새 조회 30회 한도에 도달했습니다. 한국시간 다음 날 0시 이후 다시 확인해 주세요.',429);};
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
       if(path==='/api/related-search'&&req.method==='POST'){
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 시도해 주세요.',429);
