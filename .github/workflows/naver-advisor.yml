@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: naver-advisor-daily
+  group: ${{ inputs.related_check != '' && 'naver-public-search' || 'naver-advisor-daily' }}
   cancel-in-progress: false
 jobs:
   collect:

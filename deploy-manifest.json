@@ -14,7 +14,7 @@
     {
       "target": ".github/workflows/naver-advisor.yml",
       "source": "scripts/keyword-advisor.yml",
-      "sha256": "5eb817be6e0308cfb0b056826199b6e7e65d8c113ab7f006ac600ca67c2589b3"
+      "sha256": "8154008bfd622dd4dfb4f6a2bd39dd56a11203aca81ba3eacf090c1bfca8aeb7"
     },
     {
       "target": ".github/workflows/verify.yml",
