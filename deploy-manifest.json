@@ -14,7 +14,7 @@
     {
       "target": ".github/workflows/naver-advisor.yml",
       "source": "scripts/keyword-advisor.yml",
-      "sha256": "5fdf38d1aa8030ed7dd54a9821bac48a877cac8beabbde1635c89ef6bd35d1c9"
+      "sha256": "8f44b6e0b9fa2f0fa6b6c652c0937105020cbbbd60e0beb08bc5c4450a8a6f4c"
     },
     {
       "target": ".github/workflows/verify.yml",
@@ -59,7 +59,7 @@
     {
       "target": "public/advisor-tools.js",
       "source": "src/keyword-web/advisor-tools.js",
-      "sha256": "6106437a93a8ab4212c707097efa3d113cb0b6638266b8002f8db5eedfa64641"
+      "sha256": "73733bab5e8335c2a092973687d44d719f55104cd0ec5c2278c1d1d322419aad"
     },
     {
       "target": "public/advisor-topic-filter.js",
@@ -74,7 +74,7 @@
     {
       "target": "public/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "2d81e5e926fe870eb128e10b58d3ada21b667cae02e4d9a1a118830807ae3c11"
+      "sha256": "ff28e0e53330d0d867ab51a2728fa8a1ed2d430a950434bec0035c7da5a9072c"
     },
     {
       "target": "public/apple-touch-icon.png",
@@ -274,12 +274,12 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "6b9160433801f300c90341e8ad5d219af37865285585ff9da08be2486407f6c2"
+      "sha256": "bc76641f4d30989479a377acb74efd589dbdc546191ff4640f41b021532eec28"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
       "source": "scripts/keyword-advisor-cloud-browser.mjs",
-      "sha256": "471bfe003e83369e63242dcd96ebcbdd47d136eb29caf52e7f412b35fb162339"
+      "sha256": "370fa65e036ae7b7f367d3fcae87d59a8cf4072849dcd4b24581962a7a1db687"
     },
     {
       "target": "scripts/run-keyword-tests.mjs",
@@ -354,7 +354,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "b3bf1b515b51ebeaf48c7687c87d6b23ebb28e61b089243824ddb19ca59a4e31"
+      "sha256": "c46d5e568be8f728860fb36eaf7ebf7f8362abc3a11ede845b3cdeebd3391080"
     },
     {
       "target": "src/keyword-cloud-store.mjs",
@@ -399,7 +399,7 @@
     {
       "target": "src/keyword-related.mjs",
       "source": "src/keyword-related.mjs",
-      "sha256": "332bb3d0ffe1cf2a257347d8e010acebde9ab4f39c9680beffc15ae1deae96ac"
+      "sha256": "82eae07da7ded460a4754d0e72f2cbe811192afcf11822f7a57c354f7d09f7ba"
     },
     {
       "target": "src/keyword-screen-rank.mjs",
@@ -444,7 +444,7 @@
     {
       "target": "src/keyword-web/app.js",
       "source": "src/keyword-web/app.js",
-      "sha256": "2d81e5e926fe870eb128e10b58d3ada21b667cae02e4d9a1a118830807ae3c11"
+      "sha256": "ff28e0e53330d0d867ab51a2728fa8a1ed2d430a950434bec0035c7da5a9072c"
     },
     {
       "target": "src/keyword-web/apple-touch-icon.png",
@@ -759,7 +759,7 @@
     {
       "target": "test/keyword-related.test.mjs",
       "source": "test/keyword-related.test.mjs",
-      "sha256": "284bfa92592a4db1374d2fe9559809e7e3aaf4506b6557271d3eed096c20dcd3"
+      "sha256": "58952444c73711efacdf115a8848e61a40af57c19dad98c1f14ea97c93375521"
     },
     {
       "target": "test/keyword-screen-rank.test.mjs",

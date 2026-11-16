@@ -43,16 +43,28 @@ export function createPublicHandler({ env=process.env, platform='vercel', store,
       const origin=new URL(publicOrigin).origin;
       if(req.headers.host!==new URL(origin).host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')throw fail('허용되지 않는 사이트 요청입니다.',403);
       const requestPath=new URL(req.url,origin).pathname;
-      if(['/api/cron/recommendations','/api/cron/advisor','/api/cron/advisor-status'].includes(requestPath)){
+      if(['/api/cron/recommendations','/api/cron/advisor','/api/cron/advisor-status','/api/cron/related-search'].includes(requestPath)){
         const credential=req.headers.authorization?.replace(/^Bearer /,'');
         if(req.method!==(requestPath==='/api/cron/recommendations'?'GET':'POST')||!credential||! /^[A-Za-z0-9_-]{43}$/.test(credential))throw fail('인증이 필요합니다.',401);
         db=getStore();if(!await db.limit('cron-auth:'+fingerprint(String(req.headers['x-vercel-forwarded-for']||'unknown'))+':'+Math.floor(Date.now()/60000),10,120))throw fail('요청이 많습니다.',429);const expected=await db.get('daily-cron-auth');
-        if(!expected||!timingSafeEqual(Buffer.from(fingerprint(credential)),Buffer.from(expected)))throw fail('인증이 필요합니다.',401);
-        if(['/api/cron/advisor','/api/cron/advisor-status'].includes(requestPath)){
+        const dedicated=env.KEYWORD_BROWSER_UPLOAD_TOKEN;
+        const browserUpload=requestPath!=='/api/cron/recommendations'&&dedicated?.length===43&&timingSafeEqual(Buffer.from(fingerprint(credential)),Buffer.from(fingerprint(dedicated)));
+        if(!browserUpload&&(!expected||!timingSafeEqual(Buffer.from(fingerprint(credential)),Buffer.from(expected))))throw fail('인증이 필요합니다.',401);
+        if(['/api/cron/advisor','/api/cron/advisor-status','/api/cron/related-search'].includes(requestPath)){
           if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw fail('JSON 형식이 필요합니다.',415);
           let raw;if(req.body!==undefined)raw=typeof req.body==='string'||Buffer.isBuffer(req.body)?String(req.body):JSON.stringify(req.body);else{const chunks=[];let bytes=0;for await(const chunk of req){bytes+=Buffer.byteLength(chunk);if(bytes>524288)throw fail('자료가 너무 큽니다.',413);chunks.push(Buffer.from(chunk));}raw=Buffer.concat(chunks).toString('utf8');}
           if(Buffer.byteLength(raw)>524288)throw fail('자료가 너무 큽니다.',413);
           if(requestPath==='/api/cron/advisor-status'){let event;try{if(Buffer.byteLength(raw)>2048)throw Error('상태 요청이 너무 큽니다.');event=JSON.parse(raw);if(event.state==='succeeded')throw Error('성공 상태는 자료 저장 시 기록합니다.');await recordAdvisorEvent(db,event);}catch(error){throw fail(error.message,400);}return json(200,{ok:true});}
+          if(requestPath==='/api/cron/related-search'){
+            if(!browserUpload)throw fail('수집기 인증이 필요합니다.',401);
+            let value;try{value=JSON.parse(raw);}catch{throw fail('JSON 형식을 확인해 주세요.',400);}
+            const validTerm=term=>typeof term==='string'&&term===term.trim()&&term.length>0&&term.length<=100&&!/[\\x00-\\x1f\\x7f]/.test(term);
+            if(!validTerm(value?.keyword)||![value.items,value.relatedItems].every(list=>Array.isArray(list)&&list.length<=120&&list.every(validTerm))||!value.items.length&&!value.relatedItems.length)throw fail('검색어 수집 결과를 확인해 주세요.',400);
+            const checkedAt=new Date().toISOString();
+            const toItems=list=>[...new Set(list)].map(keyword=>({keyword}));
+            await db.set('browser-related:'+fingerprint(value.keyword),{keyword:value.keyword,items:toItems(value.items),relatedItems:toItems(value.relatedItems),checkedAt,source:'browser'},86400);
+            return json(200,{ok:true,count:value.relatedItems.length});
+          }
           let value;try{value=validateAdvisorSnapshot(JSON.parse(raw));}catch(error){throw fail(error.message,400);}
           const lock=await db.lock();if(!lock)throw fail('다른 수집이 진행 중입니다.',429);
           let result;try{const current=await db.get('advisor');if(current&&(current.period>value.period||current.period===value.period&&Date.parse(current.capturedAt)>=Date.parse(value.capturedAt)))result={ok:true,skipped:true,period:current.period};else{if(!value.main&&current?.main)value.main=current.main;if(!value.demographics&&current?.demographics)value.demographics=current.demographics;await db.set('advisor',value,7776000);await recordAdvisorEvent(db,{state:'succeeded'});result={ok:true,period:value.period,rows:value.rows.length,topics:value.coverage.collected};}}finally{await db.unlock(lock);}return json(200,result);
@@ -110,12 +122,16 @@ export function createPublicHandler({ env=process.env, platform='vercel', store,
       if(path==='/api/status'&&req.method==='GET')return json(200,{publicDeployment:true,credentials:{searchad:{configured:configured('searchad'),verified:false},naver:{configured:configured('naver'),verified:false,mode:config.naver.mode,capabilities:{blog:configured('naver'),trend:configured('naver')}}}});
       if(path==='/api/history'&&req.method==='GET')return json(200,{items:await db.history(owner)});
       if(path.startsWith('/api/history/')&&req.method==='DELETE'){if(!await db.removeHistory(owner,path.slice(13)))throw fail('본인 기록을 찾을 수 없습니다.',404);return json(200,{ok:true});}
-      if(path==='/api/advisor/status'&&req.method==='GET'){const value=await db.get('advisor');return json(200,value?{state:'ready',enabled:true,lastSuccessAt:value.capturedAt,rowCount:value.rows.length,message:value.period<advisorPeriod()?'마지막 성공 자료입니다. 최신 수집 상태를 확인해 주세요.':'클라우드 전체 주제 일간 자료입니다.'}:{state:'snapshot',enabled:false,message:'클라우드 수집 연결 전 저장 자료입니다.'});}
+      if(path==='/api/advisor/status'&&req.method==='GET'){const value=await db.get('advisor');const monitor=await db.get('advisor-monitor')||{};return json(200,value?{state:'ready',enabled:true,lastSuccessAt:value.capturedAt,rowCount:value.rows.length,message:value.period<advisorPeriod()?(monitor.errorCode==='LOGIN_REQUIRED'?'네이버 수집 로그인이 필요합니다. 마지막 성공 자료를 표시합니다.':'자동 수집이 지연되어 마지막 성공 자료를 표시합니다.'):'클라우드 전체 주제 일간 자료입니다.'}:{state:'snapshot',enabled:false,message:'클라우드 수집 연결 전 저장 자료입니다.'});}
       if(path==='/api/advisor/data'&&req.method==='GET'){const value=await db.get('advisor')||seed.advisor||{rows:[],message:'연결된 창작 트렌드 자료가 없습니다.'};return json(200,{...value,stale:!value.period||value.period<advisorPeriod()});}
       if(path==='/api/recommendations'&&req.method==='GET')return json(200,freshRecommendations(await db.get('recommendations')||seed.recommendations||{items:[]}));
       const admit=async()=>{if(!await db.limit(`query:${ip}:${minute}`,5,120))throw fail('분당 새 조회 5회 한도에 도달했습니다. 다음 분에 다시 확인해 주세요.',429);};
       const reserve=async(kind,cost=1)=>{if(!await db.reserve(kind,cost,budgets[kind]))throw fail('전체 API 호출 예산에 도달했습니다.',429);};
       if(path==='/api/related-search'&&req.method==='POST'){
+        if(typeof body.keyword==='string'&&body.keyword.length<=100){
+          const observed=await db.get('browser-related:'+fingerprint(body.keyword.trim().replace(/\\s+/g,' ')));
+          if(observed)return json(200,observed);
+        }
         const lock=await db.lock();if(!lock)throw fail('다른 조회를 처리 중입니다. 잠시 후 다시 시도해 주세요.',429);
         let value;try{value=await relatedKeywords(body.keyword,{cache:db,admit,reserve:()=>reserve('screen')});}finally{await db.unlock(lock);}return json(200,value);
       }

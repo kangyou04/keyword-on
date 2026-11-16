@@ -77,7 +77,7 @@ const trendTabs=document.createElement('div');trendTabs.className='advisor-tabs'
 const advisorManagement=document.createElement('details');advisorManagement.className='card batch';advisorManagement.innerHTML='<summary>네이버 트렌드 수집 관리</summary>';$('#settings').append(advisorManagement);
 const importPanel=$('#advisorCsv').closest('details'),meaning=$('#naver .semantics');
 for(const element of [collectorPanel,paste,importPanel,meaning])if(element)advisorManagement.append(element);
-$('#advisorStatus').hidden=true;$('#naver .info-banner').remove();$('#advisorForm').previousElementSibling?.classList.add('advisor-tabs');
+$('#advisorStatus').hidden=false;$('#naver .info-banner').remove();$('#advisorForm').previousElementSibling?.classList.add('advisor-tabs');
 $('#advisorForm').closest('.card').querySelector('.section-heading').hidden=true;
 $('#advisorKeyword').closest('label').childNodes[0].textContent='키워드 검색';$('#advisorKeyword').placeholder='검색어 입력';
 $('#advisorRefresh').textContent='적용';
