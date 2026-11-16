@@ -14,7 +14,7 @@
     {
       "target": ".github/workflows/naver-advisor.yml",
       "source": "scripts/keyword-advisor.yml",
-      "sha256": "8f44b6e0b9fa2f0fa6b6c652c0937105020cbbbd60e0beb08bc5c4450a8a6f4c"
+      "sha256": "5eb817be6e0308cfb0b056826199b6e7e65d8c113ab7f006ac600ca67c2589b3"
     },
     {
       "target": ".github/workflows/verify.yml",
@@ -354,7 +354,7 @@
     {
       "target": "src/keyword-cloud-api.mjs",
       "source": "src/keyword-cloud-api.mjs",
-      "sha256": "c46d5e568be8f728860fb36eaf7ebf7f8362abc3a11ede845b3cdeebd3391080"
+      "sha256": "4143c0070dd2399dd57a3ec72f763e0b918979a41b068425fd4a67521ff58a94"
     },
     {
       "target": "src/keyword-cloud-store.mjs",

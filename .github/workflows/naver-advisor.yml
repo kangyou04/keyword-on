@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       related_check:
-        description: Inspect public search sections in server Chrome
+        description: Collect a public Naver search query and publish its related terms
         type: string
         required: false
       verify_main:
@@ -30,11 +30,13 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Check public Naver search in server Chrome
+      - name: Collect public Naver search in server Chrome
         if: inputs.related_check != ''
         env:
           RELATED_QUERY: ${{ inputs.related_check }}
-        run: node scripts/collect-keyword-advisor.mjs --related "$RELATED_QUERY" --check-only
+          KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
+          KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
+        run: node scripts/collect-keyword-advisor.mjs --related "$RELATED_QUERY"
       - name: Collect all topics and upload validated public aggregates
         if: inputs.related_check == ''
         env:

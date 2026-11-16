@@ -56,7 +56,6 @@ export function createPublicHandler({ env=process.env, platform='vercel', store,
           if(Buffer.byteLength(raw)>524288)throw fail('자료가 너무 큽니다.',413);
           if(requestPath==='/api/cron/advisor-status'){let event;try{if(Buffer.byteLength(raw)>2048)throw Error('상태 요청이 너무 큽니다.');event=JSON.parse(raw);if(event.state==='succeeded')throw Error('성공 상태는 자료 저장 시 기록합니다.');await recordAdvisorEvent(db,event);}catch(error){throw fail(error.message,400);}return json(200,{ok:true});}
           if(requestPath==='/api/cron/related-search'){
-            if(!browserUpload)throw fail('수집기 인증이 필요합니다.',401);
             let value;try{value=JSON.parse(raw);}catch{throw fail('JSON 형식을 확인해 주세요.',400);}
             const validTerm=term=>typeof term==='string'&&term===term.trim()&&term.length>0&&term.length<=100&&!/[\\x00-\\x1f\\x7f]/.test(term);
             if(!validTerm(value?.keyword)||![value.items,value.relatedItems].every(list=>Array.isArray(list)&&list.length<=120&&list.every(validTerm))||!value.items.length&&!value.relatedItems.length)throw fail('검색어 수집 결과를 확인해 주세요.',400);
