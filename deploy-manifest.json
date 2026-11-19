@@ -14,7 +14,7 @@
     {
       "target": ".github/workflows/naver-advisor.yml",
       "source": "scripts/keyword-advisor.yml",
-      "sha256": "5fdf38d1aa8030ed7dd54a9821bac48a877cac8beabbde1635c89ef6bd35d1c9"
+      "sha256": "e3f9c6194d52a5e444e10773e69066e7250fad7b840c356b7a3a4c300c11cd04"
     },
     {
       "target": ".github/workflows/verify.yml",
@@ -274,7 +274,7 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "6b9160433801f300c90341e8ad5d219af37865285585ff9da08be2486407f6c2"
+      "sha256": "75a75fa3df9686f909265985da56e79d917780bd223c6c7a45aa27175838eb6e"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
@@ -629,7 +629,7 @@
     {
       "target": "test/keyword-advisor-job.test.mjs",
       "source": "test/keyword-advisor-job.test.mjs",
-      "sha256": "149d3f63544d9d128d8b75d7976240c5948bdec0a70b944d05f06cf739b82f74"
+      "sha256": "5359f8aa5827745142e3f9155c42bdf0bd3a80d34a6dddf8a55b7b8aa0174c19"
     },
     {
       "target": "test/keyword-advisor-sort.test.mjs",
