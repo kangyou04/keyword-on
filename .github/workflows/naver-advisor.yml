@@ -16,6 +16,10 @@ on:
         description: Recheck main-inflow collection even when current
         type: boolean
         default: false
+      advisor_snapshot:
+        description: Gzip and base64 encoded rankings from an authenticated Naver browser
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -31,6 +35,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Collect all topics and upload validated public aggregates
+        if: inputs.advisor_snapshot == ''
         env:
           KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
           ADVISOR_FORCE_TOPICS: ${{ inputs.force_topics && '1' || '0' }}
@@ -40,6 +45,38 @@ jobs:
           NID_SES: ${{ secrets.NID_SES }}
           KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
         run: node scripts/collect-keyword-advisor.mjs
+      - name: Validate and upload rankings collected in the signed-in browser
+        if: inputs.advisor_snapshot != ''
+        env:
+          ADVISOR_SNAPSHOT: ${{ inputs.advisor_snapshot }}
+          KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
+          KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { gunzipSync } from 'node:zlib';
+          import { advisorPeriod, validateAdvisorSnapshot } from './src/keyword-advisor-cloud.mjs';
+
+          const input = process.env.ADVISOR_SNAPSHOT;
+          if (!input || !/^[A-Za-z0-9+/]+={0,2}$/.test(input)) throw Error('Invalid snapshot encoding.');
+          const value = JSON.parse(gunzipSync(Buffer.from(input, 'base64'), { maxOutputLength: 524288 }));
+          const snapshot = validateAdvisorSnapshot(value);
+          if (snapshot.period !== advisorPeriod() || snapshot.rows.length !== 640 || snapshot.changeSource !== 'NAVER official rankChange') {
+            throw Error('Latest full Naver rankings are required.');
+          }
+
+          const url = new URL('/api/cron/advisor', process.env.KEYWORD_PUBLIC_ORIGIN);
+          const token = process.env.KEYWORD_CRON_TOKEN;
+          if (url.protocol !== 'https:' || !token) throw Error('Upload configuration unavailable.');
+          const response = await fetch(url, {
+            method: 'POST',
+            redirect: 'error',
+            headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(snapshot),
+            signal: AbortSignal.timeout(20000)
+          });
+          if (!response.ok) throw Error('Advisor upload failed (HTTP ' + response.status + ').');
+          console.log('Validated NAVER rankings uploaded:', snapshot.period, snapshot.rows.length);
+          NODE
       - name: Record interrupted cloud job
         if: failure() || cancelled()
         env:
