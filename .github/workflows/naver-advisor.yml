@@ -20,6 +20,10 @@ on:
         description: Gzip and base64 encoded rankings from an authenticated Naver browser
         type: string
         default: ''
+      remote_advisor:
+        description: Verify the saved session, or link a signed-in Cloudflare Browser Run target
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -35,7 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Collect all topics and upload validated public aggregates
-        if: inputs.advisor_snapshot == ''
+        if: inputs.advisor_snapshot == '' && inputs.remote_advisor == ''
         env:
           KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
           ADVISOR_FORCE_TOPICS: ${{ inputs.force_topics && '1' || '0' }}
@@ -46,7 +50,7 @@ jobs:
           KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
         run: node scripts/collect-keyword-advisor.mjs
       - name: Validate and upload rankings collected in the signed-in browser
-        if: inputs.advisor_snapshot != ''
+        if: inputs.advisor_snapshot != '' && inputs.remote_advisor == ''
         env:
           ADVISOR_SNAPSHOT: ${{ inputs.advisor_snapshot }}
           KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN || 'https://keyword-on.vercel.app' }}
@@ -76,6 +80,29 @@ jobs:
           });
           if (!response.ok) throw Error('Advisor upload failed (HTTP ' + response.status + ').');
           console.log('Validated NAVER rankings uploaded:', snapshot.period, snapshot.rows.length);
+          NODE
+      - name: Connect or verify the encrypted remote collector
+        if: inputs.remote_advisor != '' && inputs.advisor_snapshot == ''
+        env:
+          REMOTE_ADVISOR: ${{ inputs.remote_advisor }}
+          KEYWORD_PUBLIC_ORIGIN: ${{ vars.KEYWORD_PUBLIC_ORIGIN }}
+          KEYWORD_CRON_TOKEN: ${{ secrets.KEYWORD_CRON_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          const body = JSON.parse(process.env.REMOTE_ADVISOR);
+          const url = new URL('/api/cron/advisor-remote', process.env.KEYWORD_PUBLIC_ORIGIN);
+          const token = process.env.KEYWORD_CRON_TOKEN;
+          if (url.protocol !== 'https:' || !token) throw Error('Upload configuration unavailable.');
+          const response = await fetch(url, {
+            method: 'POST', redirect: 'error',
+            headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body), signal: AbortSignal.timeout(100000)
+          });
+          const value = await response.json();
+          if (!response.ok || value.rows !== 640 || value.topics !== 32) {
+            throw Error('Remote collection failed: ' + (value.code || response.status) + (value.upstreamStatus ? ' at Browser Run HTTP ' + value.upstreamStatus : ''));
+          }
+          console.log('Remote Advisor verified:', value.period, value.topics, value.rows);
           NODE
       - name: Record interrupted cloud job
         if: failure() || cancelled()
