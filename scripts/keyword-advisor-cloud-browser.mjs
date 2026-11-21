@@ -22,7 +22,17 @@ export async function openAdvisorCloudBrowser({cdpEndpoint}={}){
   await send('Emulation.setTimezoneOverride',{timezoneId:'Asia/Seoul'});
   if(!cdpEndpoint)await send('Network.setCookies',{cookies:['NID_AUT','NID_SES'].map(name=>{const value=process.env[name];if(!value||/[;\r\n]/.test(value))throw Error('Naver session is not configured.');return {name,value,domain:'.naver.com',path:'/',secure:true,httpOnly:true};})});
   await send('Page.navigate',{url:'https://creator-advisor.naver.com/'});
-  for(let i=0;i<50;i++){await pause(200);const state=await send('Runtime.evaluate',{expression:'({host:location.hostname,ready:document.readyState})',returnByValue:true});const value=state.result?.value;if(value?.host==='nid.naver.com')throw Error('Cloud Naver browser requires interactive login or verification. Collection stopped.');if(value?.host==='creator-advisor.naver.com'&&value.ready==='complete')break;}
+  let ready=false;
+  for(let i=0;i<50;i++){
+   await pause(200);
+   const state=await send('Runtime.evaluate',{expression:'({host:location.hostname,path:location.pathname,ready:document.readyState})',returnByValue:true}).catch(()=>null);
+   const value=state?.result?.value;
+   if(value?.host==='nid.naver.com'||value?.host==='creator-advisor.naver.com'&&value.path?.startsWith('/introduction')&&value.ready==='complete'){
+    throw Object.assign(Error('Cloud Naver browser requires interactive login or verification.'),{advisorStep:'auth'});
+   }
+   if(value?.host==='creator-advisor.naver.com'&&value.ready==='complete'){ready=true;break;}
+  }
+  if(!ready)throw Object.assign(Error('Cloud Naver browser did not finish navigating.'),{advisorStep:'navigation'});
   return {close,collectMain:async()=>{
    mainBodies.clear();
    let target;for(let i=0;i<50;i++){const result=await send('Runtime.evaluate',{expression:'document.querySelector(\'a[href$="/trends"]\')?.href',returnByValue:true});target=result.result?.value;if(target)break;await pause(200);}
@@ -35,7 +45,7 @@ export async function openAdvisorCloudBrowser({cdpEndpoint}={}){
   },fetchImpl:async url=>{
    if(new URL(url).origin!=='https://creator-advisor.naver.com')throw Error('Unexpected collection origin.');
    const expression='(async()=>{const r=await fetch('+JSON.stringify(String(url))+',{credentials:"include",redirect:"error",signal:AbortSignal.timeout(15000)});return {status:r.status,text:await r.text()};})()';
-   const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails||!result.result?.value)throw Error('Cloud browser request failed.');const value=result.result.value;return {status:value.status,ok:value.status>=200&&value.status<300,text:async()=>value.text};
+   const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(result.exceptionDetails||!result.result?.value)throw Object.assign(Error('Cloud browser request failed.'),{advisorStep:'browser-fetch'});const value=result.result.value;return {status:value.status,ok:value.status>=200&&value.status<300,text:async()=>value.text};
   }};
  }catch(error){await close();throw error;}
 }

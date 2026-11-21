@@ -23,3 +23,13 @@ test('collector refuses a topic with only 19 results or duplicate ranks instead 
   assert.equal(calls,1);
  }
 });
+
+test('collector retries one temporary source failure without weakening complete snapshot validation',async()=>{
+ let calls=0;
+ const snapshot=await collectAdvisorTopics({cookie:'fixture',now:()=>now,sleep:async()=>{},fetchImpl:async url=>{
+  if(++calls===1)return {status:503,ok:false};
+  return {status:200,ok:true,text:async()=>JSON.stringify({parameters:{date:advisorPeriod(now)},data:url.searchParams.get('categories').split(',').map(category=>({category,queryList:topTwenty(category)}))})};
+ }});
+ assert.equal(calls,12);
+ assert.equal(snapshot.rows.length,640);
+});

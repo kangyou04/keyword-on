@@ -22,9 +22,17 @@ export async function collectAdvisorTopics({cookie,fetchImpl=fetch,now=Date.now,
   for(let i=0;i<advisorTopics.length;i+=3){
    const topics=advisorTopics.slice(i,i+3),url=new URL('https://creator-advisor.naver.com/api/v6/trend/category');
    for(const [key,value]of Object.entries({service:'naver_blog',contentType:'text',categories:topics.join(','),interval:'day',date:period,hasRankChange:'true',limit:'20'}))url.searchParams.set(key,value);
-   const response=await fetchImpl(url,{headers:{Cookie:cookie,Accept:'application/json',Referer:'https://creator-advisor.naver.com/'},redirect:'error',signal:AbortSignal.timeout(15000)});
+   const request=()=>fetchImpl(url,{headers:{Cookie:cookie,Accept:'application/json',Referer:'https://creator-advisor.naver.com/'},redirect:'error',signal:AbortSignal.timeout(15000)});
+   let response, retried=false;
+   try{response=await request();}catch(error){
+    if(error.advisorStep==='auth')throw error;
+    await sleep(1200);retried=true;response=await request();
+   }
+   if(!retried&&[429,500,502,503,504].includes(response.status)){
+    await sleep(1200);response=await request();
+   }
    if([401,403].includes(response.status))throw Error('네이버 클라우드 로그인 세션이 만료되었거나 이 실행 환경이 거절됐습니다. 재로그인이 필요합니다.');
-   if(!response.ok)throw Error('네이버 자료 요청이 실패했습니다. 기존 자료를 유지합니다.');
+   if(!response.ok)throw Object.assign(Error('네이버 자료 요청이 실패했습니다. 기존 자료를 유지합니다.'),{advisorStep:'topics',httpStatus:response.status});
    const text=await response.text();if(Buffer.byteLength(text)>2097152)throw Error('네이버 응답이 너무 큽니다.');let payload;try{payload=JSON.parse(text);}catch{throw Error('네이버 응답 형식이 올바르지 않습니다.');}
    if(payload.parameters?.date!==period||!Array.isArray(payload.data))throw Error('네이버 집계일·응답 형식이 일치하지 않습니다.');
    for(const topic of topics){const category=payload.data.find(item=>item.category===topic);if(!category||!Array.isArray(category.queryList)||category.queryList.length!==20||new Set(category.queryList.map(row=>row.rank)).size!==20||category.queryList.some(row=>!Number.isInteger(row.rank)||row.rank<1||row.rank>20))throw Error('일부 주제의 상위 20개 자료가 준비되지 않았습니다.');for(const row of category.queryList)rows.push({keyword:row.query,rank:row.rank,ratio:row.ratio,rankChange:row.rankChange,topic,period});}

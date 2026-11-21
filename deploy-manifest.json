@@ -274,12 +274,12 @@
     {
       "target": "scripts/collect-keyword-advisor.mjs",
       "source": "scripts/collect-keyword-advisor.mjs",
-      "sha256": "75a75fa3df9686f909265985da56e79d917780bd223c6c7a45aa27175838eb6e"
+      "sha256": "287381345e9fb1797c795bfc0469e5f28a9608e559182984ac16cd0bb74c9c39"
     },
     {
       "target": "scripts/keyword-advisor-cloud-browser.mjs",
       "source": "scripts/keyword-advisor-cloud-browser.mjs",
-      "sha256": "471bfe003e83369e63242dcd96ebcbdd47d136eb29caf52e7f412b35fb162339"
+      "sha256": "2e3035973f11ddd426249ad2b389ebfdae88d32e4a63464a1286b07ea22c5365"
     },
     {
       "target": "scripts/run-keyword-tests.mjs",
@@ -304,7 +304,7 @@
     {
       "target": "src/keyword-advisor-cloud.mjs",
       "source": "src/keyword-advisor-cloud.mjs",
-      "sha256": "cfdeeacf874a6fcfbc394b7f649b3e38f9bbfd0da84f0724704f3810915f7c5c"
+      "sha256": "42dbd6c1c62ee7fe9e049547406b3c6996dbcf9b819ee99254654299651284b7"
     },
     {
       "target": "src/keyword-advisor-collector.mjs",
@@ -614,7 +614,7 @@
     {
       "target": "test/keyword-advisor-cloud.test.mjs",
       "source": "test/keyword-advisor-cloud.test.mjs",
-      "sha256": "98373f2b31ea9ae9bda70ff5cba718a25c80521ede2293b93efd9b379ca51776"
+      "sha256": "2c5797aeb4965b40d186d1f352ba1a4624952024cfd4fcf8081430d09868db5d"
     },
     {
       "target": "test/keyword-advisor-collector.test.mjs",
